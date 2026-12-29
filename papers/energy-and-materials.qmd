@@ -1,6 +1,6 @@
 ---
-title: "Being good with energy doesn’t always make a country good with materials"
-description: "Europe has pushed hard on energy. How it uses materials got far less attention, and it shows."
+title: "Countries that are productive with energy are not always productive with materials"
+description: "The EU28 form six clubs in energy productivity and five in material productivity, with different members."
 date: 2021-04-01
 rank: 4
 kind: "Paper, 2021"
@@ -9,44 +9,131 @@ cover: "covers/energy.svg"
 image: ../covers/energy.png
 ---
 
-::: {.by}
-With Sedat Alataş and Etem Karakaya. *Resources, Conservation and Recycling*, 2021
+::: {.asil}
+*The potential of material productivity alongside energy productivity in climate mitigation: Evidence from convergence tests in the EU28*
+
+Sedat Alataş, Etem Karakaya and Erkam Sarı
 :::
 
-Making things takes energy, and it takes material. Europe has had targets for the first for years. For the second it has had none.
+:::: {.govde}
+::: {.metin}
 
-We compared how much each of the 28 EU countries produces from a unit of energy and from a kilogram of material, and sorted them into groups heading to the same level. Group 1 gets the most out of what it uses.
+## Key findings
+
+1. EU countries do not converge to one level of either productivity. There are six clubs for energy and five for materials.
+2. Countries that start behind in energy productivity tend to catch up. For material productivity the evidence is not convincing.
+3. Higher energy productivity goes with faster growth in material productivity. The evidence for the reverse is much weaker.
+4. Greater use of renewable energy goes with slower growth in material productivity.
+
+## The question
+
+European climate policy has concentrated on energy. Making steel, cement and other materials also causes emissions, yet the EU has had no comparable target for using materials efficiently.
+
+We compare two measures. **Energy productivity** is GDP per kilogram of oil equivalent of available energy. **Material productivity** is GDP per kilogram of domestic material consumption. We ask whether EU countries converge in each, and whether progress in one supports the other.
+
+## Data and method
+
+We apply three tests, because each captures something different.
+
+| Test | What it asks |
+|:-------|:------------------|
+| β-convergence | Do countries that start behind grow faster? |
+| Stochastic convergence | Do shocks to a country's relative position fade, allowing for a structural break? |
+| Club convergence | Do countries form groups heading to different levels? |
+
+: Table 1. The three convergence tests.
+
+The β-convergence regression, in its conditional form, is
+
+$$\Delta \ln y_{it} = \alpha_i + \beta \ln y_{i,t-1} + \gamma' Z_{it} + \varepsilon_{it}$$
+
+where $y_{it}$ is the productivity of country $i$ in period $t$, $\alpha_i$ is a country effect and $Z_{it}$ holds the control variables: the other productivity, urbanisation, population, renewable energy, internet use and GDP per person. A negative $\beta$ means that countries further behind grow faster.
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Details of the club convergence test
+
+We test for convergence with the log *t* method of Phillips and Sul (2007). For unit $i$ in year $t$, the relative transition path compares its value $X_{it}$ with the average of all $N$ units:
+
+$$h_{it} = \frac{X_{it}}{\frac{1}{N}\sum_{i=1}^{N} X_{it}}, \qquad H_t = \frac{1}{N}\sum_{i=1}^{N}\left(h_{it} - 1\right)^2$$
+
+If all units converge, every $h_{it}$ approaches 1 and the dispersion $H_t$ approaches zero. The test is the regression
+
+$$\log\frac{H_1}{H_t} - 2\log L(t) = \hat{a} + \hat{b}\,\log t + \hat{u}_t$$
+
+where $L(t)$ is a slowly varying function. Convergence is rejected at the 5% level when the *t*-statistic of $\hat{b}$ is below −1.65. When it is rejected, an algorithm looks for **clubs**: groups that converge to a common level of their own. The clubs come from the data and are not fixed in advance by region or income.
+
+:::
+
+## Results
+
+### Different clubs for energy and materials
 
 ```{=html}
-<div class="lab" id="grid"></div>
+<figure class="sek"><div class="lab" id="grid"></div><figcaption><b>Figure 1.</b> Clubs in material productivity (rows) and energy productivity (columns), 28 EU countries. Club 1 is the most productive. Choose a country from the list or in the table.</figcaption></figure>
 ```
 
-Often the two go together. Ireland is in the top group for both, and Bulgaria and Estonia are in the bottom group for both. But Czechia, Finland, Slovakia and Slovenia are in the second-best group for materials and only the fifth for energy.
+Performance in the two often goes together. Ireland is in the first club for both, and Bulgaria and Estonia are in the last club for both. There are clear exceptions: Czechia, Finland, Slovakia and Slovenia are in club 2 for materials but club 5 for energy.
 
-## Energy helps materials
+Older members of the EU generally do better than newer ones, and this pattern is sharper for energy. In materials, 18 of the 28 countries are in the first two clubs. In energy only four are.
 
-When a country gets better with energy, it tends to get better with materials too. We found much weaker signs of it working the other way. Technology, which we measured by internet use, helps both, and it helps materials more.
-
-One result is a warning. Countries using more renewable energy did worse on materials. Solar panels, wind turbines and batteries need a lot of metal.
-
-## Why it matters
-
-What Europe has achieved on materials so far seems to come from firms cutting costs and not from policy. That means policy still has room to work, and one rule for all 28 won't fit.
+### What supports productivity growth
 
 ```{=html}
-<script src="../js/europe.js"></script><script src="../js/graphs.js"></script><script>grid("grid")</script>
+<div class="tablo"><table class="reg"><caption>Table 2. Growth in energy and material productivity, panel estimates with country fixed effects</caption><thead><tr><th></th><th colspan="3">Energy productivity</th><th colspan="3">Material productivity</th></tr><tr><th></th><th>(1)</th><th>(2)</th><th>(8)</th><th>(1)</th><th>(2)</th><th>(8)</th></tr></thead><tbody><tr><td>Own lagged productivity (log)</td><td>−0.116**</td><td>−0.210***</td><td>−0.381***</td><td>−0.137**</td><td>−0.323***</td><td>−0.470***</td></tr><tr class="se"><td></td><td>(0.043)</td><td>(0.057)</td><td>(0.058)</td><td>(0.061)</td><td>(0.077)</td><td>(0.073)</td></tr><tr><td>Material productivity (log)</td><td></td><td>0.132**</td><td>0.053</td><td></td><td></td><td></td></tr><tr class="se"><td></td><td></td><td>(0.058)</td><td>(0.061)</td><td></td><td></td><td></td></tr><tr><td>Energy productivity (log)</td><td></td><td></td><td></td><td></td><td>0.396***</td><td>0.196*</td></tr><tr class="se"><td></td><td></td><td></td><td></td><td></td><td>(0.091)</td><td>(0.112)</td></tr><tr><td>Urban population (log)</td><td></td><td></td><td>0.010</td><td></td><td></td><td>0.141</td></tr><tr class="se"><td></td><td></td><td></td><td>(0.288)</td><td></td><td></td><td>(0.295)</td></tr><tr><td>Population (log)</td><td></td><td></td><td>0.225</td><td></td><td></td><td>1.221**</td></tr><tr class="se"><td></td><td></td><td></td><td>(0.170)</td><td></td><td></td><td>(0.476)</td></tr><tr><td>Renewable energy (log)</td><td></td><td></td><td>0.013</td><td></td><td></td><td>−0.050**</td></tr><tr class="se"><td></td><td></td><td></td><td>(0.011)</td><td></td><td></td><td>(0.022)</td></tr><tr><td>Internet users (log)</td><td></td><td></td><td>0.059***</td><td></td><td></td><td>0.109***</td></tr><tr class="se"><td></td><td></td><td></td><td>(0.016)</td><td></td><td></td><td>(0.023)</td></tr></tbody><tfoot><tr><td>Observations</td><td>140</td><td>140</td><td>140</td><td>140</td><td>140</td><td>140</td></tr><tr><td>R²</td><td>0.063</td><td>0.143</td><td>0.297</td><td>0.036</td><td>0.179</td><td>0.390</td></tr></tfoot></table><p>Within-group estimates on three-year spans, 28 countries. Robust standard errors in parentheses. *** <i>p</i> &lt; 0.01, ** <i>p</i> &lt; 0.05, * <i>p</i> &lt; 0.10. Constants not shown. Column numbers follow Table 4 of the paper, which has nine specifications.</p></div>
 ```
 
-::: {.cite}
-**The paper.** Alataş, S., Karakaya, E. and Sarı, E. (2021). The potential of material productivity alongside energy productivity in climate mitigation: Evidence from convergence tests in the EU28. *Resources, Conservation and Recycling*, 167, 105322. [Read it at the journal](https://doi.org/10.1016/j.resconrec.2020.105322)
+**Catching up.** The lagged term is negative in every column of this table. For energy, most of the other estimators agree. For materials they do not: the cross-section and pooled estimates are mostly insignificant and change sign. We therefore treat convergence in material productivity as unproven.
+
+**Energy supports materials.** Energy productivity has a positive and significant effect on the growth of material productivity. In the other direction, the effect is significant only without the other controls.
+
+**Technology helps both.** Internet use, our measure of technological progress, is positive for both, and its effect is larger for materials.
+
+**Renewables involve a trade-off.** More renewable energy goes with slower growth in material productivity. This is consistent with the large material needs of the energy transition.
+
+### The role of policy
+
+Eight countries have a structural break in energy productivity in 2005, the year the EU Emissions Trading System began. Breaks in material productivity mostly coincide with economic crises. This suggests that gains in material productivity came from firms' cost concerns more than from policy.
+
+## Policy implications
+
+- **Material productivity has unused potential.** If gains so far came without dedicated policy, targeted policy could achieve more.
+- **Energy and material policy should be designed together,** because progress in one can support the other.
+- **The energy transition needs a materials plan,** covering recycling and efficient use of critical materials.
+- **A single rule for all members is unlikely to work,** given the number of clubs.
+
+## Limitations
+
+Material productivity is based on domestic consumption, which does not count materials used abroad to make imports. Our [companion paper](europe-materials.qmd) shows that this matters. The link between the 2005 breaks and emissions trading is a coincidence in timing, and we do not test it as a cause.
+
 :::
 
-::: {.more}
-**Next**
+```{=html}
+<div class="kunye"><dl><dt>Journal</dt><dd><i>Resources, Conservation and Recycling</i>, 167, 105322 (2021)</dd><dt>DOI</dt><dd><a href="https://doi.org/10.1016/j.resconrec.2020.105322">10.1016/j.resconrec.2020.105322</a></dd><dt>Sample</dt><dd>28 EU countries</dd><dt>Period</dt><dd>2000–2017 for energy, 2000–2018 for materials</dd><dt>Methods</dt><dd>β-convergence; stochastic convergence with structural breaks; club convergence</dd><dt>Sources</dt><dd>Eurostat; World Bank</dd><dt>Data and code</dt><dd><a href="https://data.mendeley.com/datasets/kxffj7rzhg/2">Mendeley Data</a></dd><dt>JEL</dt><dd>Q43, Q54, O47, O52</dd></dl><button type="button" class="bib">Copy BibTeX</button><pre class="bibtex">@article{alatas2021potential,
+  author  = {Alataş, Sedat and Karakaya, Etem and Sarı, Erkam},
+  title   = {The potential of material productivity alongside energy productivity in climate mitigation: Evidence from convergence tests in the {EU28}},
+  journal = {Resources, Conservation and Recycling},
+  volume  = {167},
+  pages   = {105322},
+  year    = {2021},
+  doi     = {10.1016/j.resconrec.2020.105322}
+}</pre></div>
+```
 
-[![](../covers/materials.svg)](europe-materials.qmd)
-[Europe uses less material at home. Count its imports and it uses far more](europe-materials.qmd)
+::::
 
-[![](../covers/finance.svg)](financial-inclusion.qmd)
-[Access to finance is growing in Turkey. The gap between provinces isn’t closing](financial-inclusion.qmd)
+::: {.devam}
+## Other papers
+
+[![](../covers/materials.svg)](europe-materials.qmd){.pic}
+[Europe’s domestic material use has fallen. Its material footprint has grown](europe-materials.qmd)
+[*Resources Policy*, 2021]{.d}
+
+[![](../covers/finance.svg)](financial-inclusion.qmd){.pic}
+[Financial inclusion is rising across Turkey, but the provinces are not converging](financial-inclusion.qmd)
+[*Applied Economics Letters*, 2024]{.d}
+
 :::
+
+```{=html}
+<script src="../js/europe.js"></script><script src="../js/graphs.js"></script><script>grid("grid")</script><script src="../js/makale.js"></script>
+```

@@ -224,3 +224,45 @@ section:has(.raf)>h2{margin-top:36px}
 .nav-footer .nav-footer-left,.nav-footer .nav-footer-right{padding-left:0!important;padding-right:0!important;margin:0!important}.nav-footer{box-sizing:border-box}
 .nav-footer{max-width:1184px!important;width:calc(100% - 56px);padding:20px 0 32px!important}
 @media(max-width:760px){.nav-footer{width:calc(100% - 40px)}}
+
+/* makale sayfaları */
+.makale #quarto-content{max-width:1240px;margin:0 auto!important;padding:0 28px!important;display:block!important}
+.makale main.content{max-width:none!important;width:100%;padding:0!important;margin:0!important}
+.makale #title-block-header{margin:0;max-width:940px}
+.makale #title-block-header h1.title{font-size:clamp(31px,3.9vw,49px);line-height:1.1;margin:40px 0 18px!important}
+.makale #title-block-header .description{font-size:22px;line-height:1.42;color:var(--soft);margin:0;max-width:36em}
+.asil{margin:30px 0 0;padding:20px 0 22px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.asil p{margin:0;font:550 17px/1.5 Archivo,sans-serif}.asil p:first-child{font:400 20px/1.42 Source4,serif;margin-bottom:7px;max-width:52em}
+.govde{display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:0 72px;align-items:start}
+.metin>section:first-child h2{margin-top:36px}
+.metin h2{font:750 25px/1.25 Archivo,sans-serif!important;margin:52px 0 12px!important;padding:0!important;border:0!important}
+.metin h3{font:700 19px/1.35 Archivo,sans-serif;margin:34px 0 8px}
+.metin p,.metin li{font-size:19px;line-height:1.62}.metin p{margin:0 0 17px}
+.metin #key-findings ol{list-style:none;margin:18px 0 0;padding:0;counter-reset:k;border-top:1px solid var(--line)}
+.metin #key-findings li{counter-increment:k;display:grid;grid-template-columns:34px minmax(0,1fr);padding:13px 0 14px;border-bottom:1px solid var(--line);line-height:1.5}
+.metin #key-findings li::before{content:counter(k);font:750 19px/1.5 Archivo,sans-serif;color:var(--ink)}
+.metin #key-findings li p{margin:0}
+.metin #policy-implications ul{padding-left:1.1em}.metin #policy-implications li{margin-bottom:9px}
+.kunye{position:sticky;top:24px;margin-top:44px;font:400 16px/1.45 Archivo,sans-serif}
+.kunye dl{margin:0}.kunye dt{font-weight:700;margin:0;padding-top:12px;border-top:1px solid var(--line)}.kunye dl dt:first-child{border-top:2px solid var(--ink)}
+.kunye dd{margin:1px 0 12px;color:#3d4350}.kunye a{overflow-wrap:anywhere}
+.bib{width:100%;font:600 16px Archivo,sans-serif;color:var(--ink);background:#ffcc12;border:0;padding:12px 14px 13px;cursor:pointer;margin-top:6px}.bib:hover{background:var(--ink);color:#fff}.bib:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.bibtex{display:none;font-size:13px;white-space:pre-wrap;margin-top:12px;padding:10px;background:#f4f6fa}
+.sek{margin:26px 0 30px}.sek .lab{margin:0;border-top:2px solid var(--ink);padding-top:18px}.sek figcaption{font:400 16px/1.5 Archivo,sans-serif;color:var(--soft);margin-top:14px;padding-bottom:16px;border-bottom:1px solid var(--line)}.sek figcaption b{color:var(--ink)}
+.sek .lab svg{background:none}.dk{margin:0 0 14px}.sek .gt{margin-bottom:8px}
+.makale main table:not(.cg){width:100%;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);caption-side:top;margin:22px 0 28px;font-size:16px}
+.makale main table caption{caption-side:top;color:var(--soft);font:400 16px/1.45 Archivo,sans-serif;text-align:left;padding:0 0 10px}
+.makale main table:not(.cg) th{border-bottom:1px solid var(--ink)!important;font-weight:700;padding:8px 12px 8px 0}.makale main table:not(.cg) td{padding:8px 12px 8px 0;vertical-align:top}
+.tablo{overflow-x:auto;margin:22px 0 28px}.makale main .tablo table{margin:0;min-width:640px}.makale main .reg td{border:0!important;padding:7px 8px 0 0!important}
+.reg th:not(:first-child),.reg td:not(:first-child){text-align:center}.reg .se td{padding-top:0!important;color:var(--soft)}.reg tfoot tr:first-child td{border-top:1px solid var(--line)!important;padding-top:9px!important}.reg tfoot td{padding-bottom:6px!important}.makale .reg thead tr:first-child:not(:last-child) th{border-bottom:0!important}
+.metin .tablo p{font:400 15px/1.5 Archivo,sans-serif;color:var(--soft);margin:10px 0 0}
+.makale .callout{border:0!important;border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important;margin:20px 0 26px}.makale .callout .callout-header{font:600 17px Archivo,sans-serif;padding:12px 0!important}.makale .callout .callout-body{padding:4px 0 10px!important}
+.makale .katex-display{margin:1.1em 0;overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.devam{margin-top:64px;border-top:2px solid var(--ink);padding-top:16px;margin-bottom:20px}.devam h2{font:750 21px/1.3 Archivo,sans-serif!important;margin:0 0 18px!important;padding:0!important;border:0!important}
+.devam{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}.devam h2{grid-column:1/-1}
+.devam p{margin:0;display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 20px;align-content:center;font:400 16px/1.4 Source4,serif;color:var(--soft)}.devam p .pic{grid-row:1/3}.devam img{width:150px;height:100px;object-fit:cover;display:block}
+.devam a:not(.pic){font:650 18px/1.28 Archivo,sans-serif;color:var(--ink);text-decoration:none;align-self:end;margin-bottom:5px}.devam a:hover{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:1000px){.govde{grid-template-columns:minmax(0,1fr)}.kunye{position:static;order:-1;margin-top:0}.kunye dl{display:grid;grid-template-columns:120px minmax(0,1fr);border-bottom:1px solid var(--line);margin-bottom:14px}.kunye dt,.kunye dd{padding:9px 0;margin:0;border-top:1px solid var(--line)}.kunye dl dt:first-child,.kunye dl dt:first-child+dd{border-top:0}.bib{width:auto}.asil{border-bottom:1px solid var(--ink)}}
+@media(max-width:760px){.makale #quarto-content{padding:0 20px!important}.makale #title-block-header .description{font-size:19px}.asil p:first-child{font-size:18px}.metin p,.metin li{font-size:18px}.devam{grid-template-columns:minmax(0,1fr);gap:20px}.devam p{grid-template-columns:104px minmax(0,1fr);gap:0 15px}.devam img{width:104px;height:78px}.devam a:not(.pic){font-size:16.5px}.kunye dl{grid-template-columns:92px minmax(0,1fr)}.makale main table:not(.cg):not(.reg){font-size:15px}}
+.makale main.content,.makale main.content.page-columns{display:block!important}.metin table strong{white-space:nowrap}.makale main>*,.makale main section>*{max-width:none}
+.makale .callout .callout-header,.makale .callout .callout-header *{padding-left:0!important;margin-left:0!important}

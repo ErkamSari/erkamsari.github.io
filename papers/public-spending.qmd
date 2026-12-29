@@ -1,6 +1,6 @@
 ---
-title: "Of nine kinds of public spending in Turkey, only two are evening out"
-description: "Does the state spend the same on you wherever you live? Pick a province and a type of spending."
+title: "Public spending converges across Turkish provinces in only two of nine categories"
+description: "Per capita public spending in 81 provinces, 2004–2018, in total and by function."
 date: 2021-11-01
 rank: 3
 kind: "Paper, 2021"
@@ -9,50 +9,128 @@ cover: "covers/spending.svg"
 image: ../covers/spending.png
 ---
 
-::: {.by}
-With Sedat Alataş. *Social Indicators Research*, 2021
+::: {.asil}
+*An empirical investigation on regional disparities in public expenditures: Province level evidence from Turkey*
+
+Sedat Alataş and Erkam Sarı
 :::
 
-Does the state spend the same on a person in Bursa as on a person in Bayburt? If not, is the difference at least shrinking?
+:::: {.govde}
+::: {.metin}
 
-We followed public spending per person in all 81 provinces from 2004 to 2018, in total and in nine categories.
+## Key findings
 
-Only two categories are heading to one common level: social protection and environmental protection. The other seven, and the total, split into groups of provinces going to different levels. Group 1 gets the most per person.
+1. Total public spending per person does not converge across Turkey's provinces. It settles into five clubs.
+2. Only two of nine functions converge fully: social protection and environmental protection.
+3. Defence and economic affairs split into the most clubs, six each, and contribute most to the divide in total spending.
+4. For total spending, the clubs follow an east–west line. Eastern provinces generally receive more per person.
+
+## The question
+
+Public spending affects how regions grow, through schools, hospitals and infrastructure. If the state aims to reduce regional disparities, spending per person should either even out or favour poorer places in the functions that build long-term growth.
+
+We ask whether per capita public spending converges across the 81 provinces, and which functions drive provinces apart.
+
+## Data and method
+
+We use data on public spending by province from the Ministry of Treasury and Finance, classified by function (COFOG). All series are in constant prices per person. Housing is left out because many provinces report zeros. Defence covers 74 provinces and environmental protection 67, for lack of complete data.
+
+For each function we test whether all provinces converge to one level. Where they do not, we identify the clubs that do.
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Details of the convergence test
+
+We test for convergence with the log *t* method of Phillips and Sul (2007). For unit $i$ in year $t$, the relative transition path compares its value $X_{it}$ with the average of all $N$ units:
+
+$$h_{it} = \frac{X_{it}}{\frac{1}{N}\sum_{i=1}^{N} X_{it}}, \qquad H_t = \frac{1}{N}\sum_{i=1}^{N}\left(h_{it} - 1\right)^2$$
+
+If all units converge, every $h_{it}$ approaches 1 and the dispersion $H_t$ approaches zero. The test is the regression
+
+$$\log\frac{H_1}{H_t} - 2\log L(t) = \hat{a} + \hat{b}\,\log t + \hat{u}_t$$
+
+where $L(t)$ is a slowly varying function. Convergence is rejected at the 5% level when the *t*-statistic of $\hat{b}$ is below −1.65. When it is rejected, an algorithm looks for **clubs**: groups that converge to a common level of their own. The clubs come from the data and are not fixed in advance by region or income.
+
+:::
+
+## Results
+
+### Which functions converge
+
+| Function | $\hat{b}$ | *t* | Provinces | Clubs | Converges? |
+|:-----------------|--:|--:|--:|--:|:--|
+| **Total spending** | −0.927 | −144.7 | 81 | 5 | No |
+| Education | −0.862 | −56.0 | 81 | 4 | No |
+| Public order and safety | −0.940 | −42.4 | 81 | 4 | No |
+| Health | −0.850 | −15.3 | 81 | 3 | No |
+| Economic affairs | −1.110 | −393.8 | 81 | 6 | No |
+| Defence | −1.949 | −19.3 | 74 | 6 | No |
+| General public services | −0.708 | −25.4 | 81 | 3 | No |
+| Recreation, culture and religion | −0.627 | −34.9 | 81 | 4 | No |
+| **Social protection** | 0.361 | 5.4 | 81 | 1 | **Yes** |
+| **Environmental protection** | −2.680 | −0.8 | 67 | 1 | **Yes** |
+
+: Table 1. Convergence tests for all provinces. Convergence is rejected when *t* is below −1.65.
+
+### How the provinces divide
 
 ```{=html}
-<div class="lab" id="map"></div>
+<figure class="sek"><div class="lab" id="stack"></div><figcaption><b>Figure 1.</b> Number of provinces in each club, by function. Club 1 has the highest spending per person.</figcaption></figure>
 ```
 
-## The east gets more, but look at what for
-
-In total spending, eastern provinces are mostly in the groups that get more per person, and western ones in the groups that get less. That is not simply help for poorer regions. Defence, together with economic affairs, does the most to split the country, and defence spending is concentrated in the east and along the land borders.
-
-Now switch the map to health. Much of the southeast drops to the lowest group.
-
-## What the two that work have in common
-
-Social protection is paid by rules: if your household income is below a set line, you qualify, wherever you live. That may be why it evens out. Environmental protection evens out too, but the amounts are tiny.
-
-## Why it matters
-
-Education, health and economic affairs decide how a province grows. Those are the ones we would put first, and the way social protection is shared out, by objective criteria, is a good place to start.
-
-*Environmental protection covers 67 provinces, so it isn't on the map.*
+Education and health are less divided than they look. In both, club 2 alone holds more than 60% of provinces, so most of the country is heading to the same level.
 
 ```{=html}
-<script src="../js/turkey.js"></script><script src="../js/graphs.js"></script><script>turkey("map",["TPE","EDU","HEA","DEF","POS","EA","GPS","RCR","SP"])</script>
+<figure class="sek"><div class="lab" id="map"></div><figcaption><b>Figure 2.</b> Convergence clubs on the map. Choose a type of spending and a province. Environmental protection is not shown, because 14 provinces have no complete data.</figcaption></figure>
 ```
 
-::: {.cite}
-**The paper.** Alataş, S. and Sarı, E. (2021). An empirical investigation on regional disparities in public expenditures: Province level evidence from Turkey. *Social Indicators Research*, 158(1), 217–240. [Read it at the journal](https://doi.org/10.1007/s11205-021-02691-x)
+### Why the divide follows geography
+
+**Defence and security.** Defence spending is highest in the east and along the land borders, and lower on the Mediterranean and Black Sea coasts. Public order and safety follows a similar pattern. High total spending in the east is therefore partly security spending, and not only support for poorer regions.
+
+**Education and health.** Several western provinces are in lower clubs for education, which may reflect their larger private school sector. The lowest health club includes much of the southeast, which deserves attention.
+
+**Social protection.** It is allocated by objective criteria. A household qualifies if, for example, its income per person is below one third of the minimum wage. The same rule applies everywhere, which may explain why it converges.
+
+## Policy implications
+
+- **Allocate by objective criteria.** Social protection shows that uniform rules can produce convergence.
+- **Put education, health and economic affairs first,** because they shape long-term growth.
+- **Design policy by province.** National averages hide clubs that move in different directions.
+
+## Limitations
+
+The method describes which provinces move together and does not test why. The explanations above rest on geography and context. The convergence of environmental protection should be read with care, since the amounts are very small. The data are the broad functional categories, so differences within a function, such as between primary and higher education, are not visible.
+
 :::
 
-::: {.more}
-**Next**
+```{=html}
+<div class="kunye"><dl><dt>Journal</dt><dd><i>Social Indicators Research</i>, 158(1), 217–240 (2021)</dd><dt>DOI</dt><dd><a href="https://doi.org/10.1007/s11205-021-02691-x">10.1007/s11205-021-02691-x</a></dd><dt>Sample</dt><dd>81 provinces of Turkey (NUTS 3)</dd><dt>Period</dt><dd>2004–2018</dd><dt>Method</dt><dd>Club convergence</dd><dt>Sources</dt><dd>Ministry of Treasury and Finance; World Bank</dd><dt>Data</dt><dd><a href="https://data.mendeley.com/datasets/7kngy38gbv/1">Mendeley Data</a></dd><dt>JEL</dt><dd>H50, R10, C33, O47</dd><dt>Award</dt><dd>Best Paper, ICE-TEA 2021</dd></dl><button type="button" class="bib">Copy BibTeX</button><pre class="bibtex">@article{alatas2021empirical,
+  author  = {Alataş, Sedat and Sarı, Erkam},
+  title   = {An empirical investigation on regional disparities in public expenditures: Province level evidence from {Turkey}},
+  journal = {Social Indicators Research},
+  volume  = {158},
+  number  = {1},
+  pages   = {217--240},
+  year    = {2021},
+  doi     = {10.1007/s11205-021-02691-x}
+}</pre></div>
+```
 
-[![](../covers/energy.svg)](energy-and-materials.qmd)
-[Being good with energy doesn’t always make a country good with materials](energy-and-materials.qmd)
+::::
 
-[![](../covers/materials.svg)](europe-materials.qmd)
-[Europe uses less material at home. Count its imports and it uses far more](europe-materials.qmd)
+::: {.devam}
+## Other papers
+
+[![](../covers/finance.svg)](financial-inclusion.qmd){.pic}
+[Financial inclusion is rising across Turkey, but the provinces are not converging](financial-inclusion.qmd)
+[*Applied Economics Letters*, 2024]{.d}
+
+[![](../covers/materials.svg)](europe-materials.qmd){.pic}
+[Europe’s domestic material use has fallen. Its material footprint has grown](europe-materials.qmd)
+[*Resources Policy*, 2021]{.d}
+
 :::
+
+```{=html}
+<script src="../js/turkey.js"></script><script src="../js/graphs.js"></script><script>stack("stack",[['Total spending', 13, 15, 30, 17, 4, 0, 2], ['Education', 3, 50, 22, 5, 0, 0, 1], ['Public order and safety', 25, 32, 15, 7, 0, 0, 2], ['Health', 5, 58, 18, 0, 0, 0, 0], ['Economic affairs', 12, 14, 10, 26, 10, 9, 0], ['Defence', 36, 19, 5, 6, 2, 2, 4], ['General public services', 16, 30, 35, 0, 0, 0, 0], ['Recreation, culture and religion', 30, 26, 12, 10, 0, 0, 3], ['Social protection', 81, 0, 0, 0, 0, 0, 0], ['Environmental protection', 67, 0, 0, 0, 0, 0, 0]]);turkey("map",["TPE","EDU","HEA","DEF","POS","EA","GPS","RCR","SP"])</script><script src="../js/makale.js"></script>
+```

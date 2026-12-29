@@ -1,6 +1,6 @@
 ---
-title: "Europe uses less material at home. Count its imports and it uses far more"
-description: "Between 2000 and 2017 the two standard ways of measuring material use moved in opposite directions."
+title: "Europe’s domestic material use has fallen. Its material footprint has grown"
+description: "Between 2000 and 2017 the two standard indicators of material use moved in opposite directions in the EU."
 date: 2021-03-01
 rank: 1
 kind: "Paper, 2021"
@@ -9,52 +9,136 @@ cover: "covers/materials.svg"
 image: ../covers/materials.png
 ---
 
-::: {.by}
-With Etem Karakaya and Sedat Alataş. *Resources Policy*, 2021
+::: {.asil}
+*What drives material use in the EU? Evidence from club convergence and decomposition analysis on domestic material consumption and material footprint*
+
+Etem Karakaya, Erkam Sarı and Sedat Alataş
 :::
 
-How much stuff does Europe use? It depends on what you count.
+:::: {.govde}
+::: {.metin}
 
-You can count the material used inside the economy. That is **domestic material consumption**. Or you can count everything dug up anywhere in the world to make what Europeans finally buy. That is the **material footprint**.
+## Key findings
 
-We followed both for 27 EU countries.
+1. Domestic material consumption in the EU was 435 million tonnes lower in 2018 than in 2000. The material footprint was 2,150 million tonnes higher in 2017 than in 2000.
+2. Rising income is the largest upward force on both indicators. The falling share of industry in GDP pulls both down.
+3. The indicators part over material intensity. It cut domestic use by 1,611 million tonnes and raised the footprint by 624 million.
+4. EU countries do not converge to one level of material use. They form four clubs for domestic consumption and two for the footprint.
 
-```{=html}
-<div class="lab" id="lines"></div>
-```
+## The question
 
-By the first measure, Europe looks like it is learning to live with less: 435 million tonnes less in 2018 than in 2000. By the second, it used 2,150 million tonnes more in 2017 than in 2000.
+Extracting and processing materials accounts for a large share of greenhouse gas emissions, so the EU needs a reliable way to track how much material it uses. Two indicators are common, and they measure different things.
 
-## What pushes it up
+**Domestic material consumption (DMC)** counts the material used directly within an economy: domestic extraction plus imports minus exports. The **material footprint (MF)** counts all raw material extracted anywhere in the world to meet a country's final demand.
 
-We split each change into four parts: population, income, the share of industry in the economy, and how much material industry uses for each unit it produces.
+If production moves abroad and its products are imported, DMC can fall while MF does not. We ask how far the two indicators disagree for the EU, whether member states are becoming more alike, and what drives the change in each.
 
-```{=html}
-<div class="lab" id="drivers"></div>
-```
+## Data and method
 
-Income is the biggest push in both, with population a distant second. The shrinking share of industry pulls both down.
+The analysis has two steps. The first sorts countries into clubs by their per capita material use over time.
 
-The two measures part ways on the last bar. At home, industry got by with much less material per unit. In the footprint, that saving disappears and turns into an increase. The likely reason is that part of the heavy work moved abroad.
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Details of the convergence test
 
-## Why it matters
+We test for convergence with the log *t* method of Phillips and Sul (2007). For unit $i$ in year $t$, the relative transition path compares its value $X_{it}$ with the average of all $N$ units:
 
-If you judge Europe by what it uses at home, you may be rewarding it for moving the problem somewhere else. Climate policy has to look at what is consumed too. That is the case for tools such as a carbon border adjustment or a charge on carbon-intensive materials.
+$$h_{it} = \frac{X_{it}}{\frac{1}{N}\sum_{i=1}^{N} X_{it}}, \qquad H_t = \frac{1}{N}\sum_{i=1}^{N}\left(h_{it} - 1\right)^2$$
 
-```{=html}
-<script src="../js/europe.js"></script><script src="../js/graphs.js"></script><script>lines("lines");drivers("drivers")</script>
-```
+If all units converge, every $h_{it}$ approaches 1 and the dispersion $H_t$ approaches zero. The test is the regression
 
-::: {.cite}
-**The paper.** Karakaya, E., Sarı, E. and Alataş, S. (2021). What drives material use in the EU? Evidence from club convergence and decomposition analysis on domestic material consumption and material footprint. *Resources Policy*, 70, 101904. [Read it at the journal](https://doi.org/10.1016/j.resourpol.2020.101904)
+$$\log\frac{H_1}{H_t} - 2\log L(t) = \hat{a} + \hat{b}\,\log t + \hat{u}_t$$
+
+where $L(t)$ is a slowly varying function. Convergence is rejected at the 5% level when the *t*-statistic of $\hat{b}$ is below −1.65. When it is rejected, an algorithm looks for **clubs**: groups that converge to a common level of their own. The clubs come from the data and are not fixed in advance by region or income.
+
 :::
 
-::: {.more}
-**Next**
+The second step decomposes the change in total material use $X$, which is either DMC or MF. For each country $i$ we write
 
-[![](../covers/finance.svg)](financial-inclusion.qmd)
-[Access to finance is growing in Turkey. The gap between provinces isn’t closing](financial-inclusion.qmd)
+$$X_i = P_i \times \frac{Y_i}{P_i} \times \frac{I_i}{Y_i} \times \frac{X_i}{I_i}$$
 
-[![](../covers/spending.svg)](public-spending.qmd)
-[Of nine kinds of public spending in Turkey, only two are evening out](public-spending.qmd)
+where $P$ is population, $Y$ is GDP and $I$ is the value added of industry. The change between two years is then the sum of four effects:
+
+$$\Delta X = \Delta X_P + \Delta X_Y + \Delta X_S + \Delta X_M$$
+
+These are the effects of **population** ($P$), **income** per person ($Y$), the **structure** of the economy ($S$, the share of industry in GDP) and **material intensity** ($M$, material per unit of industrial value added). LMDI leaves no unexplained residual.
+
+## Results
+
+### The two indicators diverge
+
+```{=html}
+<figure class="sek"><div class="lab" id="lines"></div><figcaption><b>Figure 1.</b> Cumulative change in material use since 2000, 27 EU countries. Move the slider to read each year.</figcaption></figure>
+```
+
+Both indicators peaked in 2007 and then fell with the financial crisis. After that they separated. The footprint recovered and was still rising in 2017. Domestic consumption did not recover.
+
+The timing matters. Between 2008 and 2009 alone, DMC fell by 968 million tonnes. That is more than twice the whole decline between 2000 and 2018, so the improvement owes much to a recession.
+
+### What drives the change
+
+```{=html}
+<figure class="sek"><div class="lab" id="drivers"></div><figcaption><b>Figure 2.</b> Decomposition of the change in material use, million tonnes. Whole period: 2000–2018 for DMC and 2000–2017 for MF. The sub-periods are 2000–2008 and from 2009 on, so the change from 2008 to 2009 is only in the whole period. Clubs differ between the two indicators.</figcaption></figure>
+```
+
+Income adds the most to both indicators. Population adds less, and its effect shrinks after the crisis. The declining share of industry reduces both, though this effect turns slightly positive after 2009.
+
+Material intensity explains the gap. Measured by DMC, European industry now uses far less material per unit of output. Measured by MF, that saving is gone. Since the other effects have the same sign in both, the most likely explanation is that material-intensive production has moved outside the EU.
+
+### Four clubs, or two
+
+Full convergence is rejected for both indicators. The clubs do not follow familiar lines such as old and new members, or richer and poorer countries.
+
+| | Domestic consumption (DMC) | Material footprint (MF) |
+|:--|:----------------|:----------------|
+| **Club 1** | Bulgaria, Estonia, Finland, Lithuania, Poland, Romania, Sweden | Austria, Czechia, Estonia, Finland, Greece, Latvia, Lithuania, Netherlands, Sweden |
+| **Club 2** | Austria, Belgium, Czechia, Denmark, Germany, Hungary, Ireland, Latvia, Luxembourg, Portugal, Slovakia | Belgium, Bulgaria, Croatia, Cyprus, Denmark, France, Germany, Hungary, Ireland, Italy, Poland, Portugal, Romania, Slovenia, Spain, United Kingdom |
+| **Club 3** | Croatia, Cyprus, France, Greece, Netherlands, Slovenia | |
+| **Club 4** | Italy, Spain, United Kingdom | |
+| **No club** | | Luxembourg, Slovakia |
+
+: Table 1. Convergence clubs in per capita material use.
+
+DMC fell in clubs 2, 3 and 4 and rose in club 1, where incomes were growing quickly. Club 4 cut its use the most, by 861 million tonnes, mainly through lower material intensity.
+
+## Policy implications
+
+- **Judging the EU by DMC alone can mislead.** It can reward a country for importing what it used to make.
+- **Consumption needs its own instruments.** Policy now targets production. A carbon border adjustment and a charge on carbon-intensive materials would also reach imports and final demand.
+- **One rule for all members is unlikely to fit,** because the clubs differ in what drives their material use.
+
+## Limitations
+
+The decomposition is an accounting exercise. It shows how much each factor contributed and does not identify causes. The move of production abroad is our reading of the gap between the two indicators, and we do not measure it directly.
+
 :::
+
+```{=html}
+<div class="kunye"><dl><dt>Journal</dt><dd><i>Resources Policy</i>, 70, 101904 (2021)</dd><dt>DOI</dt><dd><a href="https://doi.org/10.1016/j.resourpol.2020.101904">10.1016/j.resourpol.2020.101904</a></dd><dt>Sample</dt><dd>27 EU countries (EU28 without Malta)</dd><dt>Period</dt><dd>2000–2018 for domestic material consumption, 2000–2017 for the material footprint</dd><dt>Methods</dt><dd>Club convergence; logarithmic mean Divisia index (LMDI) decomposition</dd><dt>Sources</dt><dd>OECD; World Bank</dd><dt>Data</dt><dd><a href="https://doi.org/10.17632/sdmf5jnr4z.1">Mendeley Data</a></dd></dl><button type="button" class="bib">Copy BibTeX</button><pre class="bibtex">@article{karakaya2021material,
+  author  = {Karakaya, Etem and Sarı, Erkam and Alataş, Sedat},
+  title   = {What drives material use in the {EU}? Evidence from club convergence and decomposition analysis on domestic material consumption and material footprint},
+  journal = {Resources Policy},
+  volume  = {70},
+  pages   = {101904},
+  year    = {2021},
+  doi     = {10.1016/j.resourpol.2020.101904}
+}</pre></div>
+```
+
+::::
+
+::: {.devam}
+## Other papers
+
+[![](../covers/energy.svg)](energy-and-materials.qmd){.pic}
+[Countries that are productive with energy are not always productive with materials](energy-and-materials.qmd)
+[*Resources, Conservation and Recycling*, 2021]{.d}
+
+[![](../covers/spending.svg)](public-spending.qmd){.pic}
+[Public spending converges across Turkish provinces in only two of nine categories](public-spending.qmd)
+[*Social Indicators Research*, 2021]{.d}
+
+:::
+
+```{=html}
+<script src="../js/europe.js"></script><script src="../js/graphs.js"></script><script>lines("lines");drivers("drivers")</script><script src="../js/makale.js"></script>
+```

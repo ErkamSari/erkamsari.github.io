@@ -1,0 +1,8 @@
+body-classes: makale
+toc: false
+number-sections: false
+format:
+  html:
+    html-math-method:
+      method: katex
+      url: /lib/katex/

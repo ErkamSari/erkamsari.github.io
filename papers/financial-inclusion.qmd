@@ -1,6 +1,6 @@
 ---
-title: "Access to finance is growing in Turkey. The gap between provinces isn’t closing"
-description: "We sorted all 81 provinces by where they are heading. Find yours on the map."
+title: "Financial inclusion is rising across Turkey, but the provinces are not converging"
+description: "Access to finance grew between 2004 and 2020, yet Turkey’s 81 provinces settle into four separate clubs."
 date: 2024-04-01
 rank: 2
 kind: "Paper, 2024"
@@ -9,48 +9,132 @@ cover: "covers/finance.svg"
 image: ../covers/finance.png
 ---
 
-::: {.by}
-With Sefa Takmaz and Sedat Alataş. *Applied Economics Letters*, 2024
+::: {.asil}
+*Financial inclusion in Turkey: unpacking the provincial inequality and its determinants*
+
+Sefa Takmaz, Erkam Sarı and Sedat Alataş
 :::
 
-Between 2004 and 2020, access to finance grew almost everywhere in Turkey. But growing is not the same as catching up.
+:::: {.govde}
+::: {.metin}
 
-We built one score for each province from three things: savings per person, loans per person, and bank branches per 100,000 people. Then we asked whether the provinces are heading towards the same level.
+## Key findings
 
-They are not. They split into four groups, and each group is heading to its own level. Group 1 has the highest scores among the four, group 4 the lowest.
+1. Turkey's provinces do not converge to a single level of financial inclusion. They form four clubs, and three provinces belong to none.
+2. The clubs largely follow the divide between west and east. All 13 provinces in the lowest club are in the east and southeast.
+3. Provinces with larger populations and higher incomes are more financially included. So are provinces with more unequal incomes.
+4. Unemployment goes with lower inclusion once the other factors are held constant.
+
+## The question
+
+Financial inclusion means having access to formal financial services and using them. It has grown quickly in Turkey: according to the Global Findex survey, 73% of adults had an account at a financial institution in 2021, up from 58% in 2011.
+
+A national average can rise while regions drift apart. We ask whether the gap in financial inclusion between provinces is closing, and what distinguishes the provinces that do better.
+
+## Data and method
+
+The analysis has three steps.
+
+**An index.** We combine three indicators for each province and year with principal component analysis.
+
+| Indicator | Measured by | Weight |
+|:--|:--|--:|
+| Savings | Deposits per person | 0.6228 |
+| Availability | Bank branches per 100,000 people | 0.4774 |
+| Borrowing | Loans per person | 0.6199 |
+
+: Table 1. Components of the financial inclusion index. The first principal component explains 78% of the variation.
+
+**Convergence.** We test whether the index converges across provinces and, where it does not, identify clubs.
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Details of the convergence test
+
+We test for convergence with the log *t* method of Phillips and Sul (2007). For unit $i$ in year $t$, the relative transition path compares its value $X_{it}$ with the average of all $N$ units:
+
+$$h_{it} = \frac{X_{it}}{\frac{1}{N}\sum_{i=1}^{N} X_{it}}, \qquad H_t = \frac{1}{N}\sum_{i=1}^{N}\left(h_{it} - 1\right)^2$$
+
+If all units converge, every $h_{it}$ approaches 1 and the dispersion $H_t$ approaches zero. The test is the regression
+
+$$\log\frac{H_1}{H_t} - 2\log L(t) = \hat{a} + \hat{b}\,\log t + \hat{u}_t$$
+
+where $L(t)$ is a slowly varying function. Convergence is rejected at the 5% level when the *t*-statistic of $\hat{b}$ is below −1.65. When it is rejected, an algorithm looks for **clubs**: groups that converge to a common level of their own. The clubs come from the data and are not fixed in advance by region or income.
+
+:::
+
+**Determinants.** We relate club membership to provincial characteristics with ordered logit models, using averages for 2014–2019.
+
+## Results
+
+### Four clubs
+
+Convergence of all 81 provinces is strongly rejected ($\hat{b} = -0.753$, $t = -384.6$). The provinces instead form four clubs of 5, 26, 34 and 13. Club 1 has the highest level of inclusion and club 4 the lowest.
 
 ```{=html}
-<div class="lab" id="map"></div>
+<figure class="sek"><div class="lab" id="map"></div><figcaption><b>Figure 1.</b> Convergence clubs in financial inclusion, 2004–2020. Choose a province from the list or on the map.</figcaption></figure>
 ```
 
-İstanbul and Ankara fit in no group because they have pulled away from everyone. Şırnak fits in none either, from the other end.
+Clubs 1 and 2 are mostly in the west, and clubs 3 and 4 mostly in the east. There are exceptions: Ardahan, in the far northeast, is in club 1. İstanbul, Ankara and Şırnak follow paths of their own. İstanbul and Ankara have pulled far ahead of the rest.
 
-The map mostly follows the old line between west and east. All of group 4 is in the east and southeast.
-
-## Who does better
-
-Provinces with more people and higher incomes have better access. So do provinces with more *unequal* incomes, which is the uncomfortable result: finance can deepen where the gains go mostly to those already doing well.
-
-Unemployment goes with lower access, once we compare provinces that are alike in the other respects. These are correlations and not proof of cause.
-
-## Why it matters
-
-Waiting for the gap to close by itself won't work. Mobile banking could help where a branch is too expensive to run, and jobs in the east matter as much as banks do.
+### What distinguishes the provinces
 
 ```{=html}
-<script src="../js/turkey.js"></script><script src="../js/graphs.js"></script><script>turkey("map",["FI"])</script>
+<div class="tablo"><table class="reg"><caption>Table 2. Determinants of club membership, ordered logit</caption>
+<thead><tr><th></th><th>(1)</th><th>(2)</th><th>(3)</th><th>(4)</th><th>(5)</th><th>(6)</th><th>(7)</th></tr></thead><tbody>
+<tr><td>Population (log)</td><td>4.664***</td><td>0.615**</td><td></td><td></td><td></td><td></td><td></td></tr><tr class="se"><td></td><td>(0.729)</td><td>(0.294)</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>GDP (log)</td><td>5.744***</td><td></td><td>2.851**</td><td></td><td></td><td></td><td></td></tr><tr class="se"><td></td><td>(1.390)</td><td></td><td>(1.344)</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Gini coefficient (log)</td><td>12.740***</td><td></td><td></td><td>9.035**</td><td></td><td></td><td></td></tr><tr class="se"><td></td><td>(4.743)</td><td></td><td></td><td>(4.247)</td><td></td><td></td><td></td></tr>
+<tr><td>Literate population (log)</td><td>−4.800</td><td></td><td></td><td></td><td>0.746**</td><td></td><td></td></tr><tr class="se"><td></td><td>(3.204)</td><td></td><td></td><td></td><td>(0.315)</td><td></td><td></td></tr>
+<tr><td>Mobile subscriptions (log)</td><td>0.893</td><td></td><td></td><td></td><td></td><td>0.678**</td><td></td></tr><tr class="se"><td></td><td>(2.880)</td><td></td><td></td><td></td><td></td><td>(0.297)</td><td></td></tr>
+<tr><td>Unemployed (log)</td><td>−1.254***</td><td></td><td></td><td></td><td></td><td></td><td>−0.080</td></tr><tr class="se"><td></td><td>(0.385)</td><td></td><td></td><td></td><td></td><td></td><td>(0.347)</td></tr>
+</tbody><tfoot><tr><td>Observations</td><td>78</td><td>78</td><td>78</td><td>78</td><td>78</td><td>78</td><td>78</td></tr></tfoot></table>
+<p>Robust standard errors in parentheses. *** <i>p</i> &lt; 0.01, ** <i>p</i> &lt; 0.05, * <i>p</i> &lt; 0.10. A positive coefficient means membership of a club with higher inclusion. The three provinces outside the clubs are excluded.</p></div>
 ```
 
-::: {.cite}
-**The paper.** Takmaz, S., Sarı, E. and Alataş, S. (2024). Financial inclusion in Turkey: unpacking the provincial inequality and its determinants. *Applied Economics Letters*, 31(7), 661–669. [Read it at the journal](https://doi.org/10.1080/13504851.2022.2141442)
+Population, income and income inequality are positive and significant alone and together. The result on inequality is uncomfortable: finance is deeper where income is distributed less equally, so deeper finance and a fairer distribution do not automatically come together.
+
+The other results depend on the specification. Literacy and mobile subscriptions are significant alone, but not alongside the other variables. Unemployment is significant only when the others are included.
+
+## Policy implications
+
+- **Digital services** such as mobile banking can lower costs in small provinces, where branches are hard to sustain.
+- **Financial education** matters more as services move online.
+- **Employment policy in the east** is also financial inclusion policy, since wages are mostly paid through banks.
+
+## Limitations
+
+The determinants come from a single cross-section of 78 provinces, so they are correlations and not causal effects. The Gini coefficient and unemployment are available only for larger regions (NUTS 2), not for each province. The index covers deposits, loans and branches, and leaves out other services such as insurance.
+
 :::
 
-::: {.more}
-**Next**
+```{=html}
+<div class="kunye"><dl><dt>Journal</dt><dd><i>Applied Economics Letters</i>, 31(7), 661–669 (2024)</dd><dt>DOI</dt><dd><a href="https://doi.org/10.1080/13504851.2022.2141442">10.1080/13504851.2022.2141442</a></dd><dt>Sample</dt><dd>81 provinces of Turkey (NUTS 3)</dd><dt>Period</dt><dd>2004–2020</dd><dt>Methods</dt><dd>Principal component analysis; club convergence; ordered logit</dd><dt>Sources</dt><dd>Banks Association of Turkey; Turkish Statistical Institute</dd><dt>JEL</dt><dd>C21, C23, G21, O16, O18</dd></dl><button type="button" class="bib">Copy BibTeX</button><pre class="bibtex">@article{takmaz2024financial,
+  author  = {Takmaz, Sefa and Sarı, Erkam and Alataş, Sedat},
+  title   = {Financial inclusion in {Turkey}: unpacking the provincial inequality and its determinants},
+  journal = {Applied Economics Letters},
+  volume  = {31},
+  number  = {7},
+  pages   = {661--669},
+  year    = {2024},
+  doi     = {10.1080/13504851.2022.2141442}
+}</pre></div>
+```
 
-[![](../covers/spending.svg)](public-spending.qmd)
-[Of nine kinds of public spending in Turkey, only two are evening out](public-spending.qmd)
+::::
 
-[![](../covers/energy.svg)](energy-and-materials.qmd)
-[Being good with energy doesn’t always make a country good with materials](energy-and-materials.qmd)
+::: {.devam}
+## Other papers
+
+[![](../covers/spending.svg)](public-spending.qmd){.pic}
+[Public spending converges across Turkish provinces in only two of nine categories](public-spending.qmd)
+[*Social Indicators Research*, 2021]{.d}
+
+[![](../covers/materials.svg)](europe-materials.qmd){.pic}
+[Europe’s domestic material use has fallen. Its material footprint has grown](europe-materials.qmd)
+[*Resources Policy*, 2021]{.d}
+
 :::
+
+```{=html}
+<script src="../js/turkey.js"></script><script src="../js/graphs.js"></script><script>turkey("map",["FI"])</script><script src="../js/makale.js"></script>
+```
