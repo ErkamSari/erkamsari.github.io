@@ -1,12 +1,15 @@
 ```{=html}
-<div class="feed list">
-<% items.slice().sort((a,b)=>Number(a.rank)-Number(b.rank)).forEach((item, i) => { %>
-<article class="story<%= i === 0 ? ' top' : '' %>" <%= metadataAttrs(item) %>>
-<a class="pic" href="<%- item.path %>" tabindex="-1" aria-hidden="true"><img src="<%- item.cover %>" alt=""></a>
-<div class="txt"><p class="kind"><%= item.kind %></p>
-<h2><a href="<%- item.path %>"><%= item.title %></a></h2>
-<p class="sum"><%= item.description %></p></div>
+<section class="akis" aria-labelledby="akis-t">
+<div class="akis-bas"><h2 id="akis-t">Papers, told briefly</h2><button type="button" class="dur" hidden>Pause</button></div>
+<div class="serit list" tabindex="0" role="group" aria-label="Papers, scroll sideways">
+<% items.slice().sort((a,b)=>Number(a.rank)-Number(b.rank)).forEach((item) => { %>
+<article class="story" <%= metadataAttrs(item) %>>
+<a class="pic" href="<%- item.path %>" tabindex="-1" aria-hidden="true"><img src="<%- item.cover %>" alt="" draggable="false"></a>
+<p class="kind"><%= item.kind %></p>
+<h3><a href="<%- item.path %>" draggable="false"><%= item.title %></a></h3>
+<p class="sum"><%= item.description %></p>
 </article>
 <% }) %>
 </div>
+</section>
 ```

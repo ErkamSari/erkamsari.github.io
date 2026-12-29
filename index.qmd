@@ -6,14 +6,47 @@ listing:
   id: feed
   contents:
     - papers
-    - path: dersler/iklim-1/index.html
-      title: "Çevre ve İklim Maliyesi I: sekiz bölümlük etkileşimli ders notu"
-      description: "Piyasalardan emisyon ticaretine. Oynatılabilir grafikler, sayısal örnekler ve çözümlü sorular."
-      kind: "Dersler, in Turkish"
-      cover: "covers/dersler.svg"
-      rank: 5
   template: feed.ejs
 ---
 
+::: {.now}
+::: {.now-main}
+# I’m writing a textbook, one chapter at a time
+
+It covers environmental and climate public finance, it’s in Turkish, and you can drag the graphs. Three of the eight chapters are finished. Bargaining over pollution comes next.
+
+```{=html}
+<ol class="prog" aria-label="Chapters of Çevre ve İklim Maliyesi I">
+<li class="done"><a href="dersler/iklim-1/piyasa-dengesi.html"><b>1</b><span lang="tr">Piyasalar</span></a></li>
+<li class="done"><a href="dersler/iklim-1/kamusal-mallar.html"><b>2</b><span lang="tr">Kamusal mallar</span></a></li>
+<li class="done"><a href="dersler/iklim-1/dissalliklar.html"><b>3</b><span lang="tr">Dış&shy;sal&shy;lıklar</span></a></li>
+<li class="next"><a href="dersler/iklim-1/coase-pazarligi.html"><b>4</b><span lang="tr">Coase pazarlığı</span><em>Next</em></a></li>
+<li><a href="dersler/iklim-1/komuta-ve-kontrol.html"><b>5</b><span lang="tr">Komuta ve kontrol</span></a></li>
+<li><a href="dersler/iklim-1/pigou-vergisi.html"><b>6</b><span lang="tr">Pigou vergisi</span></a></li>
+<li><a href="dersler/iklim-1/pigou-subvansiyonu.html"><b>7</b><span lang="tr">Pigou süb&shy;van&shy;si&shy;yonu</span></a></li>
+<li><a href="dersler/iklim-1/emisyon-ticareti.html"><b>8</b><span lang="tr">Emisyon ticareti</span></a></li>
+</ol>
+```
+:::
+
+::: {.now-side}
+## Teaching
+
+Environmental and Climate Public Finance I this term. Part II and the Public Finance Seminars start in spring. [Lecture notes](dersler/index.qmd)
+
+## Research
+
+Public economics, with interests in political economy and in environmental and climate economics. [CV](cv.qmd)
+
+::: {.tarih}
+Updated December 2026
+:::
+:::
+:::
+
 ::: {#feed}
 :::
+
+```{=html}
+<script src="js/akis.js" defer></script>
+```
