@@ -1,174 +1,627 @@
 ---
 title: "Pigou vergisi"
 subtitle: "Bölüm 7"
+number-sections: true
+number-depth: 2
+body-classes: kitap bolum7
 description: "Doğru vergi kaç lira?"
 ---
 
-::: {.hedef}
-**Bu bölümün sonunda** optimal vergi oranını bulabilecek, verginin kime ne kadara mal olduğunu hesaplayabilecek ve verginin neden en ucuz azaltımı kendiliğinden sağladığını gösterebileceksiniz.
+## Eksik satır {#sec-giris}
+
+Bir santral müdürünün masasındaki deftere bakalım. Defterde satılan elektriğin geliri var. Kömürün, işçinin, bakımın maliyeti var. Dumanın mahallelere verdiği zarar ise yok. Müdür bu satırı saklamıyor. Kimse ona böyle bir fatura göndermediği için satır hiç açılmamış.
+
+Arthur Cecil Pigou'nun 1920'de yazdığı kitaptaki fikir, bu satırı deftere eklemektir [1]. Devlet üretilen her kWh için bir vergi alır. Müdür dumanı düşünmek zorunda kalmaz, vergiyi düşünmesi yeter. Vergi doğru seçilmişse iki düşünce aynı karara götürür.
+
+Bütün mesele "doğru seçilmişse" sözündedir. Bu bölümde şu sorulara cevap arayacağız:
+
+1. Doğru vergi kaç liradır?
+2. Vergiyi yanlış koyarsak ne olur?
+3. Vergiyi gerçekte kim öder, kim kazanır?
+4. Bu vergi hangi durumlarda işe yaramaz?
+
+::: {.not}
+**Bu bölümde vergi neyin üzerinde?** Vergiyi üretilen *elektrikten* alıyoruz: kWh başına şu kadar lira. Bacadan çıkan *dumandan* alınan vergi başka bir araçtır ve ayrı bir bölümü hak eder. İkisinin farkını bu bölümün sonunda göreceğiz.
 :::
 
-Kirliliği vergiyle azaltacağız. Vergi kaç lira olsun? "Ne kadar yüksek olursa o kadar iyi" diyebilirsiniz, çünkü yüksek vergi daha az kirlilik demektir.
+### Kasabanın eğrileri
 
-Bu cevap yanlış. Yüksek vergi, düşük vergi kadar zararlı olabilir.
+Üçüncü bölümün sonundaki kasabaya dönüyoruz. $Q$, bin kWh olarak aylık üretimdir. Bütün fiyatlar kWh başına TL'dir.
 
-## Eksik fiyatı yerine koymak
+| Sembol | Adı | Kasabamızda |
+|:--|:--|:--|
+| $MF(Q)$ | Marjinal fayda: bir kWh'in hanelere değeri | $10 - Q/150$ |
+| $MM(Q)$ | Marjinal özel maliyet: bir kWh'in santrallere maliyeti | $1 + Q/300$ |
+| $MZ(Q)$ | Marjinal zarar: bir kWh'in mahallelere maliyeti | $Q/300$ |
+| $MSM(Q)$ | Marjinal sosyal maliyet: $MM + MZ$ | $1 + Q/150$ |
 
-Üçüncü bölümden biliyoruz: fabrika $MÖM = 20 + Q$ maliyetine bakar ve 40 birim üretir. Balıkçının birim başına $D = 30$ TL zararını görmez. Etkin miktar 25 birimdir.
+: Tablo 7.1. Kasabanın dört eğrisi.
+
+İki sonucu hatırlayalım. Piyasa $MF = MM$ olan yerde, yani 900 bin kWh'te ve 4 TL fiyatta durur. Kasaba için en iyisi ise $MF = MSM$ olan yerdir: $Q^* = 675$ bin kWh. Aradaki fark kasabaya her ay 337,5 bin TL kaybettirir.
+
+## Vergi santralin kararını nasıl değiştirir? {#sec-karar}
+
+### Maliyet eğrisi yukarı kayar
+
+Devlet üretilen her kWh için $t$ TL alsın. Santral bir kWh daha üretirse artık iki şey öder: kendi maliyetini ve vergiyi. Bu toplama $MM_t$ diyelim:
+
+$$MM_t(Q) = MM(Q) + t \tag{7.1}$$
+
+$MM_t$, eski $MM$ eğrisinin $t$ kadar yukarı kaymış hâlidir. Eğimi değişmez, çünkü vergi her kWh için aynıdır.
 
 ::: {.tanim}
-**Pigou vergisi.** Bir faaliyetin başkalarına verdiği marjinal zarar kadar, o faaliyetten alınan birim vergi.
+**Tanım 7.1 (Pigou vergisi).** Dışsallık yaratan bir malın üretiminden birim başına alınan ve etkin üretimdeki marjinal zarara eşit olan vergidir:
+$$t^* = MZ(Q^*) \tag{7.2}$$
 :::
 
-Birim başına $t$ TL vergi koyalım. Fabrikanın her birim için ödediği artık $20 + Q + t$ olur. Yeni denge:
+### Neden tam olarak $MZ(Q^*)$?
 
-$$100 - Q = 20 + Q + t$$
+Üç satır yeter. Fiyatı tek başına değiştiremeyen santral, son kWh'in fiyatı ona maliyetine eşit olana kadar üretir:
 
-$$2Q = 80 - t$$
+$$p = MM(Q) + t$$
 
-$$Q = \frac{80 - t}{2}$$ {#eq-qt}
+Haneler de $p = MF(Q)$ olana kadar satın alır. Kasabanın istediği ise şudur:
 
-Etkin miktar da aynı biçimdeydi:
+$$MF(Q^*) = MM(Q^*) + MZ(Q^*)$$
 
-$$Q^* = \frac{80 - D}{2}$$
+İki satırı yan yana koyun. Piyasanın $Q^*$'da durması için $t$'nin, $MZ(Q^*)$'nin yerine geçmesi gerekir. Daha uzun ve tam ispatı merak ediyorsanız üçüncü bölümün [ekinde](dissalliklar.qmd#sec-cozum) bulabilirsiniz.
 
-İkisinin eşit olması için tek bir vergi vardır.
+### Kasabanın sayılarıyla
 
-::: {.sonuc}
-**Pigou kuralı.** Optimal vergi marjinal zarara eşittir:
-$$t^* = D$$
-Zarar üretimle değişiyorsa vergi, **etkin miktardaki** marjinal zarara eşitlenir.
-:::
+Önce $t$'yi bilmiyormuş gibi yapalım ve piyasanın her $t$ için nerede duracağını bulalım. $MF = MM_t$ yazıyoruz:
 
-Örneğimizde $t^* = 30$ TL ve $Q = (80 - 30)/2 = 25$.
+$$10 - \frac{Q}{150} = 1 + \frac{Q}{300} + t$$
+
+$Q$'lu terimleri sağa, diğerlerini sola toplayalım:
+
+$$9 - t = \frac{Q}{300} + \frac{2Q}{300} = \frac{Q}{100}$$
+
+$$Q(t) = 900 - 100\,t \tag{7.3}$$
+
+Bu denklem çok işimize yarayacak. Verginin her 1 lirası üretimi 100 bin kWh azaltıyor.
+
+Doğru vergi, etkin üretimdeki marjinal zarardır:
+
+$$t^* = MZ(675) = \frac{675}{300} = 2{,}25 \text{ TL/kWh}$$
+
+(7.3) ile kontrol edelim: $Q = 900 - 100 \times 2{,}25 = 675$. Tam olarak istediğimiz yer.
 
 ::: {.sekil}
 ```{=html}
-<div class="lab" id="g"></div>
+<div id="g-vergi"></div>
 ```
-**Şekil 7.1.** Vergiyi değiştirin. Kırmızı alan refah kaybı, sarı alan vergi hasılatıdır. Vergi zararı geçince kayıp geri gelir.
+**Şekil 7.1.** Soldaki tutamağı yukarı sürükleyerek vergiyi artırın. Turuncu $MM_t$ eğrisi yukarı kayar. Kesikli $MSM$ eğrisini, $MF$'nin de geçtiği noktada kestiği an vergi doğrudur. Kırmızı alan refah kaybıdır.
 :::
 
-## Yanlış verginin bedeli
+Grafikte iki fiyata birden bakın. $MM_t$'nin $MF$'yi kestiği yükseklik **hanelerin ödediği** fiyattır: 5,50 TL. Aynı noktadan aşağı inip $MM$'ye vardığınız yükseklik **santralde kalan** paradır: 3,25 TL. Aradaki 2,25 TL vergidir.
 
-Vergi $D$'den farklıysa üretim $Q^*$'dan sapar:
+::: {.sezgi}
+**$MM_t$ ile $MSM$ aynı eğri değildir.** $MSM$ daha diktir, çünkü zarar üretimle birlikte artar. Vergi ise her kWh için aynıdır. İki eğri yalnızca $Q^*$'da buluşur. Bu yeterlidir, çünkü santralin kararını veren son kWh'tir. İlk kWh'in vergisi zararından fazladır, ama o kWh zaten üretilmeye değer.
+:::
 
-$$Q - Q^* = \frac{80 - t}{2} - \frac{80 - D}{2} = \frac{D - t}{2}$$
+## Hangi zarar? {#sec-hangi}
 
-Kayıp, tabanı bu sapma, yüksekliği $D - t$ olan üçgendir:
+### En kolay yapılan hata
 
-$$\text{Kayıp} = \frac{1}{2} \times \frac{D - t}{2} \times (D - t) = \frac{(D - t)^2}{4}$$ {#eq-vkayip}
+Bir uzman belediyeye rapor yazıyor: "Bugün 900 bin kWh üretiliyor. Son kWh'in zararı $900/300 = 3$ TL. Demek ki vergi 3 TL olmalı."
 
-Kare iki şey söyler. Küçük hataların bedeli küçüktür: $t = 25$ iken kayıp yalnızca 6,25 TL. Ve fazlanın bedeli eksiğinkiyle aynıdır: $t = 60$ iken kayıp 225 TL, yani hiç vergi olmamasıyla aynı.
-
-## Vergiyi kim öder?
-
-Vergiyi fabrika yatırır. Ama fiyat da değişir. $t = 30$ iken:
-
-- Alıcının ödediği fiyat: $100 - 25 = 75$ TL. Önce 60 TL'ydi, 15 TL arttı.
-- Satıcının eline geçen: $75 - 30 = 45$ TL. Önce 60 TL'ydi, 15 TL azaldı.
-
-Yük yarı yarıya bölündü, çünkü bu örnekte talep ve arz eğrilerinin eğimleri eşit. Genel kural: fiyata daha az tepki verebilen taraf daha çok öder.
-
-## Refah hesabı
-
-| | Vergisiz ($Q = 40$) | $t = 30$ ($Q = 25$) |
-|:--|--:|--:|
-| Tüketici rantı | 800 | 312,5 |
-| Üretici rantı | 800 | 312,5 |
-| Vergi hasılatı | 0 | 750 |
-| Balıkçının zararı | −1200 | −750 |
-| **Toplam** | **400** | **625** |
-
-Alıcı ve fabrika kaybediyor. Devlet ve balıkçı kazanıyor. Toplam 225 TL artıyor: üçüncü bölümde bulduğumuz refah kaybı tam olarak bu kadardı.
+Hesap doğru, sonuç yanlış. (7.3)'e göre 3 TL vergi üretimi $900 - 300 = 600$ bin kWh'e indirir. Bu, en iyi miktardan 75 bin kWh azdır. 600 bin kWh'te son kWh'in zararı artık 3 değil, 2 TL'dir. Vergi, düzelttiği dünyanın değil, geride bıraktığı dünyanın zararına göre konmuştur.
 
 ::: {.hata}
-**Sık yapılan hata.** Vergi hasılatı kayıp değildir. Alıcıdan ve satıcıdan devlete geçen paradır. Kaybolan, yalnızca üretilmeyen birimlerin değeridir.
+**Sık yapılan hata: vergiyi bugünkü zarara eşitlemek.** Verginin amacı bugünkü üretimi değiştirmektir. Üretim değişince son kWh'in zararı da değişir. Doğru vergi, *varmak istediğimiz* yerdeki zarardır.
 :::
 
-Hasılatın balıkçıya verilmesi de şart değildir. Etkin miktar için gereken, fabrikanın doğru fiyatı görmesidir. Paranın nereye gideceği ayrı bir karardır.
+Zarar her kWh için aynı olsaydı bu hata ortaya çıkmazdı, çünkü bugünkü zarar ile varacağımız yerdeki zarar aynı sayı olurdu. Zarar artıyorsa bugünkü zarar her zaman fazla yüksek bir vergi verir.
 
-## İki fabrika, tek vergi
+### Yanlış verginin bedeli
 
-Altıncı bölümdeki soruya dönelim. Devlet, fabrikaların maliyetini bilmeden en ucuz paylaşımı nasıl bulur?
+Vergi $t$ iken üretim, en iyi üretimden ne kadar uzaktır? (7.3)'ü kullanalım:
 
-$A$ ve $B$ adında iki fabrika olsun. Önlem alınmazsa her biri 60 ton salıyor. Marjinal azaltım maliyetleri $MAM_A = 2a_A$ ve $MAM_B = 4a_B$ TL'dir. Devlet toplam 60 ton azaltım istiyor. Beşinci bölümde gördüğümüz gibi en ucuz paylaşımda iki marjinal maliyet eşittir: $2a_A = 4a_B$ ve $a_A + a_B = 60$. Buradan $a_A = 40$, $a_B = 20$ ton çıkar.
+$$Q(t) - Q^* = (900 - 100t) - 675 = 100\,(2{,}25 - t)$$
 
-Bu kez vergiyi ton emisyon başına koyalım: $\tau = 80$ TL. ($\tau$, "tau" okunur. Birim ürün vergisi $t$ ile karışmasın diye ayrı harf kullanıyoruz.)
+Bu uzaklıkta sosyal maliyet ile fayda arasındaki fark şudur:
 
-Fabrika bir ton azaltırsa 80 TL vergiden kurtulur. Azaltmanın maliyeti bundan düşükse azaltır. Yani $MAM = \tau$ olana kadar:
+$$MSM(Q) - MF(Q) = \left(1 + \frac{Q}{150}\right) - \left(10 - \frac{Q}{150}\right) = \frac{Q}{75} - 9 = \frac{Q - 675}{75}$$
 
-$$2a_A = 80 \Rightarrow a_A = 40$$
+Kayıp, tabanı üretimdeki sapma, yüksekliği bu fark olan üçgendir:
 
-$$4a_B = 80 \Rightarrow a_B = 20$$
+$$\text{Kayıp}(t) = \frac{1}{2} \times \frac{(Q - 675)^2}{75} = \frac{100^2\,(2{,}25 - t)^2}{150} = \frac{200}{3}\,(t - 2{,}25)^2 \tag{7.4}$$
 
-Toplam 60 ton. Bu, yukarıda bulduğumuz en ucuz paylaşımın aynısı. Devlet kimseye maliyetini sormadı. Herkes aynı fiyatı gördüğü için marjinal maliyetler kendiliğinden eşitlendi.
+| Vergi (TL/kWh) | Üretim (bin kWh) | Refah kaybı (bin TL/ay) |
+|--:|--:|--:|
+| 0 | 900 | 337,5 |
+| 1,5 | 750 | 37,5 |
+| 2 | 700 | 4,2 |
+| **2,25** | **675** | **0** |
+| 3 | 600 | 37,5 |
+| 4,5 | 450 | 337,5 |
 
-Bir üstünlüğü daha var: azaltmayı bırakmanın hiçbir noktası bedava değildir. Kalan her ton için vergi ödendiğinden, daha ucuz bir yöntem bulmak hep kazandırır.
+: Tablo 7.2. Yanlış verginin bedeli.
 
-## Zorluklar
+Tablodan iki ders çıkıyor. Birincisi, **küçük hatanın bedeli çok küçüktür**. Uzmanın 3 TL'lik vergisi yanlıştır, ama vergisizliğin kaybettirdiğinin dokuzda birini kaybettirir. Zararı kuruşu kuruşuna bilmiyoruz diye hiç vergi koymamak kötü bir seçimdir. İkincisi, **fazla vergi de zararlıdır**. Vergi 4,5 TL olursa kasaba hiç vergi olmadığı günkü kadar kaybeder. Bu kez neden çok duman değil, eksik elektriktir.
 
-1. **Zararı ölçmek.** $D$ kaç lira? Sağlığın, bir türün, elli yıl sonraki bir selin fiyatını bulmak gerekir.
-2. **Miktar garantisi yoktur.** Devlet fiyatı belirler, emisyonun ne kadar düşeceği fabrikaların maliyetine bağlıdır.
-3. **Gelir dağılımı.** Enerji vergisi, gelirinin büyük kısmını enerjiye harcayan yoksul haneleri oransal olarak daha çok etkileyebilir. Hasılatın nasıl kullanıldığı bu yüzden önemlidir.
-4. **Sınır ötesi kaçış.** Bir ülke vergi koyar, diğeri koymazsa üretim taşınabilir.
+### Doğru vergiyi bulmak için deneme
 
-## Özet
+Belediyenin eğrileri bilmediğini düşünelim. Tek yapabildiği, her yıl o yılki son kWh'in zararını ölçmektir. Uzmanın yöntemini bir kez değil, her yıl uygulasın: gelecek yılın vergisi, bu yıl ölçülen zarar olsun. $t_k$, $k$ numaralı yılın vergisi ise:
 
-- Optimal vergi, etkin miktardaki marjinal zarara eşittir.
-- Verginin fazlası da eksiği gibi refah kaybettirir.
-- Yük, alıcı ile satıcı arasında bölünür.
-- Tek bir emisyon vergisi, azaltımı en ucuz biçimde paylaştırır.
+$$t_{k+1} = MZ\big(Q(t_k)\big) = \frac{900 - 100\,t_k}{300} = 3 - \frac{t_k}{3} \tag{7.5}$$
 
-## Sorular
+İlk yıl vergi 3 TL olsun:
 
-**1.** Zarar $D = 20$ TL. Optimal vergiyi, miktarı, alıcının ödediği fiyatı ve hasılatı bulun.
+| Yıl | Vergi (TL) | Üretim (bin kWh) | Ölçülen zarar (TL) |
+|:-:|--:|--:|--:|
+| 1 | 3 | 600 | 2 |
+| 2 | 2 | 700 | 2,33 |
+| 3 | 2,33 | 667 | 2,22 |
+| 4 | 2,22 | 678 | 2,26 |
+
+: Tablo 7.3. Her yıl düzeltilen vergi.
+
+Vergi bir fazla, bir eksik kalarak 2,25'e yaklaşıyor. Bunun nedenini görmek için (7.5)'in iki yanından 2,25 çıkaralım:
+
+$$t_{k+1} - 2{,}25 = 0{,}75 - \frac{t_k}{3} = -\frac{1}{3}\,(t_k - 2{,}25)$$
+
+Her yıl hata üçte birine iniyor ve yön değiştiriyor. Belediye hanelerin faydasını da santrallerin maliyetini de öğrenmeden doğru yere vardı.
+
+::: {.sekil}
+```{=html}
+<div id="g-arama"></div>
+```
+**Şekil 7.2.** İlk yılın vergisini değiştirin. Nereden başlarsanız başlayın, birkaç yıl içinde 2,25 TL'ye yaklaşırsınız.
+:::
+
+::: {.not}
+**Bu yöntem her zaman çalışır mı?** Hayır. Hata bizim kasabada üçte birine iniyor, çünkü marjinal zararın eğimi ($1/300$), $MF$ ile $MM$'nin eğimlerinin toplamının ($1/100$) üçte biridir. Zararın eğimi bu toplamdan büyük olsaydı hata her yıl *büyürdü* ve vergi doğru sayının iki yanında savrulurdu. Ayrıca santraller her yıl değişen bir vergiye göre yatırım yapmakta zorlanır.
+:::
+
+## Vergiyi kim öder? {#sec-kim}
+
+### Parayı yatıran ile yükü taşıyan
+
+Belediyeye parayı santral yatırıyor. Haneler makbuzda vergi satırı görmüyor bile. Ama Şekil 7.1'de fiyat 4 TL'den 5,50 TL'ye çıktı.
+
+| | Vergiden önce | Vergiden sonra | Fark |
+|:--|--:|--:|--:|
+| Hanelerin ödediği (TL/kWh) | 4 | 5,50 | +1,50 |
+| Santralde kalan (TL/kWh) | 4 | 3,25 | −0,75 |
+| Vergi (TL/kWh) | 0 | 2,25 | 2,25 |
+
+: Tablo 7.4. 2,25 TL'nin yükü.
+
+Verginin üçte ikisini haneler, üçte birini santraller taşıyor. Neden yarı yarıya değil?
+
+### Genel kural
+
+Eğrileri harflerle yazalım: $MF = \alpha - \beta Q$ ve $MM = \gamma + \delta Q$. $\beta$ talebin, $\delta$ arzın eğimidir. Vergili dengeyi bulalım:
+
+$$\alpha - \beta Q = \gamma + \delta Q + t \quad\Rightarrow\quad Q(t) = \frac{\alpha - \gamma - t}{\beta + \delta} \tag{7.6}$$
+
+Demek ki vergi üretimi $t/(\beta + \delta)$ kadar azaltır. Hanelerin ödediği fiyat, $MF$ eğrisi boyunca bu azalışın $\beta$ katı kadar yükselir. Santralde kalan fiyat ise $MM$ eğrisi boyunca $\delta$ katı kadar düşer:
+
+::: {.onerme}
+**Önerme 7.1 (Yükün paylaşımı).** Birim başına $t$ TL verginin yükü, eğimlerle orantılı olarak bölünür:
+$$\text{hanelerin payı} = \frac{\beta}{\beta + \delta}, \qquad \text{santrallerin payı} = \frac{\delta}{\beta + \delta} \tag{7.7}$$
+:::
+
+Kasabamızda $\beta = 1/150$ ve $\delta = 1/300$'dür. Hanelerin payı şudur:
+
+$$\frac{1/150}{1/150 + 1/300} = \frac{2/300}{3/300} = \frac{2}{3}$$
+
+::: {.sezgi}
+**Kaçamayan öder.** Eğrisi dik olan taraf, fiyat değişince miktarını az değiştirebilen taraftır. Isınmak zorunda olan bir aile elektrikten kolay kolay vazgeçemez. Santral de kazanını ertesi gün başka bir işte kullanamaz. Hangisinin başka seçeneği daha azsa vergi onun üzerinde kalır.
+:::
+
+::: {.sekil}
+```{=html}
+<div id="g-kim"></div>
+```
+**Şekil 7.3.** Hanelerin ve santrallerin vazgeçme gücünü değiştirin. Vergi hep 2,25 TL'dir. Mavi alan hanelerin, yeşil alan santrallerin ödediği kısımdır.
+:::
+
+### Vergiyi haneler yatırsaydı?
+
+Bir siyasetçi şöyle diyor: "Halktan değil, santrallerden alacağız." Bunun bir anlamı var mı? Vergiyi bu kez hanelerden alalım. Haneler santrale $p$, belediyeye $t$ öder. Bir kWh onlara $p + t$'ye mal olur, bu yüzden $p + t = MF(Q)$ olana kadar satın alırlar. Santral için vergi yoktur: $p = MM(Q)$. İkisini birleştirelim:
+
+$$MF(Q) = MM(Q) + t$$
+
+Bu, baştaki denklemin aynısıdır. Üretim yine 675 bin kWh, hanelerin cebinden çıkan yine 5,50 TL, santralde kalan yine 3,25 TL olur. **Yükü yasa değil, eğimler dağıtır.**
+
+## Kim kazanır, kim kaybeder? {#sec-refah}
+
+### Dört hesap
+
+Her grubun vergiden önceki ve sonraki durumunu karşılaştıralım. Hanelerin ve santrallerin rantını birinci bölümdeki gibi üçgenlerle buluyoruz. Haneler için üçgenin yüksekliği $10 - p$, santraller için $p - 1$'dir.
+
+| Grup | Vergisiz | 2,25 TL vergiyle | Fark |
+|:--|--:|--:|--:|
+| Haneler: $\frac{1}{2}Q(10 - p)$ | 2700 | 1518,75 | **−1181,25** |
+| Santraller: $\frac{1}{2}Q(p_s - 1)$ | 1350 | 759,375 | **−590,625** |
+| Devlet: $t\,Q$ | 0 | 1518,75 | **+1518,75** |
+| Mahalleler: $-Q^2/600$ | −1350 | −759,375 | **+590,625** |
+| **Kasaba** | **2700** | **3037,5** | **+337,5** |
+
+: Tablo 7.5. Verginin dört grup üzerindeki etkisi (bin TL/ay). $p_s$ santralde kalan fiyattır.
+
+Son satırdaki 337,5 bin TL, piyasanın her ay kaybettirdiği paranın ta kendisidir. Vergi onu geri getirdi.
+
+Ama tabloya bir siyasetçi gibi bakın. Kaybeden iki grup kalabalık ve kaybını her ay faturada görüyor. Mahalleler daha az öksürüyor, ama kimse onlara "bu ay 590 bin TL kazandınız" diye bir makbuz göndermiyor. Verginin neden zor kabul edildiği bu tabloda yazılıdır.
+
+::: {.hata}
+**Sık yapılan hata: vergi gelirini kayıp saymak.** 1518,75 bin TL yok olmadı. Hanelerden ve santrallerden devlete geçti. Onunla okul yapılabilir ya da para geri verilebilir.
+:::
+
+### Aynı vergi, dumansız piyasa
+
+Başka derslerde bir verginin refahı *azalttığını* duymuş olabilirsiniz. Burada ise vergi refahı artırdı. Hangisi doğru? İkisi de.
+
+Elektriğin hiç duman çıkarmadığını düşünün ve aynı 2,25 TL'yi koyun. Mahallelerin satırı sıfır olur. Geriye şu kalır:
+
+$$-1181{,}25 - 590{,}625 + 1518{,}75 = -253{,}125 \text{ bin TL/ay}$$
+
+Vergi haneler ile santraller arasındaki faydalı alışverişlerin bir kısmını durdurdu ve karşılığında hiçbir şey vermedi. Dumanlı kasabada da bu 253,125 bin TL'lik kayıp vardır. Ama yanında 590,625 bin TL'lik temiz hava gelir:
+
+$$590{,}625 - 253{,}125 = 337{,}5 \text{ bin TL/ay}$$
+
+::: {.sonuc}
+**Pigou vergisi neden farklıdır?** Sıradan bir vergi, doğru çalışan bir piyasayı bozar. Pigou vergisi, zaten yanlış çalışan bir piyasayı düzeltir. Devletin topladığı para aynıdır, toplarken yarattığı etki terstir.
+:::
+
+::: {.sekil}
+```{=html}
+<div id="g-refah"></div>
+```
+**Şekil 7.4.** Vergiyi değiştirin, sonra "dumansız piyasa" düğmesine basın. Aynı verginin en sağdaki sütunda ne yaptığına bakın.
+:::
+
+### Parayı geri versek?
+
+Belediye topladığı parayı kasabadaki 5000 haneye eşit olarak dağıtsın. Her türden bin hane var. Hane başına düşen pay şudur:
+
+$$\frac{1518{,}75 \text{ bin TL}}{5000} = 303{,}75 \text{ TL/ay}$$
+
+Üç kişilik ailenin talebi $300 - 30p$ idi. Fiyat 4 TL iken 180 kWh, 5,50 TL iken 135 kWh kullanır. Kaybı, bu iki miktarın ortalaması ile fiyat artışının çarpımıdır:
+
+$$\frac{180 + 135}{2} \times 1{,}5 = 236{,}25 \text{ TL/ay}$$
+
+303,75 TL geri aldığı için aile her ay 67,5 TL kazançlı çıkar. Aynı hesabı herkes için yapalım:
+
+| Hane | Önce (kWh) | Sonra (kWh) | Kaybı (TL) | Geri aldığı (TL) | Net (TL/ay) |
+|:--|--:|--:|--:|--:|--:|
+| Öğrenci evi | 90 | 67,5 | 118,13 | 303,75 | **+185,62** |
+| Emekli çift | 150 | 112,5 | 196,88 | 303,75 | **+106,87** |
+| Üç kişilik aile | 180 | 135 | 236,25 | 303,75 | **+67,50** |
+| Dört kişilik aile | 210 | 157,5 | 275,63 | 303,75 | **+28,12** |
+| Klimalı büyük ev | 270 | 202,5 | 354,38 | 303,75 | **−50,63** |
+
+: Tablo 7.6. Vergi geri dağıtılırsa.
+
+Beş hane türünden dördü, temiz havayı hiç saymadan kazançlı çıkıyor. Bu nasıl mümkün? Dağıtılan paranın içinde santrallerin taşıdığı üçte bir de var.
+
+Peki parayı geri verince vergi boşa gitmez mi? Gitmez. Aile ne kadar elektrik kullanırsa kullansın aynı 303,75 TL'yi alır. Bir kWh daha kullanmak ona hâlâ 5,50 TL'ye mal olur. Karar aynı kalır, yalnızca cüzdan değişir.
+
+## Tek satıcı varsa {#sec-tekel}
+
+Şimdiye kadar hiçbir santral fiyatı tek başına değiştiremiyordu. Beş santrali tek bir şirketin satın aldığını düşünelim. Böyle bir şirkete **tekel** denir.
+
+Tekel fazla satmak için fiyatı düşürmek zorunda olduğunu bilir. Fiyat düşünce daha önce pahalıya sattığı kWh'lerden de daha az kazanır. Geliri şudur:
+
+$$\text{Gelir} = \left(10 - \frac{Q}{150}\right) Q = 10Q - \frac{Q^2}{150}$$
+
+Bir kWh daha satmanın getirdiği gelire **marjinal gelir** denir. $MG$ ile gösterelim. Gelirin türevidir:
+
+$$MG(Q) = 10 - \frac{Q}{75} \tag{7.8}$$
+
+Tekel, $MG$ maliyetine eşit olana kadar üretir:
+
+$$10 - \frac{Q}{75} = 1 + \frac{Q}{300} \quad\Rightarrow\quad 9 = \frac{5Q}{300} \quad\Rightarrow\quad Q = 540 \text{ bin kWh}$$
+
+Fiyat $10 - 540/150 = 6{,}40$ TL olur. Dikkat edin: 540, etkin üretim olan 675'in *altındadır*. Tekel havayı temiz tutmak istediği için değil, pahalı satmak istediği için az üretiyor.
+
+Şimdi belediye kitaptaki kuralı uygulasın ve 2,25 TL vergi koysun:
+
+$$10 - \frac{Q}{75} = 3{,}25 + \frac{Q}{300} \quad\Rightarrow\quad Q = 405 \text{ bin kWh}$$
+
+Refahı $W(Q) = 9Q - Q^2/150$ ile hesaplayalım. Bu, $MF - MSM$ farkının sıfırdan $Q$'ya kadar toplamıdır.
+
+| Durum | Üretim (bin kWh) | Fiyat (TL) | Refah (bin TL/ay) |
+|:--|--:|--:|--:|
+| Rekabet, vergi yok | 900 | 4 | 2700 |
+| **Rekabet, 2,25 TL vergi** | **675** | **5,50** | **3037,5** |
+| Tekel, vergi yok | 540 | 6,40 | 2916 |
+| Tekel, 2,25 TL vergi | 405 | 7,30 | 2551,5 |
+
+: Tablo 7.7. Aynı vergi, iki piyasa.
+
+Aynı vergi rekabet varken kasabaya 337,5 bin TL kazandırıyordu. Tekel varken 364,5 bin TL kaybettiriyor. James Buchanan 1969'da bu uyarıyı yapmıştı [2].
+
+::: {.sekil}
+```{=html}
+<div id="g-tekel"></div>
+```
+**Şekil 7.5.** Önce rekabette, sonra tekelde vergiyi açıp kapatın. Kırmızı alan, en iyi üretimden uzaklaşmanın bedelidir. Noktalı çizgi marjinal gelirdir.
+:::
+
+::: {.sezgi}
+**İki hata birbirini götürebilir.** Dışsallık piyasaya fazla ürettirir, tekel az ürettirir. İki sorun aynı yerde ise birbirlerini kısmen düzeltirler. Yalnızca birini gidermek işi kötüleştirebilir.
+:::
+
+::: {.hata}
+**Sık yapılan hata: "Demek ki tekellerden kirlilik vergisi alınmaz."** Sonuç, zararın büyüklüğüne bağlıdır. Zarar yeterince büyükse tekel bile fazla üretir ve vergi yine gerekir. Yedinci soruda sınırı bulacaksınız.
+:::
+
+## Bu verginin göremediği şey {#sec-gormez}
+
+### Filtre takan santral ne kazanır?
+
+Beş santralin defterine tekrar bakalım. Vergiden sonra her birinin eline kWh başına 3,25 TL geçiyor. Birinci bölümdeki arz denklemlerini kullanalım:
+
+| Santral | Önce (bin kWh/ay) | Sonra (bin kWh/ay) | Önce (ton/yıl) | Sonra (ton/yıl) | Bir kWh'in dumanı (gram) |
+|:-:|--:|--:|--:|--:|--:|
+| 1 | 60 | 45 | 18 | 13,5 | 25 |
+| 2 | 120 | 90 | 18 | 13,5 | 12,5 |
+| 3 | 180 | 135 | 18 | 13,5 | 8,3 |
+| 4 | 240 | 180 | 18 | 13,5 | 6,3 |
+| 5 | 300 | 225 | 18 | 13,5 | 5 |
+| **Toplam** | **900** | **675** | **90** | **67,5** | |
+
+: Tablo 7.8. Üretim vergisi santrallere ne yaptı?
+
+Son sütuna bakın. 1 numaralı santralin bir kWh'i, 5 numaranınkinden **beş kat** fazla duman çıkarıyor. İkisi de kWh başına aynı 2,25 TL'yi ödüyor. Vergi, temiz elektriği kirli elektrikten ayırt edemiyor.
+
+Şimdi 5 numaranın müdürü kömürünü yıkamayı düşünsün. Beşinci bölümde bunun 4 tonu, tonu 24 bin TL'den azalttığını görmüştük. Bunun için yılda 96 bin TL gerekir. Karşılığında vergisi ne kadar azalır?
+
+$$\text{Vergi} = 2{,}25 \times (\text{üretilen kWh})$$
+
+Bu denklemde duman yok. Müdür kömürü yıkarsa vergisi bir kuruş bile azalmaz. Öyleyse yıkamaz.
+
+::: {.sonuc}
+**Üretim vergisinin bıraktığı tek yol.** kWh başına alınan vergiden kurtulmanın tek yolu daha az kWh üretmektir. Temizlenmek ödüllendirilmez.
+:::
+
+### 67,5 ton mu, 45 ton mu?
+
+Beşinci bölümde kasabanın en iyi emisyonunun yılda 45 ton olduğunu bulmuştuk. Burada 67,5 tonda kaldık. İki sayı da doğrudur, ama farklı sorulara cevap verir.
+
+- **67,5 ton**, dumanı azaltmanın tek yolu üretimi kısmak ise en iyisidir.
+- **45 ton**, kömürü yıkamak, daha iyi kömür almak ve filtre takmak da mümkünse en iyisidir.
+
+Pigou vergisi ilk soruyu eksiksiz çözer. Havadaki dumanı 90'dan 67,5 tona indirir ve kasabanın azaltım maliyeti ile zararının toplamını yılda 16 200 bin TL'den 12 150 bin TL'ye düşürür. Bütün yollar kullanılsaydı bu toplam 8100 bin TL'ye inebilirdi.
+
+### Öyleyse ne zaman doğru araçtır?
+
+Bir birim üründen çıkan kirlilik **sabitse**, ürünü vergilemek ile kirliliği vergilemek arasında fark kalmaz. Akaryakıt buna çok yakındır. Bir litre motorinin içindeki karbon bellidir. Hangi arabada yakılırsa yakılsın, egzozdan yaklaşık aynı miktarda karbondioksit çıkar. Karbon için litreyi vergilemek yeterlidir.
+
+Kömür santrali ise böyle değildir. Aynı kWh, 25 gram ya da 5 gram kükürt dioksitle üretilebilir. Orada kWh'i vergilemek, yanlış şeyi vergilemektir. Bu durumda vergiyi bacanın ucuna taşımak gerekir. Emisyon vergisi tam olarak bunu yapar.
+
+## Gerçek hayattan {#sec-gercek}
+
+### ÖTV bir Pigou vergisi mi?
+
+Bir litre motorin aldığınızda ödediğiniz Özel Tüketim Vergisi, birim başına alınan bir vergidir. Üstelik motorin yakmak havayı kirletir, trafiği artırır ve gürültü yapar. Kâğıt üzerinde bu tam bir Pigou vergisine benziyor. 2026 yılında bu verginin nasıl değiştiğine bakalım [3]:
+
+| 2026 | Motorinde ÖTV (TL/litre) |
+|:--|--:|
+| Ağustos | 0 |
+| Eylül | 3 |
+| Ekim | 6 |
+| Kasım | 9 |
+| Aralık başı | 12 |
+| 16 Aralık | 16,02 |
+
+: Tablo 7.9. Bir yılın son beş ayında motorinden alınan ÖTV.
+
+Mart ayında petrol pahalılaşınca vergi indirilmişti. Yıl sonuna doğru petrol ucuzladıkça vergi geri geldi. Aralıktaki son artışın hikâyesi çok açıktır. O gün motorinin litresinde 4,82 TL indirim bekleniyordu. ÖTV tam 4,0166 TL artırıldı. Bunun üzerine %20 KDV ekleyin:
+
+$$4{,}0166 \times 1{,}20 = 4{,}82 \text{ TL}$$
+
+İndirimin tamamı vergiye gitti. Hazine ve Maliye Bakanlığı da yeni tutarların pompa fiyatını değiştirmeyecek biçimde belirlendiğini açıkladı.
+
+Şimdi (7.2)'yi soralım: ağustosta yakılan bir litre motorinin zararı sıfır, aralıkta yakılanınki 16 TL miydi? Zarar bu kadar değişmedi. Değişen, petrolün fiyatıydı.
+
+::: {.sonuc}
+**Pigou testi.** Bir verginin Pigou vergisi olup olmadığını adı ya da neyin üzerinden alındığı belirlemez. Şunu sorun: *oran, zarar değiştiğinde mi değişiyor?* Motorindeki ÖTV'nin oranını 2026'da zarar değil, bütçe ve pompa fiyatı belirledi. Buna rağmen motorini pahalılaştırdığı her ay, daha az yakılmasını sağlayan bir etkisi vardır.
+:::
+
+### İki ülke, iki yanlış vergi
+
+Ian Parry ve Kenneth Small, zararları tek tek hesaplayıp benzinin doğru vergisini aradı [4]. Trafik sıkışıklığını, kazaları, hava kirliliğini, iklimi ve devletin gelir ihtiyacını hesaba kattılar. 2000 yılı için galon başına sonuçlar şöyleydi (bir galon yaklaşık 3,8 litredir):
+
+| | O günkü vergi | Hesaplanan en iyi vergi |
+|:--|--:|--:|
+| ABD | 0,40 dolar | 1,01 dolar |
+| Birleşik Krallık | 2,80 dolar | 1,34 dolar |
+
+: Tablo 7.10. Benzin vergisi, galon başına.
+
+ABD'nin vergisi yarıdan az, Birleşik Krallık'ınki iki kattan fazlaydı. Şekil 7.1'deki tutamağın iki yanına düşmüş iki ülke.
+
+Çalışmanın bir sonucu daha önemlidir. İki ülkede de en büyük zarar kalemi iklim değil, **trafik sıkışıklığıydı**. Sıkışıklık ise yakılan litreye değil, nerede ve ne zaman gidildiğine bağlıdır. Gece yarısı köy yolunda giden araba ile sabah sekizde köprüye çıkan araba litre başına aynı vergiyi öder. Bu yüzden yazarlar, gidilen kilometreyi vergilemenin çok daha büyük kazanç sağlayacağını buldu. Bu, 1 ve 5 numaralı santralin hikâyesinin aynısıdır: vergi, zararın kaynağından ne kadar uzaktaysa o kadar az iş görür.
+
+### Bir poşet kaç lira?
+
+İrlanda 2002'de her plastik poşet için 15 sentlik bir vergi koydu. Poşet kullanımı yaklaşık %90 azaldı. Toplama masrafı gelirin yalnızca %3'ü kadardı, çünkü vergi zaten var olan KDV düzeni içinde toplandı [5].
+
+Çalışmayı yapanlar bir noktayı açıkça yazıyor: 15 sent, poşetin zararı hesaplanarak bulunmamıştı. Yani bu vergi *etkilidir*, ama *etkin* olup olmadığını bilmiyoruz. Bir verginin davranışı çok değiştirmesi, doğru tutarda olduğunu göstermez. Belki 5 sent yeterdi, belki 30 sent gerekirdi.
+
+Türkiye 2019'un başında poşeti 25 kuruşa satmaya başladı. Bakanlık ilk iki ayda beş büyük zincir markette kullanımın %75 azaldığını açıkladı [6]. Fiyat altı yıl boyunca 25 kuruşta kaldı, 2025'te 50 kuruş, 2026'da 1 lira oldu [7]. Bu altı yılda diğer bütün fiyatlar kat kat arttı. Yani 25 kuruş aynı kalırken aslında her yıl küçüldü.
+
+::: {.not}
+**Lirayla yazılan vergi erir.** Pigou vergisi bir yüzde değil, birim başına bir tutardır. Fiyatlar artarken tutar aynı kalırsa vergi kendiliğinden küçülür. Sekizinci soruda bunun kasabamızda ne yapacağını hesaplayacaksınız.
+:::
+
+## Karne {#sec-karne}
+
+| Soru | Eşit standart | Pigou vergisi (üretim) | Neden? |
+|:--|:-:|:-:|:--|
+| Maliyet etkin mi? | Hayır | **Yalnızca üretimde** | 675 bin kWh en ucuza üretilir, ama dumanı azaltmanın ucuz yolları kullanılmaz |
+| Etkin mi? | Hayır | **Kirlilik ürüne bağlıysa** | Bir birim üründen çıkan duman sabitse ve oran $MZ(Q^*)$ ise |
+| Uyulur mu? | Belki | **Kolay** | Satılan kWh zaten ölçülür, bacaya cihaz gerekmez |
+| İyileştirir mi? | Az | **Hayır** | Temizlenen santralin vergisi azalmaz |
+
+: Tablo 7.11. Karnenin ikinci sütunu.
+
+İlk satırın "üretimde" kısmı için kısa bir açıklama yapalım. Vergiden sonra bütün santraller aynı 3,25 TL'yi görür ve her biri marjinal maliyeti 3,25 TL olana kadar üretir. Marjinal maliyetler eşit olduğu için 675 bin kWh daha ucuza üretilemez. Kimse santrallere "sen şu kadar üret" demedi. Bunu fiyat yaptı. Aynı gücü üretime değil, dumana uygularsak ne olacağını emisyon vergisinde göreceğiz.
+
+## Özet {#sec-ozet}
+
+| Sembol | Adı | Ne sorar? | Kasabamızda |
+|:--|:--|:--|:--|
+| $t$ | Birim vergi | Bir kWh için devlete ne ödenir? | 2,25 TL |
+| $MM_t$ | Vergili marjinal maliyet | Santral artık neye göre karar veriyor? | $3{,}25 + Q/300$ |
+| $\beta/(\beta+\delta)$ | Hanelerin payı | Verginin ne kadarı faturaya yansır? | $2/3$ |
+| $tQ$ | Vergi geliri | Devlet ne toplar? | 1518,75 bin TL/ay |
+| $MG$ | Marjinal gelir | Tekel bir kWh daha satınca ne kazanır? | $10 - Q/75$ |
+
+- Pigou vergisi üretimden birim başına alınır ve etkin üretimdeki marjinal zarara eşittir.
+- Vergi $MM$ eğrisini $MM_t$'ye kaydırır. $MM_t$ ile $MSM$, $Q^*$'da buluşur.
+- Bugünkü zarar, zarar artıyorsa fazla yüksek bir vergi verir. Ama her yıl düzeltilen bir vergi doğru sayıya yaklaşabilir.
+- Küçük hatanın bedeli küçüktür. Vergi doğrusunun iki katı olursa kayıp, hiç vergi olmadığı günkü kadardır.
+- Vergiyi kimin yatırdığı önemli değildir. Yük, vazgeçmesi daha zor olanın üzerinde kalır.
+- Gelir geri dağıtılırsa az tüketenler kazançlı çıkabilir ve vergi yine çalışır.
+- Piyasada tekel varsa kitaptaki vergi refahı düşürebilir.
+- Üretim vergisi, temiz üreticiyi kirli üreticiden ayırt etmez. Bir birim ürünün kirliliği sabitse doğru araçtır.
+
+## Sorular {#sec-sorular}
+
+### Isınma
+
+**1. Doğru mu, yanlış mı?** Her cümleyi bir iki cümleyle değerlendirin. (a) "Vergi ne kadar yüksekse toplum o kadar kazanır, çünkü hava daha temiz olur." (b) "Pigou vergisi geliri artırmak için konur." (c) "Vergiden sonra hâlâ duman çıkıyorsa vergi işe yaramamıştır."
 
 ::: {.callout-note collapse="true" icon="false" appearance="simple"}
 ## Çözüm
 
-$t^* = 20$
+**(a)** Yanlıştır. Tablo 7.2'de 4,5 TL'lik vergi, hiç vergi olmamasıyla aynı kaybı veriyor. Fazla vergi, zararından daha değerli olan elektriği de üretilemez hâle getirir.
 
-$Q = (80 - 20)/2 = 30$
+**(b)** Yanlıştır. Amacı üretimi doğru yere getirmektir. Gelir bir yan sonuçtur. Vergi kirliliği tamamen bitirseydi geliri sıfır olurdu ve bu bir başarısızlık sayılmazdı.
 
-Alıcının ödediği: $100 - 30 = 70$ TL
-
-Hasılat: $20 \times 30 = 600$ TL
+**(c)** Yanlıştır. 675 bin kWh üretilirken de duman çıkar ve zararı ayda 759,4 bin TL'dir. Kalan her kWh, zararından daha değerli olduğu için üretilir.
 :::
 
-**2.** Gerçek zarar 20 TL iken devlet yanlışlıkla 30 TL vergi koyarsa refah kaybı ne olur? Hiç vergi koymamaktan daha mı kötü?
+**2. Bir liralık vergi.** Belediye çekingen davranıyor ve kWh başına 1 TL vergi koyuyor. Üretimi, hanelerin ödediği fiyatı, santralde kalan fiyatı, vergi gelirini ve kalan refah kaybını bulun.
 
 ::: {.callout-note collapse="true" icon="false" appearance="simple"}
 ## Çözüm
 
-Kayıp $= (20 - 30)^2 / 4 = 25$ TL. Vergi olmasaydı kayıp $20^2 / 4 = 100$ TL olurdu. Yanlış vergi bu örnekte vergisizlikten iyidir.
+$Q = 900 - 100 \times 1 = 800$ bin kWh.
+
+Hanelerin ödediği: $10 - 800/150 = 4{,}67$ TL. Santralde kalan: $1 + 800/300 = 3{,}67$ TL. Farkları 1 TL'dir.
+
+Gelir: $1 \times 800 = 800$ bin TL/ay.
+
+Kayıp: $\frac{200}{3} \times (1 - 2{,}25)^2 = 104{,}2$ bin TL/ay. Vergi yarısından bile az, ama 337,5 bin TL'lik kaybın üçte ikisinden fazlasını geri getirdi. İlk liralar en çok işi yapar.
 :::
 
-**3.** Emisyon vergisi 40 TL olursa iki fabrika toplam kaç ton azaltır? Devlet ne kadar toplar?
+**3. Sabit zarar.** Her kWh'in zararı 1,5 TL olsun. (a) Doğru vergiyi ve üretimi bulun. (b) Vergi geliri ile kalan toplam zararı karşılaştırın. (c) Aynı karşılaştırmayı artan zarar için yapın. Fark neden kaynaklanıyor?
 
 ::: {.callout-note collapse="true" icon="false" appearance="simple"}
 ## Çözüm
 
-$2a_A = 40$, $a_A = 20$. $4a_B = 40$, $a_B = 10$. Toplam azaltım 30 ton.
+**(a)** $t^* = 1{,}5$ TL. $Q = 900 - 150 = 750$ bin kWh.
 
-Kalan emisyon $120 - 30 = 90$ ton. Hasılat $40 \times 90 = 3600$ TL.
+**(b)** Gelir $1{,}5 \times 750 = 1125$ bin TL. Zarar da $1{,}5 \times 750 = 1125$ bin TL. İkisi eşittir. Belediye isterse mahallelerin zararını tam olarak karşılayabilir.
+
+**(c)** Gelir 1518,75, zarar 759,375 bin TL'dir. Gelir zararın iki katıdır. Vergi her kWh'ten *son* kWh'in zararını alır. Zarar artıyorsa daha önceki kWh'lerin zararı bundan azdır. Eğri sıfırdan başlayan bir doğru olduğu için ortalama zarar, son zararın yarısıdır.
 :::
 
-**4.** Zarar üretimle artıyor: $D = \frac{1}{2}Q$. Optimal vergi kaç TL?
+### Hesap
+
+**4. Komşudan gelen kablo.** Kasaba büyük bir şebekeye bağlanıyor. Haneler artık istedikleri kadar elektriği dışarıdan 4 TL'ye alabiliyor. (a) 2,25 TL'lik vergi sürerse kasabanın santralleri ne kadar üretir? Vergiyi kim öder? (b) Doğru vergi hâlâ 2,25 TL midir? (c) Dışarıdan gelen elektrik de kömürden üretiliyorsa ne değişir?
 
 ::: {.callout-note collapse="true" icon="false" appearance="simple"}
 ## Çözüm
 
-Üçüncü bölümün ikinci sorusundan $Q^* = 32$. Vergi etkin miktardaki zarara eşitlenir: $t^* = \frac{1}{2} \times 32 = 16$ TL.
+**(a)** Hiçbir hane 4 TL'den fazla ödemez. Santraller $MM + t = 4$ olana kadar üretir: $1 + Q/300 + 2{,}25 = 4$, yani $Q = 225$ bin kWh. Santralde kalan 1,75 TL'dir. 2,25 TL'nin tamamını santraller taşır, çünkü hanelerin artık kaçacak bir yeri vardır. (7.7)'de $\beta = 0$ demektir.
 
-Kontrol: $Q = (80 - 16)/2 = 32$. Bugünkü miktardaki zarara ($\frac{1}{2} \times 40 = 20$) eşitleseydik vergi fazla olurdu.
+**(b)** Değildir. Kasabada üretilen bir kWh'in değeri artık 4 TL'dir, çünkü yerine dışarıdan 4 TL'ye alınabilir. $4 = 1 + Q/150$ yazınca $Q^* = 450$ bin kWh çıkar. Doğru vergi $450/300 = 1{,}5$ TL'dir. Kontrol: $1 + Q/300 + 1{,}5 = 4$ denklemi $Q = 450$ verir. Eski vergiyi sürdürmek üretimi fazla kısar.
+
+**(c)** Duman yok olmaz, komşunun mahallelerine taşınır. Kasaba kendi havasını temizlemiş, sorunu ihraç etmiştir. Karbon gibi nerede çıktığı önemli olmayan bir kirleticide dünya hiçbir şey kazanmaz.
 :::
 
-## Kaynaklar
+**5. Zararı yarı yarıya eksik ölçmek.** Belediye $MZ = Q/300$ sanıp 2,25 TL vergi koydu. Sonradan gerçek zararın iki katı, yani $MZ = Q/150$ olduğu anlaşıldı. (a) Doğru vergi neydi? (b) Yanlış verginin kaybını ve hiç vergi olmasaydı oluşacak kaybı bulun. (c) "Zararı tam bilmiyoruz, o yüzden vergi koymayalım" diyen birine ne dersiniz?
 
-- Pigou, A. C. (1920). *The Economics of Welfare*. Macmillan.
-- Baumol, W. J. (1972). On taxation and the control of externalities. *American Economic Review*, 62(3), 307–322.
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** $10 - \frac{Q}{150} = 1 + \frac{Q}{300} + \frac{Q}{150}$ yazalım. Buradan $9 = \frac{5Q}{300}$, yani $Q^* = 540$ bin kWh çıkar. $t^* = 540/150 = 3{,}6$ TL.
+
+**(b)** $MSM - MF$ farkı $Q^*$'da sıfırdır ve kWh (bin) başına $\frac{5}{300} = \frac{1}{60}$ TL büyür. Vergi 2,25 iken $Q = 675$'tir. Kayıp $\frac{1}{2} \times \frac{(675-540)^2}{60} = 151{,}9$ bin TL'dir. Vergi olmasaydı $Q = 900$ ve kayıp $\frac{1}{2} \times \frac{(900 - 540)^2}{60} = 1080$ bin TL olurdu.
+
+**(c)** Zararın yarısını kaçıran bir vergi bile kaybın %86'sını önlüyor. Vergi koymamak da bir vergi seçmektir: sıfır lira. Zararın sıfır olmadığını biliyorsak en kötü tahminlerden biri budur.
+:::
+
+**6. Klimalı büyük ev.** Talebi $450 - 45p$ olan evin sahibi şikâyet ediyor: "Verginin bana maliyeti $1{,}5 \times 270 = 405$ TL." (a) Neden yanlış? (b) Gelir eşit değil, eski tüketime göre dağıtılsaydı bu ev ne alırdı? (c) Bu dağıtım verginin etkisini bozar mı?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** 270 kWh kullanmaya devam etseydi 405 TL öderdi. Ama 202,5 kWh'e iniyor. Vazgeçtiği kWh'ler ona 5,50 TL'den az değerliydi. Gerçek kaybı $\frac{270 + 202{,}5}{2} \times 1{,}5 = 354{,}4$ TL'dir.
+
+**(b)** Kasabada 900 bin kWh tüketiliyordu. Bu evin payı $270 / 900\,000$'dir. $1\,518\,750 \times \frac{270}{900\,000} = 455{,}6$ TL alır ve kazançlı çıkar. Ama öğrenci evinin payı 303,75'ten 151,9 TL'ye iner.
+
+**(c)** Pay *geçmiş* tüketime göre bir kez belirlenirse bozmaz, çünkü bugünkü kullanımı değiştirmez. Her yıl geçen yılın tüketimine göre yeniden hesaplanırsa bozar: bugün çok kullanan yarın çok alır. Bu, verginin bir kısmını gizlice geri vermektir.
+:::
+
+### Düşünme
+
+**7. Tekel için doğru vergi.** (a) Tekelin 675 bin kWh üretmesi için kWh başına ne kadar vergi gerekir? Sonucu yorumlayın. (b) Zarar ne kadar dik artsaydı tekel, hiç vergi olmadan tam etkin miktarı üretirdi? $MZ = \theta Q$ yazın ve $\theta$'yı bulun.
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** $MG(675) = 10 - 675/75 = 1$ ve $MM(675) = 3{,}25$. Tekel $MG = MM + t$ olan yerde durur: $1 = 3{,}25 + t$, yani $t = -2{,}25$ TL. Vergi eksi çıktı. Tekelin üretimini artırmak için ondan para almak değil, ona para vermek gerekir. Kirleten bir tekele para vermek siyaseten çok zordur. Daha iyi yol, iki sorunu iki araçla çözmektir: önce rekabeti sağlamak, sonra 2,25 TL vergi koymak.
+
+**(b)** Tekel 540 bin kWh üretir. Bunun etkin olması için $MF(540) = MM(540) + \theta \times 540$ gerekir: $6{,}4 = 2{,}8 + 540\,\theta$. Buradan $\theta = 3{,}6/540 = 1/150$ çıkar. Zarar bizim kasabadakinin iki katı dik artsaydı iki hata birbirini tam olarak götürürdü. Zarar bundan da dikse tekel bile fazla üretir ve vergi gerekir.
+:::
+
+**8. Eriyen vergi.** Kasabada bütün fiyatlar ve maliyetler iki katına çıkıyor: $MF = 20 - Q/75$, $MM = 2 + Q/150$, $MZ = Q/150$. Belediye vergiyi 2,25 TL'de bırakıyor. (a) Üretim ne olur? (b) Doğru vergi kaç TL'dir? (c) Vergi fiyatın yüzdesi olarak konsaydı bu sorun çözülür müydü? Bu çözümün bir kusuru olur muydu?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** $20 - \frac{Q}{75} = 2 + \frac{Q}{150} + 2{,}25$. Buradan $15{,}75 = \frac{3Q}{150}$ ve $Q = 787{,}5$ bin kWh çıkar. Kimse yasayı değiştirmedi, ama üretim 675'ten yukarı kaydı. Verginin yarısı enflasyonla eridi.
+
+**(b)** $20 - \frac{Q}{75} = 2 + \frac{Q}{75}$ yine $Q^* = 675$ verir. $t^* = 675/150 = 4{,}5$ TL.
+
+**(c)** Bütün fiyatlar birlikte arttığında yüzde olarak konan vergi de artar, erime olmaz. Ama kusuru şudur: zarar fiyata değil, miktara bağlıdır. Kömür ucuzlayınca elektriğin fiyatı düşerse yüzdelik vergi de düşer. Oysa bir kWh'in dumanı değişmemiştir. Daha iyi yol, tutarı her yıl enflasyona göre artırmaktır.
+:::
+
+**9. Rüzgâr da ödesin mi?** Kasabaya bir rüzgâr santrali kuruluyor. Belediye "kural herkese eşittir" deyip ondan da kWh başına 2,25 TL alıyor. (a) Bu, bir Pigou vergisi midir? (b) Rüzgâr santrali kWh'i 3 TL'ye üretebiliyor ve fiyat 5,50 TL ise vergili ve vergisiz durumda üretir mi? Maliyeti 4 TL olsaydı? (c) Vergiyi neyin üzerinden almak bu sorunu kendiliğinden çözerdi?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** Değildir. Rüzgârın bir kWh'inin zararı yaklaşık sıfırdır. Tanım 7.1'e göre vergisi de sıfır olmalıdır.
+
+**(b)** Vergili durumda eline $5{,}50 - 2{,}25 = 3{,}25$ TL geçer. Maliyeti 3 TL ise üretir. Maliyeti 4 TL ise üretmez. Oysa 4 TL'lik rüzgâr kasabaya faydalıdır: hanelere 5,50 TL değer verir ve kimseye zarar vermez. Hatta bugünkü son kömür kWh'inden de ucuzdur, çünkü onun kasabaya maliyeti $3{,}25 + 2{,}25 = 5{,}50$ TL'dir.
+
+**(c)** Dumanın üzerinden. Rüzgâr santrali duman çıkarmadığı için kimsenin onu listeden çıkarmasına gerek kalmadan sıfır öder.
+:::
+
+**10. Pigou testi.** Aşağıdakilerden hangileri Pigou vergisine benziyor? Her biri için "oran, zarar değiştiğinde mi değişiyor?" ve "vergi, zararın kaynağına ne kadar yakın?" sorularını sorun. (a) Sigaradan paket başına alınan vergi. (b) Motor hacmine göre arabadan alınan ÖTV. (c) Kalabalık saatlerde şehir merkezine giren araçtan alınan ücret.
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+Tek bir doğru cevap yoktur. Örnek bir değerlendirme şöyle olabilir:
+
+**(a)** Zarar içilen sigaraya bağlıdır, bu yüzden paket kaynağa oldukça yakındır. Ama zararın büyük kısmını içenin kendisi görür. Bu kısım dışsallık değildir. Yalnızca yanındakilerin soluduğu duman ve herkesin ödediği sağlık harcamaları hesaba girer.
+
+**(b)** Kaynağa uzaktır. Vergi arabayı alırken bir kez ödenir. Yılda bin kilometre giden ile elli bin kilometre giden aynı vergiyi öder. Arabayı aldıktan sonra vergi, sürme kararını hiç etkilemez.
+
+**(c)** Kaynağa en yakın olanı budur. Zarar sıkışıklıktır ve ücret tam sıkışıklığın olduğu yerde ve saatte alınır. Ücret trafik yoğunluğuna göre ayarlanıyorsa birinci soruyu da geçer.
+:::
+
+## Kaynaklar {.unnumbered}
+
+1. Pigou, A. C. (1920). *The Economics of Welfare*. Macmillan.
+2. Buchanan, J. M. (1969). External diseconomies, corrective taxes, and market structure. *American Economic Review*, 59(1), 174–177.
+3. Cumhuriyet (16 Aralık 2026). [Resmî Gazete'de yayımlandı: Akaryakıtta ÖTV artırıldı](https://www.cumhuriyet.com.tr/ekonomi/resmi-gazete-de-yayimlandi-akaryakitta-otv-artirildi-2565309). Tablo 7.9 bu haberdeki tutarlardan derlenmiştir. KDV hesabı bize aittir.
+4. Parry, I. W. H. ve Small, K. A. (2005). [Does Britain or the United States have the right gasoline tax?](https://escholarship.org/uc/item/0wj3x8bm) *American Economic Review*, 95(4), 1276–1289.
+5. Convery, F., McDonnell, S. ve Ferreira, S. (2007). [The most popular tax in Europe? Lessons from the Irish plastic bags levy](https://link.springer.com/article/10.1007/s10640-006-9059-2). *Environmental and Resource Economics*, 38(1), 1–11.
+6. NTV (14 Nisan 2019). [Poşet kullanımı yüzde 75 azaldı](https://www.ntv.com.tr/ekonomi/poset-kullanimi-yuzde-75-azaldi,WOPkqlw2qE-zjRsQvFL7Gg).
+7. Ekonomi Gazetesi (Aralık 2026). [Bakanlık: Plastik poşetlerin ücretlendirilmesiyle 50 milyar liraya yakın tasarruf sağlandı](https://www.ekonomigazetesi.com/ekonomi/bakanlik-plastik-posetlerin-ucretlendirilmesiyle-50-milyar-liraya-yakin-tasarruf-saglandi-94869).
 
 ```{=html}
-<script src="../../js/ders.js"></script><script>Ders.vergi("g")</script>
+<script src="../../js/grafik.js"></script><script src="../../js/pigou.js"></script>
+<script>addEventListener("load",function(){["vergi","arama","kim","refah","tekel"].forEach(function(k){Pigou[k]("g-"+k)})})</script>
 ```

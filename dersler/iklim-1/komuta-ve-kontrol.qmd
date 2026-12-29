@@ -324,7 +324,7 @@ Sahildeki çocuklar gereğinden çok duman soluyor. Aynı anda Bozkır, kimsenin
 Nicholas Muller ve Robert Mendelsohn, ABD'deki yaklaşık 10 bin kirlilik kaynağının her biri için bir ton kirliliğin zararını tahmin etti. Büyük kentlerdeki bir tonun zararı, kırsaldakinin yüzlerce katı olabiliyordu [4]. Yani ülke genelinde aynı davranılan iki ton, aslında aynı ton değildir.
 
 ::: {.not}
-**Bu sorun yalnızca komuta ve kontrole özgü değildir.** Ülkenin her yerinde aynı olan bir vergi de Sahil ile Bozkır'ı ayırt etmez. Bir sonraki bölümde vergi, *santrallerin* birbirinden farklı olması sorununu kendiliğinden çözecek. *Bölgelerin* farklı olması sorununu çözmek için ise her bölgeye ayrı bir vergi gerekecek.
+**Bu sorun yalnızca komuta ve kontrole özgü değildir.** Ülkenin her yerinde aynı olan bir vergi de Sahil ile Bozkır'ı ayırt etmez. İleride göreceğimiz emisyon vergisi, *santrallerin* birbirinden farklı olması sorununu kendiliğinden çözecek. *Bölgelerin* farklı olması sorununu çözmek için ise her bölgeye ayrı bir vergi gerekecek.
 :::
 
 ## Öyleyse neden herkese ayrı kural koymuyoruz? {#sec-bilgi}
@@ -353,7 +353,7 @@ Yalan, 5 numaraya yılda 1012,5 bin TL kazandırıyor. Faturayı diğer dört sa
 **Sorularımızın asıl cevabı.** Eşit standart maliyet etkin değildir, çünkü santraller farklıdır. Etkin de değildir, çünkü düzenleyici maliyeti hesaba katmaz ve bölgeler birbirine benzemez. Herkese ayrı standart bu sorunları çözebilirdi. Ama devlet bunun için gereken bilgiye sahip değildir ve santrallerin bu bilgiyi vermemek için iyi bir nedeni vardır.
 :::
 
-Buradan dersin en güzel sorusu doğuyor: *kimseye maliyetini sormadan* 3, 6, 9, 12, 15 paylaşımına ulaşabilir miyiz? Cevabı bir sonraki bölümde göreceğiz. Ama ilk ipucu, hiç beklemediğimiz bir yerde, bir sonraki kısımda karşımıza çıkacak.
+Buradan dersin en güzel sorusu doğuyor: *kimseye maliyetini sormadan* 3, 6, 9, 12, 15 paylaşımına ulaşabilir miyiz? Cevabı emisyon vergisinde göreceğiz. Ama ilk ipucu, hiç beklemediğimiz bir yerde, bir sonraki kısımda karşımıza çıkacak.
 
 ## Üçüncü soru: uyulur mu? {#sec-ceza}
 
@@ -428,7 +428,7 @@ $$a_j = \min\left\{18, \; \frac{180}{c_j}\right\} \quad\Rightarrow\quad 3, \; 6,
 Tanıdık geldi mi? Bu, en ucuz paylaşımdır! Hiçbir santral kurala uymuyor, ama kasaba tam olarak istediği sonuca ulaşıyor. Üstelik kimseye maliyetini sormadık.
 
 ::: {.sezgi}
-**Ne oldu?** Standart o kadar sıkı ki kimse ona ulaşmaya çalışmıyor. Geriye yalnızca "eksik kalan her ton için 180 bin TL" kaldı. Kural kayboldu, bir **fiyat** ortaya çıktı. Her santral bu fiyatı kendi son tonuyla karşılaştırdı ve bu yüzden son tonların maliyeti eşitlendi. Bir sonraki bölümün konusu, bu fiyatı bir ceza gibi değil, baştan bir fiyat olarak koymaktır.
+**Ne oldu?** Standart o kadar sıkı ki kimse ona ulaşmaya çalışmıyor. Geriye yalnızca "eksik kalan her ton için 180 bin TL" kaldı. Kural kayboldu, bir **fiyat** ortaya çıktı. Her santral bu fiyatı kendi son tonuyla karşılaştırdı ve bu yüzden son tonların maliyeti eşitlendi. Vergiler tam olarak bunu yapar: fiyatı bir ceza gibi değil, baştan bir fiyat olarak koyar.
 :::
 
 ## Dördüncü soru: iyileştirir mi? {#sec-yenilik}
@@ -676,7 +676,7 @@ Yasadaki standart hiç değişmemişti. Değişen, kuralın "kontrol" yarısıyd
 
 **(b)** Toplam için kesin bir sınırı haklı çıkarır, *eşit* paylaşımı haklı çıkarmaz. Herkes 12 ton azaltırsa maliyet 9864 bin TL'dir. Aynı 60 ton 7236 bin TL'ye azaltılabilir (Tablo 5.3). "Kesin sınır" ile "herkese aynı kural" iki ayrı fikirdir.
 
-**(c)** Fiyat biraz düşük konursa emisyon 30 yerine örneğin 33 ton olabilir. Bu üç ton 15 000 bin TL zarar demektir. Zarar birden sıçradığında miktarı doğru tutturmak, maliyeti doğru tutturmaktan önemlidir. Onuncu bölümde bu soruya döneceğiz.
+**(c)** Fiyat biraz düşük konursa emisyon 30 yerine örneğin 33 ton olabilir. Bu üç ton 15 000 bin TL zarar demektir. Zarar birden sıçradığında miktarı doğru tutturmak, maliyeti doğru tutturmaktan önemlidir. Araçları karşılaştırırken bu soruya döneceğiz.
 :::
 
 **9. Eski santral, yeni santral.** Eski bir santral kWh başına 5 gram kükürt dioksit salıyor ve kWh'i 2 TL'ye üretiyor. Aynı elektriği üretecek yeni bir santral 1 gram salar ve kWh'i 1,9 TL'ye üretir. Belediye yalnızca *yeni* santrallere, kWh başına 0,2 TL'ye mal olan bir filtre zorunluluğu getiriyor. Filtre emisyonu 0,5 grama indiriyor. (a) Kural olmasaydı ne olurdu? (b) Kuralla ne olur? (c) Kuralı nasıl değiştirirdiniz?

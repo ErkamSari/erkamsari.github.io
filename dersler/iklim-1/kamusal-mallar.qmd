@@ -679,7 +679,7 @@ Zengin ülkeler, gelişmekte olan ülkelerin ek masraflarını karşılamak içi
 :::
 
 ::: {.sezgi}
-**Bu üç yol iklim için de kullanılabilir mi?** Üçünün de örnekleri var. Güneş ve rüzgâr enerjisi ucuzladıkça ülkeler kendi enerji masraflarını azaltmak için de emisyonlarını düşürüyor. Avrupa Birliği, karbon fiyatı uygulamayan ülkelerden aldığı bazı ürünler için sınırda ek ödeme istiyor. İklim finansmanı görüşmeleri de masrafın zengin ve yoksul ülkeler arasında nasıl paylaşılacağıyla ilgilidir. Yedinci ve dokuzuncu bölümlerde karbon vergisini ve emisyon ticaretini ayrıntılı olarak inceleyeceğiz.
+**Bu üç yol iklim için de kullanılabilir mi?** Üçünün de örnekleri var. Güneş ve rüzgâr enerjisi ucuzladıkça ülkeler kendi enerji masraflarını azaltmak için de emisyonlarını düşürüyor. Avrupa Birliği, karbon fiyatı uygulamayan ülkelerden aldığı bazı ürünler için sınırda ek ödeme istiyor. İklim finansmanı görüşmeleri de masrafın zengin ve yoksul ülkeler arasında nasıl paylaşılacağıyla ilgilidir. İlerideki bölümlerde karbon vergisini ve emisyon ticaretini ayrıntılı olarak inceleyeceğiz.
 :::
 
 ## Özet {#sec-ozet}

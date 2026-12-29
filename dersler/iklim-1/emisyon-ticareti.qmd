@@ -29,7 +29,7 @@ Vergide devlet fiyatı seçer, miktar piyasadan çıkar. Burada devlet miktarı 
 
 ## Fiyat nasıl oluşur?
 
-Yedinci bölümdeki iki fabrikayı kullanalım: $MAM_A = 2a_A$, $MAM_B = 4a_B$. Önlem alınmazsa toplam 120 ton salıyorlar. Üst sınır 60 izin, her fabrikaya 30 izin bedava dağıtılıyor. Toplam 60 ton azaltım gerekiyor.
+$A$ ve $B$ adında iki fabrika düşünelim. Marjinal azaltım maliyetleri şöyle olsun: $MAM_A = 2a_A$, $MAM_B = 4a_B$. Önlem alınmazsa toplam 120 ton salıyorlar. Üst sınır 60 izin, her fabrikaya 30 izin bedava dağıtılıyor. Toplam 60 ton azaltım gerekiyor.
 
 $p$ iznin fiyatı olsun. Fabrika bir ton azaltırsa bir izin satabilir ya da bir izin almaktan kurtulur. İki durumda da kazancı $p$ olur. Öyleyse $MAM = p$ olana kadar azaltır:
 
@@ -45,7 +45,7 @@ $$\frac{3p}{4} = 60$$
 
 $$p = 80$$ {#eq-p}
 
-$a_A = 40$ ve $a_B = 20$. Yine aynı paylaşıma vardık. Yedinci bölümde vergiyle, burada piyasayla.
+$a_A = 40$ ve $a_B = 20$. Devlet ton başına 80 TL vergi koysaydı her fabrika yine marjinal maliyeti 80 TL olana kadar azaltır ve aynı paylaşım çıkardı.
 
 ## Ticaret kime ne kazandırır?
 
@@ -76,7 +76,7 @@ Yukarıda izinler bedava dağıtıldı. Açık artırmayla satılsaydı devlet $
 **Dağıtım ve etkinlik.** Rekabetçi ve masrafsız bir izin piyasasında başlangıç dağıtımı, kimin ne kadar azaltacağını etkilemez. Kimin zenginleşeceğini etkiler.
 :::
 
-Bu, dördüncü bölümdeki Coase sonucunun kardeşidir. 4800 TL'nin yedinci bölümdeki 80 TL'lik verginin hasılatıyla aynı olduğuna da dikkat edin.
+Bu, dördüncü bölümdeki Coase sonucunun kardeşidir. 4800 TL'nin, ton başına 80 TL'lik bir verginin hasılatıyla aynı olduğuna da dikkat edin.
 
 Bedava dağıtım sanayinin desteğini almak için sık kullanılır. Bedeli, devletin gelirden vazgeçmesidir. Bedava izin alan fabrika da ürününün fiyatını artırabilir: elindeki izni kullanmak, onu satmaktan vazgeçmektir.
 
@@ -135,7 +135,7 @@ Avrupa Birliği'nin emisyon ticaret sistemi 2005'te başladı ve bu araçların 
 Her fabrikanın 45 izni var. $A$ 40 ton salar, 5 izin satar. $B$ 50 ton salar, 5 izin alır.
 :::
 
-**2.** Bir önceki soruda izinler açık artırmayla satılırsa devletin geliri ne olur? Yedinci bölümün üçüncü sorusuyla karşılaştırın.
+**2.** Bir önceki soruda izinler açık artırmayla satılırsa devletin geliri ne olur? Sonucu ton başına 40 TL'lik bir emisyon vergisiyle karşılaştırın.
 
 ::: {.callout-note collapse="true" icon="false" appearance="simple"}
 ## Çözüm

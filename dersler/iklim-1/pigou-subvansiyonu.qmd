@@ -14,6 +14,8 @@ Kısa dönemde bu fikir tam olarak çalışır. Uzun dönemde ise kirliliği art
 
 ## Fabrikanın hesabı
 
+$A$ ve $B$ adında iki fabrika var. Önlem alınmazsa her biri 60 ton salıyor. Marjinal azaltım maliyetleri $MAM_A = 2a_A$ ve $MAM_B = 4a_B$ TL olsun. Karşılaştırma için ton başına $\tau$ TL'lik bir emisyon vergisini de aklımızda tutalım. ($\tau$, "tau" okunur.)
+
 Devlet, azaltılan her ton için $s$ TL ödesin. $a$ ton azaltan fabrikanın kazancı, aldığı ödemeden azaltım maliyetinin çıkarılmasıyla bulunur. $A$ fabrikası için:
 
 $$K_A = s \cdot a_A - a_A^2$$

@@ -293,7 +293,7 @@ $$a_1 = 3, \quad a_2 = 6, \quad a_3 = 9, \quad a_4 = 12, \quad a_5 = 15 \text{ t
 Eşit paylaşım aynı temizliği yılda 1498,5 bin TL daha pahalıya yapıyor. Bu para kimsenin sağlığına gitmiyor.
 
 ::: {.sezgi}
-**$\lambda$ ne söylüyor?** Hedefi bir ton daha sıkılaştırırsak kasabanın maliyeti yaklaşık $\lambda$ kadar, yani 180 bin TL artar. $\lambda$ temizliğin o anki "fiyatıdır". Bu sayıyı aklınızda tutun: yedinci bölümde bir vergi, dokuzuncu bölümde bir izin fiyatı olarak karşımıza yeniden çıkacak.
+**$\lambda$ ne söylüyor?** Hedefi bir ton daha sıkılaştırırsak kasabanın maliyeti yaklaşık $\lambda$ kadar, yani 180 bin TL artar. $\lambda$ temizliğin o anki "fiyatıdır". Bu sayıyı aklınızda tutun: ileride önce bir vergi, sonra bir izin fiyatı olarak karşımıza yeniden çıkacak.
 :::
 
 ::: {.hata}
@@ -620,7 +620,7 @@ Para ödülü, birinci durumda *en verimsiz* temizliği ödüllendirir. Ton öd�
 
 **(b)** 1 numaranın maliyeti 2430'dan $30 \times 3^2 = 270$'e iner. En çok $2430 - 270 = 2160$ bin TL verir.
 
-**(c)** Bu bir Coase pazarlığıdır. 864 en düşük, 2160 en yüksek tekliftir. Paylaşılacak kazanç $2160 - 864 = 1296$ bin TL'dir ve bu, Tablo 5.6'daki iki toplamın farkına eşittir ($2916 - 1620$). Belediye kimsenin maliyetini bilmeden en ucuz paylaşıma ulaşıldı. Dokuzuncu bölümdeki emisyon ticareti bu fikrin üzerine kuruludur.
+**(c)** Bu bir Coase pazarlığıdır. 864 en düşük, 2160 en yüksek tekliftir. Paylaşılacak kazanç $2160 - 864 = 1296$ bin TL'dir ve bu, Tablo 5.6'daki iki toplamın farkına eşittir ($2916 - 1620$). Belediye kimsenin maliyetini bilmeden en ucuz paylaşıma ulaşıldı. Emisyon ticareti bu fikrin üzerine kuruludur.
 :::
 
 **6. 1 numaraya yeni teknoloji.** Bir girişimci, 1 numaralı santralin marjinal azaltım maliyetini $60a_1$'den $10a_1$'e indiren bir yöntem buluyor. Hedef 45 ton olarak kalıyor. (a) Kasabanın yeni $MAM$ eğrisini bulun. (b) En ucuz paylaşım ve maliyeti ne olur? (c) Yöntemin kasabaya yıllık değeri nedir? (d) Kural "1 numara 3 ton azaltacak" biçiminde sabit kalırsa santral bu yöntem için en çok kaç TL verir?

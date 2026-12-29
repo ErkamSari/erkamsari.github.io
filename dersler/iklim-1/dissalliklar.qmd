@@ -390,7 +390,7 @@ Temiz santraller $120 \times 4 = 480$, kirli santraller $180 \times 1{,}5 = 270$
 **Şekil 3.6.** Önce üç düğmeyi deneyin, sonra kaydırıcılarla daha iyi bir sonuç bulmaya çalışın. En iyi üretimde refah kaybı sıfırdır.
 :::
 
-Bu sonuç önümüzdeki bölümlerin ana konusudur. Devlet hangi santralin ne kadar kirlettiğini ve maliyetinin ne olduğunu bilmiyorsa bu dağılımı nasıl sağlar? Altıncı, yedinci ve dokuzuncu bölümlerde üç farklı cevap göreceğiz.
+Bu sonuç önümüzdeki bölümlerin ana konusudur. Devlet hangi santralin ne kadar kirlettiğini ve maliyetinin ne olduğunu bilmiyorsa bu dağılımı nasıl sağlar? İlerideki bölümlerde üç farklı cevap göreceğiz.
 
 ## Pozitif dışsallık: arıcı ve badem bahçesi {#sec-ari}
 
