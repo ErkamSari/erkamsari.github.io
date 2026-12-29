@@ -200,3 +200,4 @@ section:has(.raf)>h2{margin-top:36px}
 @media(max-width:760px){.kitap main .grafik table{font-size:15.5px}.grafik .matris button{font-size:17px;padding:6px 3px;min-height:70px}.grafik .dort small,.grafik .matris small{font-size:13px}.kitap main .grafik .dort td:not(:empty){padding:8px 4px}.grafik .grup span{flex-basis:100%;text-align:center}}
 #g-katki .kumanda{flex-direction:column;gap:5px}
 @media(max-width:760px){.kitap main .grafik table tr>*:first-child,.kitap main .grafik .dort td:first-child:empty,.kitap main .grafik .dort th:first-child{width:27%}.kitap main .grafik table th{font-size:14px;padding:4px 2px}}
+.bolum3 .header-section-number::before{content:"3."}

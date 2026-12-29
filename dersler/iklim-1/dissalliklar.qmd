@@ -1,159 +1,887 @@
 ---
 title: "Dışsallıklar"
 subtitle: "Bölüm 3"
+number-sections: true
+number-depth: 2
+body-classes: kitap bolum3
 description: "Fiyatın içinde olmayan zarar"
 ---
 
-::: {.hedef}
-**Bu bölümün sonunda** özel maliyet ile sosyal maliyeti ayırabilecek, etkin üretim miktarını bulabilecek ve dışsallığın yol açtığı refah kaybını hesaplayabileceksiniz.
-:::
+## Dumanlı kasaba {#sec-giris}
 
-Bir çimento fabrikası nehrin kıyısında. Üretirken nehre atık bırakıyor. Aşağıda balıkçılar var.
+Birinci bölümde bir kasabanın elektrik piyasasını kurmuştuk. Beş santral, kasabaya ayda 900 bin kWh elektrik satıyordu ve elektriğin fiyatı 4 TL'ydi. O bölümde santrallerin bacalarından hiç söz etmedik. Şimdi bacalara bakalım: santraller kömür yakıyor ve dumanı kasabanın beş mahallesine yayılıyor. Çocuklar daha çok hastalanıyor, yaşlılar kış aylarında hastaneye daha sık gidiyor.
 
-İlk tepki şudur: kirlilik kötüdür, öyleyse fabrika kapatılsın. Bu cevap doğru mu? Kapatırsak nehir temizlenir, ama çimento da kalmaz. Doğru miktar sıfır mı, 40 mı, yoksa arada bir yer mi?
+Bu santralleri kapatmalı mıyız?
 
-## Kimsenin ödemediği maliyet
+İlk akla gelen cevap "evet, elbette" olur. Duman insanları hasta ediyor, öyleyse duman çıkaran santral kapanmalı. Ama santraller kapanırsa kasaba elektriksiz kalır. Hastanenin, okulun ve evlerin elektriği de bu santrallerden geliyor. Dumanın zararı gerçektir, elektriğin faydası da gerçektir.
+
+İkinci cevap bunun tam tersidir: "Piyasaya karışmayalım. Birinci bölümde piyasanın en iyi miktarı bulduğunu göstermiştik." Bu cevap da yanlıştır. Çünkü o sonucun bir koşulu vardı: üretimin bütün maliyetini satıcı ödemeliydi. Dumanın zararını santral ödemiyor.
+
+Bu bölümde doğru cevabın bu ikisinin arasında olduğunu göreceğiz. Cevabı bulmak için üç şey yapacağız. Önce dumanın zararını kasaba için toplayacağız. Sonra bu zararı santrallerin maliyetine ekleyeceğiz. En sonda da son kWh'in faydasını, bu yeni maliyetle karşılaştıracağız.
+
+### Birinci bölümden gelen sayılar
+
+$Q$, kasabada bir ayda üretilen elektriktir ve birimi bin kWh'tir. Birinci bölümde şu iki fonksiyonu bulmuştuk:
+
+$$MF(Q) = 10 - \frac{Q}{150} \tag{3.1}$$
+
+$$MM(Q) = 1 + \frac{Q}{300} \tag{3.2}$$
+
+- **$MF$**, marjinal faydadır. Bir kWh daha elektriğin haneler için kaç TL ettiğini gösterir.
+- **$MM$**, marjinal maliyettir. Bir kWh daha üretmenin santrallere kaç TL'ye mal olduğunu gösterir. Kömür, işçilik ve bakım bu maliyetin içindedir.
+
+Piyasa, bu ikisinin eşit olduğu miktarı seçer:
+
+$$10 - \frac{Q}{150} = 1 + \frac{Q}{300}$$
+
+İki tarafı da 300 ile çarpalım:
+
+$$3000 - 2Q = 300 + Q$$
+
+$$3Q = 2700$$
+
+$$Q^p = 900 \text{ bin kWh}, \qquad p = 10 - \frac{900}{150} = 4 \text{ TL/kWh}$$
+
+$Q^p$, piyasanın seçtiği miktardır. Üstteki $p$ harfi "piyasa" sözcüğünün baş harfidir.
+
+## Dışsallık nedir, ne değildir? {#sec-tanim}
+
+### Tanım
 
 ::: {.tanim}
-**Dışsallık.** Bir kişinin veya firmanın kararının, başkasını fiyata yansımadan etkilemesi. Zarar veriyorsa **negatif**, yarar sağlıyorsa **pozitif** dışsallıktır.
+**Tanım 3.1 (Dışsallık).** Bir kişinin ya da firmanın kararı başka birinin faydasını veya maliyetini doğrudan etkiliyorsa ve bu etki kararı verenin hesabına girmiyorsa ortada bir **dışsallık** vardır. Etki zarar veriyorsa dışsallık **negatif**, yarar sağlıyorsa **pozitiftir**.
 :::
 
-"Fiyata yansımadan" kısmı önemlidir. Komşunuz evi pahalıya alırsa sizi etkiler ama bu piyasanın içindedir. Fabrikanın balıkçıya verdiği zarar ise hiçbir faturada görünmez.
+Bu tanımın iki parçası var ve ikisi de gereklidir.
 
-$D$, bir birim çimentonun balıkçılara verdiği zarar olsun. Buna **marjinal zarar** diyoruz. Örneğimizde her birim için sabit: $D = 30$ TL.
+- **Doğrudan etki.** Duman, mahallede yaşayanın ciğerine doğrudan girer. Arada bir fiyat ya da bir alışveriş yoktur.
+- **Hesaba girmemesi.** Santralin sahibi kârını hesaplarken kömürün parasını düşer, ama mahalledeki hastane masrafını düşmez. Çünkü bu masrafı kendisi ödemez.
 
-Üç maliyeti ayıralım:
-
-- **Marjinal özel maliyet ($MÖM$):** fabrikanın kendi cebinden ödediği. $MÖM = 20 + Q$.
-- **Marjinal zarar ($D$):** başkalarının üstlendiği. $D = 30$.
-- **Marjinal sosyal maliyet ($MSM$):** ikisinin toplamı.
-
-$$MSM = MÖM + D$$
-
-$$MSM = 20 + Q + 30 = 50 + Q$$ {#eq-msm}
-
-## Piyasa kaç birim üretir?
-
-Çimentonun marjinal faydası $MF = 100 - Q$ olsun. Fabrika yalnızca kendi maliyetine bakar. Denge, birinci bölümdeki kuralla bulunur, yani $MF = MÖM$:
-
-$$100 - Q = 20 + Q$$
-
-$$Q_p = 40$$
-
-$Q_p$ piyasanın seçtiği miktardır.
-
-## Toplum kaç birim istemeli?
-
-Kural değişmiyor: son birimin faydası maliyetine eşit olmalı. Ama bu kez maliyetin **tamamına** bakıyoruz, yani $MF = MSM$:
-
-$$100 - Q = 50 + Q$$
-
-$$2Q = 50$$
-
-$$Q^* = 25$$
-
-Cevap ne 40 ne sıfır. İlk 25 birim, verdiği zarar hesaba katıldığında bile ettiği değere fazlasıyla değer. Sonraki 15 birim değmez.
-
-::: {.sonuc}
-**Optimal kirlilik sıfır değildir.** Bir miktar kirliliği, yanında gelen üretim daha değerli olduğu için kabul ederiz. Asıl soru "kirlilik var mı?" değil, "son birim zararına değiyor mu?" sorusudur.
+::: {.sezgi}
+**Santralin sahibi kötü biri mi?** Bu soruya cevap vermemiz gerekmiyor. Santral sahibi kasabayı seviyor olabilir. Ama rakibi dumanı umursamadan ucuza üretiyorsa kendisi de fiyatını artıramaz. Sorun kişilerin ahlakından önce, bir maliyetin hiçbir faturada yazmamasıdır.
 :::
 
-## Kaybı ölçelim
+### Fiyat yoluyla gelen etkiler dışsallık değildir
 
-Fazladan üretilen her birimde toplumun kaybı $MSM - MF$ kadardır. $Q = 40$ noktasında:
+Kasabaya yeni bir fabrika gelsin ve elektriğe talep artsın. Elektriğin fiyatı yükselir ve haneler daha çok öder. Fabrika haneleri etkilemiştir. Bu bir dışsallık mıdır?
 
-$$MSM - MF = (50 + 40) - (100 - 40) = 90 - 60 = 30$$
+Değildir. Nedenini görmek için paranın nereye gittiğine bakalım. Hanelerin her kWh için fazladan ödediği para, aynı kWh için santrallerin fazladan aldığı paradır. Haneler kaybeder, santraller aynı tutarı kazanır. Bu para kasabadan yok olmaz, yalnızca el değiştirir.
 
-Bu fark $Q = 25$ noktasında sıfıra iner. Aradaki alan bir üçgendir:
+Dumanın zararında ise böyle bir karşılık yoktur. Hastalanan çocuğun kaybını kimse kazanmaz.
 
-$$\text{Kayıp} = \frac{1}{2} \times (40 - 25) \times 30 = 225$$
+::: {.hata}
+**Sık yapılan hata: "Beni etkileyen her şey dışsallıktır."** Karşıya yeni bir bakkal açılınca eski bakkal müşteri kaybeder. Eski bakkal gerçekten zarar görür, ama bu zarar rekabet ve fiyat yoluyla gelir. Müşteriler de daha ucuza alışveriş yaparak kazanır. Fiyat yoluyla gelen bu etkilere **parasal dışsallık** denir. Rekabetçi bir piyasada bu etkiler toplam refahı düşürmez, yalnızca kimin kazandığını değiştirir. Bu, kaybedenlere yardım edilmemesi gerektiği anlamına gelmez. Yalnızca, üretilen miktarın yanlış olmadığı anlamına gelir.
+:::
 
 ::: {.sekil}
 ```{=html}
-<div class="lab" id="g"></div>
+<div id="g-sinif"></div>
 ```
-**Şekil 3.1.** Birim zararı değiştirin. Sıfırın altına inerseniz dışsallık pozitif olur ve piyasa az üretir.
+**Şekil 3.1.** Her durum için doğru cevabı seçin. Kendinize şunu sorun: bu etki, kararı veren kişinin hesabına giriyor mu?
 :::
 
-Grafiği oynatınca kaybın zarardan daha hızlı büyüdüğünü görürsünüz. Nedenini cebirle gösterelim. Herhangi bir $D$ için:
+## Zararı toplamak {#sec-zarar}
 
-$$100 - Q = 20 + Q + D$$
+### Beş mahalle
 
-$$Q^* = \frac{80 - D}{2}$$
+Bir kWh daha elektrik üretildiğinde biraz daha duman çıkar. Bu dumanın her mahalleye verdiği zararı TL olarak ölçebildiğimizi varsayalım. Nasıl ölçüldüğünü Kısım 3.10'da göreceğiz. $z_k$, $k$ numaralı mahallenin bir kWh'ten gördüğü zarar olsun:
 
-$$Q_p - Q^* = 40 - \frac{80 - D}{2} = \frac{D}{2}$$
+| $k$ | Mahalle | $z_k$ (TL/kWh) | 900 bin kWh'te aylık zarar (bin TL) |
+|:-:|:--|--:|--:|
+| 1 | Tepe | 0,1 | 90 |
+| 2 | Çarşı | 0,2 | 180 |
+| 3 | İstasyon | 0,3 | 270 |
+| 4 | Okul | 0,4 | 360 |
+| 5 | Aşağı Mahalle | 0,5 | 450 |
+| | **Toplam** | **1,5** | **1350** |
 
-$$\text{Kayıp} = \frac{1}{2} \times \frac{D}{2} \times D = \frac{D^2}{4}$$ {#eq-kayip}
+: Tablo 3.1. Dumanın beş mahalleye verdiği zarar.
 
-Zarar iki katına çıkarsa kayıp dört katına çıkar.
+Aşağı Mahalle bacalara en yakın olan ve rüzgârın dumanı en çok taşıdığı yerdir. Bu yüzden en büyük zararı o görür.
 
-## Pozitif dışsallık
+### Neden dikey topluyoruz?
 
-Arıcının arıları komşu bahçedeki ağaçları tozlaştırır. Arıcı bunun için para almaz. Bir birim bal başkalarına $E = 20$ TL yarar sağlasın. Bu kez faydanın bir kısmı eksik sayılır. Özel fayda $80 - Q$ ise sosyal fayda $100 - Q$ olur. Maliyet $20 + Q$ olsun.
+Bir kWh'in dumanı beş mahalleye birden ulaşır. Tepe mahallesinin soluduğu duman, Çarşı'ya kalan dumanı azaltmaz. İkinci bölümdeki dille söylersek dumanın "tüketiminde" rekabet yoktur ve kimse dumanın dışında kalmayı seçemez. Yani kirli hava da bir tür kamusal maldır, ama bu kez insanlara zarar verir.
 
-Piyasa: $80 - Q = 20 + Q$, yani $Q_p = 30$.
+Bu yüzden sokak lambasında yaptığımızı burada da yaparız: miktarı sabit tutar ve mahallelerin değerlerini üst üste toplarız.
 
-Toplum: $100 - Q = 20 + Q$, yani $Q^* = 40$.
+$$MZ = z_1 + z_2 + z_3 + z_4 + z_5 \tag{3.3}$$
 
-Negatif dışsallıkta piyasa çok, pozitif dışsallıkta az üretir.
+$$MZ = 0{,}1 + 0{,}2 + 0{,}3 + 0{,}4 + 0{,}5 = 1{,}5 \text{ TL/kWh}$$
+
+$MZ$'ye **marjinal zarar** diyeceğiz. Bir kWh daha üretildiğinde santrallerin dışındaki herkesin gördüğü zararın toplamıdır.
+
+$Z(Q)$ ise **toplam zarar** olsun. Marjinal zarar, toplam zararın türevidir:
+
+$$MZ(Q) = \frac{dZ(Q)}{dQ} \tag{3.4}$$
+
+Şimdilik her kWh'in zararının aynı olduğunu varsayıyoruz. Bu durumda toplam zarar, kWh sayısı ile 1,5'in çarpımıdır:
+
+$$Z(Q) = 1{,}5\,Q \tag{3.5}$$
+
+$$Z(900) = 1{,}5 \times 900 = 1350 \text{ bin TL/ay}$$
+
+Kasaba, dumandan her ay 1 milyon 350 bin TL zarar görüyor.
+
+::: {.sekil}
+```{=html}
+<div id="g-mahalle"></div>
+```
+**Şekil 3.2.** Üretimi sürükleyin. Her renkli şerit bir mahalledir: şeridin yüksekliği mahallenin kWh başına zararını, alanı aylık toplam zararını gösterir. En alttaki dar şerit Tepe mahallesidir.
+:::
+
+## En iyi üretim ne kadar? {#sec-eniyi}
+
+### Üç maliyet
+
+Artık bir kWh'in iki ayrı maliyeti var ve bunları ayrı adlarla anmamız gerekiyor.
+
+- **Marjinal özel maliyet ($MM$):** Bir kWh daha üretmenin santrale maliyeti. Bunu santral öder.
+- **Marjinal zarar ($MZ$):** Aynı kWh'in dumanının mahallelere maliyeti. Bunu santral ödemez.
+- **Marjinal sosyal maliyet ($MSM$):** Aynı kWh'in bütün kasabaya maliyeti. İkisinin toplamıdır.
+
+$$MSM(Q) = MM(Q) + MZ(Q) \tag{3.6}$$
+
+::: {.sezgi}
+**"Sosyal" sözcüğü burada ne demek?** Yalnızca "santral dâhil herkes" demektir. Sosyal maliyet, özel maliyetten ayrı bir maliyet değildir, onu da içine alır. Kömüre harcanan para da toplumun bir maliyetidir, çünkü o kömür ve o emek başka bir işte kullanılabilirdi.
+:::
+
+### Genel sonuç
+
+Kasabanın refahını yazalım. Hanelerin elektrikten elde ettiği toplam fayda $TF(Q)$ olsun ve türevi $MF(Q)$ olsun. $j$ numaralı santralin ürettiği miktar $q_j$, toplam maliyeti $tm_j(q_j)$, marjinal maliyeti $mm_j(q_j)$ olsun. Toplam üretim, santrallerin üretimlerinin toplamıdır: $Q = q_1 + q_2 + \dots + q_m$. O hâlde refah şudur:
+
+$$W = TF(Q) - \sum_{j=1}^{m} tm_j(q_j) - Z(Q) \tag{3.7}$$
+
+Birinci bölümdeki refahtan tek farkı sondaki $Z(Q)$ terimidir.
+
+::: {.onerme}
+**Önerme 3.1 (Etkin üretim).** Bütün santraller üretim yapıyorsa, refahı en yüksek yapan üretimde her santral için şu eşitlik sağlanır:
+$$MF(Q^*) = mm_j(q_j^*) + MZ(Q^*) \tag{3.8}$$
+:::
+
+::: {.ispat}
+*İspat.* $j$ numaralı santral bir kWh daha üretirse toplam üretim de bir kWh artar, yani $\partial Q / \partial q_j = 1$ olur. (3.7)'deki terimlerin $q_j$'ye göre türevini tek tek alalım.
+
+Toplam faydanın türevi, zincir kuralıyla $TF'(Q) \times 1 = MF(Q)$ olur. Maliyetlerin toplamında $q_j$ yalnızca bir terimde geçer, bu yüzden toplamın türevi $mm_j(q_j)$ olur. Toplam zararın türevi yine zincir kuralıyla $Z'(Q) \times 1 = MZ(Q)$ olur. Bunları birleştirip sıfıra eşitleyelim:
+$$\frac{\partial W}{\partial q_j} = MF(Q) - mm_j(q_j) - MZ(Q) = 0$$
+$MZ$'yi karşıya geçirince (3.8) çıkar. $MF$ azalan, $mm_j$ artan ve $MZ$ azalmayan fonksiyonlar olduğu için $W$ kesin içbükeydir. Bu yüzden bu nokta bir maksimumdur ve başka maksimum yoktur.
+:::
+
+Bu koşulu sözle de söyleyebiliriz: **son kWh'in faydası, bütün kasabaya maliyetine eşit olmalıdır.**
+
+::: {.onerme}
+**Önerme 3.2 (Piyasa fazla üretir).** Marjinal zarar sıfırdan büyükse piyasanın seçtiği miktar etkin miktardan büyüktür: $Q^p > Q^*$.
+:::
+
+::: {.ispat}
+*İspat.* Fiyatı tek başına değiştiremeyen bir santral, kârını en yüksek yapmak ister:
+$$\pi_j = p\,q_j - tm_j(q_j)$$
+$$\frac{d\pi_j}{dq_j} = p - mm_j(q_j) = 0 \quad\Rightarrow\quad p = mm_j(q_j)$$
+Haneler de $p = MF(Q)$ olana kadar elektrik alır. Demek ki piyasa dengesinde $MF(Q^p) = mm_j(q_j^p)$ olur. Bu eşitlikte $MZ$ yoktur. Şimdi refahın türevini bu noktada hesaplayalım:
+$$\frac{\partial W}{\partial q_j} = \underbrace{MF(Q^p) - mm_j(q_j^p)}_{\text{sıfır}} - MZ(Q^p) = -MZ(Q^p) < 0$$
+Türev negatif olduğu için üretimi biraz azaltmak refahı artırır. Bütün santraller marjinal maliyetleri eşit olacak biçimde üretince $MF(Q) - MM(Q) - MZ(Q)$ farkı $Q$ arttıkça azalır. Bu fark $Q^p$'de negatif olduğuna göre, sıfır olduğu $Q^*$ noktası $Q^p$'nin solundadır.
+:::
+
+::: {.sezgi}
+**Santral hesap hatası yapmıyor.** Kârına bakıyor ve kârı için en iyi üretimi doğru buluyor. Ama kâr hesabında $MZ$ diye bir satır yok. Bir sayı hesabın içinde değilse, hesabı ne kadar dikkatli yaparsanız yapın sonuca yansımaz.
+:::
+
+### Kasabanın sayılarıyla
+
+Marjinal sosyal maliyeti bulalım:
+
+$$MSM(Q) = 1 + \frac{Q}{300} + 1{,}5 = 2{,}5 + \frac{Q}{300} \tag{3.9}$$
+
+Son kWh'in faydasını bu maliyete eşitleyelim:
+
+$$10 - \frac{Q}{150} = 2{,}5 + \frac{Q}{300}$$
+
+İki tarafı 300 ile çarpalım:
+
+$$3000 - 2Q = 750 + Q$$
+
+$$3Q = 2250$$
+
+$$Q^* = 750 \text{ bin kWh}$$
+
+Kasaba için en iyi üretim 900 değil, 750 bin kWh'tir. Sıfır da değildir. Bu miktarda son kWh'in haneler için değeri $10 - 750/150 = 5$ TL'dir. Santrale maliyeti 3,5 TL, mahallelere maliyeti 1,5 TL'dir ve toplamı yine 5 TL eder.
+
+::: {.sekil}
+```{=html}
+<div id="g-sosyal"></div>
+```
+**Şekil 3.3.** İki tutamak var. Soldaki tutamağı yukarı aşağı sürükleyerek kWh başına zararı, alttaki tutamağı sürükleyerek üretimi değiştirin. Yeşil alan elde edilen refahı, kırmızı alan refah kaybını gösterir.
+:::
+
+::: {.sonuc}
+**En iyi kirlilik miktarı sıfır değildir.** 750 bin kWh üretildiğinde de duman çıkar ve mahalleler ayda 1125 bin TL zarar görür. Bu dumana, yanında gelen elektrik daha değerli olduğu için katlanılır. Sorulması gereken soru "duman var mı?" değil, "son kWh, verdiği zarara değiyor mu?" sorusudur.
+:::
+
+## Santralleri kapatmalı mıyız? {#sec-kapat}
+
+### Refah kaybı
+
+Piyasa 750 yerine 900 bin kWh üretiyor. Fazladan üretilen 150 bin kWh'in her biri, kasabaya sağladığı faydadan daha pahalıya mal olur. Son kWh'teki farkı bulalım:
+
+$$MSM(900) - MF(900) = 5{,}5 - 4 = 1{,}5 \text{ TL}$$
+
+Bu fark 750 bin kWh'te sıfırdır ve üretim arttıkça düzgün biçimde büyür. Aradaki alan bir üçgendir:
+
+$$\text{Kayıp} = \frac{1}{2} \times (900 - 750) \times 1{,}5 = 112{,}5 \text{ bin TL/ay} \tag{3.10}$$
+
+### Üç seçeneği karşılaştıralım
+
+Şimdi baştaki soruya dönebiliriz. Refahı üretimin fonksiyonu olarak yazalım. (3.1) ile (3.9) arasındaki farkı sıfırdan $Q$'ya kadar toplarsak şunu buluruz:
+
+$$W(Q) = \int_0^{Q} \left[MF(x) - MSM(x)\right] dx = \int_0^{Q} \left(7{,}5 - \frac{x}{100}\right) dx$$
+
+$$W(Q) = 7{,}5\,Q - \frac{Q^2}{200} \tag{3.11}$$
+
+Buradaki $x$, ilk kWh'ten son kWh'e kadar sayan bir değişkendir.
+
+| Seçenek | Üretim (bin kWh) | Toplam zarar (bin TL) | Refah (bin TL) | Kayıp (bin TL) |
+|:--|--:|--:|--:|--:|
+| Santralleri kapatmak | 0 | 0 | 0 | 2812,5 |
+| **En iyi üretim** | **750** | **1125** | **2812,5** | **0** |
+| Hiçbir şey yapmamak | 900 | 1350 | 2700 | 112,5 |
+
+: Tablo 3.2. Kasabanın üç seçeneği (aylık).
+
+Santralleri kapatmak dumanı tamamen bitirir, ama kasabaya hiçbir şey yapmamaktan 25 kat daha pahalıya mal olur. Bu sonuç bizim sayılarımız için geçerlidir. Zarar daha büyük olsaydı cevap değişebilirdi. Bunu grafikte deneyin.
+
+::: {.sekil}
+```{=html}
+<div id="g-refah"></div>
+```
+**Şekil 3.4.** kWh başına zararı artırın. Zarar 4,5 TL'yi geçince hiçbir şey yapmamak kapatmaktan daha kötü olur. 9 TL'ye ulaşınca en iyi üretim sıfıra iner.
+:::
 
 ::: {.hata}
-**Sık yapılan hata.** Refah kaybı, toplam zarar değildir. $Q = 40$ iken toplam zarar $30 \times 40 = 1200$ TL'dir. Refah kaybı ise 225 TL'dir. Çünkü zararın bir kısmı, ondan daha değerli bir üretimin karşılığıdır.
+**Sık yapılan hata: "Duman 1350 bin TL zarar veriyor, demek ki toplumun kaybı 1350 bin TL."** Toplam zarar ile refah kaybı aynı şey değildir. Toplam zararın büyük kısmı, zararından daha değerli olan elektriğin yanında gelir. Refah kaybı ise yalnızca *üretilmemesi gereken* 150 bin kWh'ten kaynaklanır. Bu ayrım "zarar önemsiz" demek de değildir. Mahalleler 1350 bin TL'nin tamamını gerçekten kaybeder ve bunun karşılığını almaz. Bu bir adalet sorunudur ve refah kaybından ayrıca konuşulmalıdır.
 :::
 
-## Kim düzeltecek?
+### Zarar iki katına çıkarsa
 
-Sorunun kaynağı bellidir: zararın fiyatı yok. Çözümler bu boşluğu farklı yollarla doldurur.
+kWh başına zarar 1,5 değil de 3 TL olsaydı kayıp kaç olurdu? İki katı demek kolaydır, ama yanlıştır. Genel duruma bakalım.
 
-- Taraflar pazarlık edebilir ([Bölüm 4](coase-pazarligi.qmd)).
-- Devlet sınır koyabilir ([Bölüm 5](komuta-ve-kontrol.qmd)).
-- Devlet zararı fiyatlandırabilir ([Bölüm 6](pigou-vergisi.qmd) ve [Bölüm 7](pigou-subvansiyonu.qmd)).
-- Devlet miktarı belirleyip fiyatı piyasaya bırakabilir ([Bölüm 8](emisyon-ticareti.qmd)).
+::: {.onerme}
+**Önerme 3.3 (Kayıp, zararın karesiyle büyür).** $MF = \alpha - \beta Q$, $MM = \gamma + \delta Q$ ve marjinal zarar sabit bir $z$ sayısı olsun. Etkin üretim sıfırdan büyükse:
+$$Q^p - Q^* = \frac{z}{\beta + \delta}, \qquad \text{Kayıp} = \frac{z^2}{2(\beta + \delta)} \tag{3.12}$$
+:::
 
-## Özet
+::: {.ispat}
+*İspat.* Piyasa dengesinde $\alpha - \beta Q^p = \gamma + \delta Q^p$ olur. Buradan $Q^p = (\alpha - \gamma)/(\beta + \delta)$ çıkar.
 
-- Dışsallık, fiyata yansımayan etkidir.
-- Etkin miktar $MF = MSM$ noktasındadır.
-- Negatif dışsallıkta piyasa fazla, pozitif dışsallıkta az üretir.
-- Doğrusal örnekte refah kaybı zararın karesiyle büyür.
+Etkin üretimde $\alpha - \beta Q^* = \gamma + \delta Q^* + z$ olur. Buradan $Q^* = (\alpha - \gamma - z)/(\beta + \delta)$ çıkar.
 
-## Sorular
+İkisini çıkarınca fark $z/(\beta + \delta)$ olur. Kayıp, tabanı bu fark ve yüksekliği $z$ olan üçgenin alanıdır. Taban ile yüksekliği çarpıp ikiye bölünce (3.12) çıkar.
+:::
 
-**1.** Birim zarar $D = 20$ TL olsun. $Q^*$ ve refah kaybını bulun.
+Bizim kasabada $\beta + \delta = 1/150 + 1/300 = 1/100$'dür. Bu yüzden kayıp $50z^2$ olur:
+
+- $z = 1{,}5$ iken kayıp $50 \times 2{,}25 = 112{,}5$ bin TL.
+- $z = 3$ iken kayıp $50 \times 9 = 450$ bin TL.
+
+Zarar iki katına çıkınca kayıp **dört** katına çıktı.
+
+::: {.sezgi}
+**Neden dört kat?** Zarar büyüyünce iki şey birden olur. Birincisi, fazladan üretilen her kWh daha çok kaybettirir, yani üçgen yükselir. İkincisi, fazladan üretilen kWh sayısı artar, yani üçgen genişler. İki kenar da iki katına çıkınca alan dört katına çıkar. Buradan bir öncelik kuralı da çıkar: küçük dışsallıkları düzeltmenin kazancı çok küçük olabilir, büyük dışsallıkları düzeltmenin kazancı ise çok büyüktür.
+:::
+
+## Zarar giderek artıyorsa {#sec-artan}
+
+Şimdiye kadar her kWh'in zararını aynı kabul ettik. Gerçekte vücudumuz az miktarda dumanla baş edebilir, ama hava kirlendikçe eklenen her birim daha çok zarar verebilir. Marjinal zararın üretimle birlikte arttığını varsayalım:
+
+$$MZ(Q) = \frac{Q}{300} \tag{3.13}$$
+
+Toplam zararı bulmak için marjinal zararı toplarız:
+
+$$Z(Q) = \int_0^{Q} \frac{x}{300}\,dx = \frac{Q^2}{600}$$
+
+$$Z(900) = \frac{900^2}{600} = 1350 \text{ bin TL}$$
+
+Piyasa üretiminde toplam zarar yine 1350 bin TL çıktı. Yani mahallelerin bugünkü kaybı önceki örnekle aynıdır. Değişen tek şey, bu zararın kWh'lere nasıl dağıldığıdır. Etkin üretimi bulalım:
+
+$$10 - \frac{Q}{150} = 1 + \frac{Q}{300} + \frac{Q}{300}$$
+
+$$9 = \frac{2Q}{150}$$
+
+$$Q^* = 675 \text{ bin kWh}$$
+
+Son kWh'in zararı piyasada $900/300 = 3$ TL'dir. Refah kaybını hesaplayalım:
+
+$$\text{Kayıp} = \frac{1}{2} \times (900 - 675) \times 3 = 337{,}5 \text{ bin TL}$$
+
+| | Sabit zarar | Artan zarar |
+|:--|--:|--:|
+| Piyasada toplam zarar (bin TL) | 1350 | 1350 |
+| Piyasada son kWh'in zararı (TL) | 1,5 | 3 |
+| En iyi üretim (bin kWh) | 750 | 675 |
+| Refah kaybı (bin TL) | 112,5 | 337,5 |
+
+: Tablo 3.3. Toplam zarar aynı, ama sonuçlar farklı.
+
+::: {.sonuc}
+**Karar için toplam zararı değil, son birimin zararını bilmek gerekir.** İki kasabada da toplam zarar 1350 bin TL'dir. Ama ikinci kasabada refah kaybı üç kat büyüktür, çünkü orada en çok zararı en son üretilen kWh'ler veriyor.
+:::
+
+::: {.sekil}
+```{=html}
+<div id="g-artan"></div>
+```
+**Şekil 3.5.** Sabit zarar ile artan zararı karşılaştırın. Turuncu alan toplam zararı, kırmızı alan refah kaybını gösterir. 900 bin kWh'te turuncu alanlar eşittir, ama kırmızı alanlar eşit değildir.
+:::
+
+## Bütün santraller aynı değilse {#sec-kirli}
+
+Şimdiye kadar beş santralin de aynı miktarda duman çıkardığını düşündük. Şimdi daha gerçekçi bir durum kuralım. 1, 2 ve 3 numaralı santraller temiz olsun ve hiç zarar vermesin. 4 ve 5 numaralı santraller ise eski olsun ve ürettikleri her kWh 2,5 TL zarar versin.
+
+Piyasa dengesinde 4 numaralı santral 240, 5 numaralı santral 300 bin kWh üretiyordu. Toplam zarar şudur:
+
+$$2{,}5 \times (240 + 300) = 1350 \text{ bin TL}$$
+
+Toplam zarar yine aynı çıktı. Şimdi bu zararı azaltmak için iki yol deneyelim.
+
+### Birinci yol: herkes aynı oranda azaltsın
+
+Toplam üretimi 900'den 750'ye indirelim ve her santral üretimini altıda bir oranında azaltsın. Temiz santraller 360 yerine 300, kirli santraller 540 yerine 450 bin kWh üretir. Zarar $2{,}5 \times 450 = 1125$ bin TL'ye iner. Refah, önceki örnekteki gibi 112,5 bin TL artar.
+
+### İkinci yol: kimin kirlettiğine bakalım
+
+Her santralin marjinal zararı farklı olabildiği için (3.8)'i yeniden yazmamız gerekir. $MZ_j$, $j$ numaralı santralin bir kWh'inin verdiği zarar olsun:
+
+$$MF(Q^*) = mm_j(q_j^*) + MZ_j \tag{3.14}$$
+
+Bu eşitlik her santral için ayrı ayrı sağlanmalıdır. Son kWh'in kasabaya faydasına $\mu$ diyelim, yani $\mu = MF(Q^*)$ olsun. O hâlde:
+
+- Temiz santraller için $mm_j = \mu$
+- Kirli santraller için $mm_j = \mu - 2{,}5$
+
+Birinci bölümde $j$ numaralı santralin, marjinal maliyeti $mm$ iken $20j\,(mm - 1)$ bin kWh ürettiğini bulmuştuk. Temiz santrallerin katsayıları toplamı $20 + 40 + 60 = 120$, kirli santrallerinki $80 + 100 = 180$'dir. Hanelerin talebi ise $1500 - 150\mu$'dür. Arz ile talebi eşitleyelim:
+
+$$120(\mu - 1) + 180(\mu - 2{,}5 - 1) = 1500 - 150\mu$$
+
+$$300\mu - 750 = 1500 - 150\mu$$
+
+$$450\mu = 2250 \quad\Rightarrow\quad \mu = 5 \text{ TL}$$
+
+Temiz santraller $120 \times 4 = 480$, kirli santraller $180 \times 1{,}5 = 270$ bin kWh üretir.
+
+| | Piyasa | Herkes aynı oranda azaltırsa | En iyi üretim |
+|:--|--:|--:|--:|
+| Temiz santraller (bin kWh) | 360 | 300 | 480 |
+| Kirli santraller (bin kWh) | 540 | 450 | 270 |
+| Toplam üretim (bin kWh) | 900 | 750 | 750 |
+| Toplam zarar (bin TL) | 1350 | 1125 | 675 |
+| Refah (bin TL) | 2700 | 2812,5 | 3037,5 |
+
+: Tablo 3.4. Aynı toplam üretim, çok farklı sonuçlar.
+
+İki yolda da kasaba 750 bin kWh elektrik kullanıyor. Ama ikinci yolda zarar yarıya iniyor ve refah kazancı 112,5 yerine 337,5 bin TL, yani **üç kat** oluyor.
+
+::: {.sezgi}
+**Temiz santraller neden daha çok üretiyor?** Amaç elektriği değil, dumanı azaltmaktır. Kirli santraller geri çekilince kasabanın elektriğe ihtiyacı bitmez. Bu ihtiyacın bir kısmını, dumansız üreten santraller karşılar. Herkese aynı kuralı uygulamak adil görünebilir, ama temiz üretimi de azaltır.
+:::
+
+::: {.sekil}
+```{=html}
+<div id="g-kirli"></div>
+```
+**Şekil 3.6.** Önce üç düğmeyi deneyin, sonra kaydırıcılarla daha iyi bir sonuç bulmaya çalışın. En iyi üretimde refah kaybı sıfırdır.
+:::
+
+Bu sonuç önümüzdeki bölümlerin ana konusudur. Devlet hangi santralin ne kadar kirlettiğini ve maliyetinin ne olduğunu bilmiyorsa bu dağılımı nasıl sağlar? Beşinci, altıncı ve sekizinci bölümlerde üç farklı cevap göreceğiz.
+
+## Pozitif dışsallık: arıcı ve badem bahçesi {#sec-ari}
+
+Dışsallık her zaman zarar vermez. Bir arıcı, kovanlarını bir badem bahçesinin yanına koyuyor. Arılar bal yapmak için çiçekten çiçeğe uçarken ağaçları tozlaştırıyor ve bahçe daha çok badem veriyor. Bahçe sahibi arıcıya bunun için para ödemiyor.
+
+$K$, arıcının kovan sayısı olsun. Hesabı kolaylaştırmak için şu sayıları seçtik:
+
+- Her kovan yılda 15 kg bal verir ve balın kilosu 300 TL'ye satılır. Arıcının **marjinal özel faydası** $15 \times 300 = 4500$ TL'dir.
+- Her kovan bahçeye yılda 1000 TL'lik ek badem kazandırır. Bu **marjinal dış faydadır** ve arıcının eline geçmez.
+- Kovan sayısı arttıkça arıcı daha uzağa gitmek ve daha çok işçi tutmak zorunda kalır. Marjinal maliyeti $1500 + 20K$ TL'dir.
+
+**Arıcının seçimi.** Arıcı kendi faydasını kendi maliyetine eşitler:
+
+$$4500 = 1500 + 20K \quad\Rightarrow\quad K^p = 150 \text{ kovan}$$
+
+**En iyi sayı.** Bir kovanın toplam faydası, arıcının ve bahçenin faydalarının toplamıdır:
+
+$$4500 + 1000 = 1500 + 20K \quad\Rightarrow\quad K^* = 200 \text{ kovan}$$
+
+Piyasa bu kez **az** üretiyor. 150 ile 200 arasındaki kovanlar, arıcıya zarar ettireceği için konmuyor. Ama iki tarafın toplam kazancını artıracaklardı. Kayıp yine bir üçgendir:
+
+$$\frac{1}{2} \times 50 \times 1000 = 25\,000 \text{ TL/yıl}$$
+
+::: {.sekil}
+```{=html}
+<div id="g-ari"></div>
+```
+**Şekil 3.7.** Kovan sayısını sürükleyin. Arıcı 150 kovanda durur, çünkü bahçenin kazandığı 1000 TL'yi görmez.
+:::
+
+::: {.sonuc}
+**Genel kural.** Negatif dışsallıkta kararı veren, maliyetin bir kısmını görmez ve gereğinden **çok** üretir. Pozitif dışsallıkta ise faydanın bir kısmını görmez ve gereğinden **az** üretir. İkinci bölümdeki sokak lambası da pozitif dışsallığın bir örneğidir: lambaya para ödeyen hane, komşularının faydasını hesaba katmıyordu.
+:::
+
+### Bu hikâyenin sürprizi
+
+Arı ile bahçe örneği iktisatta çok eskidir. James Meade 1952'de bu örneği, piyasanın çözemeyeceği bir dışsallık olarak anlattı. Steven Cheung ise 1973'te gidip gerçek arıcılara ve elma yetiştiricilerine baktı. Washington eyaletinde bu iki tarafın uzun zamandır sözleşme yaptığını ve arıcıların tozlaştırma için ücret aldığını gördü [1].
+
+Bugün bu piyasa çok büyüktür. ABD'de çiftçiler 2024'te kovan kiralamak için 400 milyon dolardan fazla ödedi. Badem yetiştiricileri kovan başına ortalama 181 dolar verdi. 2022'den beri ABD'li arıcılar tozlaştırmadan, baldan kazandıklarından daha çok para kazanıyor [2].
+
+::: {.sezgi}
+**Demek ki dışsallık her zaman kalıcı değildir.** Bahçe sahibi arıcıya ödeme yapınca arıcı, bahçenin kazancını kendi hesabına katmaya başlar. Dışsallık ortadan kalkar. O hâlde Aşağı Mahalle de santralle böyle bir anlaşma yapabilir mi? İki kişinin anlaşması ile binlerce kişinin anlaşması aynı şey midir? Bir sonraki bölüm bu soruyla başlıyor.
+:::
+
+## Trafik: hem zarar veren hem zarar gören {#sec-trafik}
+
+Santral örneğinde zarar veren ile zarar gören farklı kişilerdi. Trafikte ise herkes aynı anda ikisidir.
+
+Her sabah 5000 sürücü aynı işyeri bölgesine gidiyor. İki yol var. **Uzun yol** geniştir ve her zaman 60 dakika sürer. **Kısa yol** dardır. Kısa yolda $N$ araç varsa yolculuk şu kadar sürer:
+
+$$s(N) = 20 + \frac{N}{100} \text{ dakika} \tag{3.15}$$
+
+Yol boşken 20 dakika sürer. Eklenen her 100 araç, yoldaki *herkesi* bir dakika daha yavaşlatır.
+
+**Sürücülerin seçimi.** Kısa yol 60 dakikadan kısa sürdüğü sürece sürücüler kısa yola geçer:
+
+$$20 + \frac{N}{100} = 60 \quad\Rightarrow\quad N^p = 4000 \text{ araç}$$
+
+Sonuçta kısa yol da 60 dakika sürer. Kısa yol hiç olmasaydı da herkes 60 dakikada giderdi. Yani kısa yolun bütün yararı trafikte kaybolmuştur.
+
+**Toplam süreyi en aza indirelim.** Kısa yoldakilerin toplam süresi $N \times s(N)$ olur. Bunun türevi, kısa yola giren bir aracın toplam süreyi ne kadar artırdığını gösterir:
+
+$$\frac{d}{dN}\left(20N + \frac{N^2}{100}\right) = \underbrace{20 + \frac{N}{100}}_{\text{kendi süresi}} + \underbrace{\frac{N}{100}}_{\text{diğerlerine kaybettirdiği}} \tag{3.16}$$
+
+Sürücü birinci terimi görür, ikinci terimi görmez. Dışsallık ikinci terimdir. Aracın toplam süreye etkisini, uzun yoldaki 60 dakikaya eşitleyelim:
+
+$$20 + \frac{2N}{100} = 60 \quad\Rightarrow\quad N^* = 2000 \text{ araç}$$
+
+| | Herkes kendi hesabını yaparsa | Toplam süre en az olursa |
+|:--|--:|--:|
+| Kısa yoldaki araç | 4000 | 2000 |
+| Kısa yolun süresi (dk) | 60 | 40 |
+| Uzun yolun süresi (dk) | 60 | 60 |
+| 5000 sürücünün toplam süresi (dk) | 300 000 | 260 000 |
+
+: Tablo 3.5. Bir sabahın trafiği.
+
+Her sabah 40 000 dakika kazanılabilir ve hiç kimsenin yolculuğu uzamaz. Ama hangi sürücülerin kısa yolu kullanacağına karar vermek gerekir. Soru 8'de bunu bir geçiş ücretiyle çözeceksiniz.
+
+::: {.sekil}
+```{=html}
+<div id="g-trafik"></div>
+```
+**Şekil 3.8.** Kısa yoldaki araç sayısını değiştirin. Çubuğun siyah kısmı son sürücünün kendi süresi, kırmızı kısmı diğer sürücülere kaybettirdiği süredir.
+:::
+
+::: {.not}
+**Trafiğin zararı yalnızca zaman değildir.** ABD'de otoyol gişelerine elektronik geçiş sistemi konunca araçlar durup beklememeye başladı. Janet Currie ve Reed Walker bu değişikliği inceledi. Gişelere 2 kilometreden yakın oturan annelerde, 2 ile 10 kilometre uzakta oturanlara göre erken doğum oranı yaklaşık %11, düşük doğum ağırlığı oranı yaklaşık %12 azaldı [3].
+:::
+
+## Zararı nasıl ölçeriz? {#sec-olcmek}
+
+Bütün hesaplarımız $MZ = 1{,}5$ TL sayısına dayanıyordu. Gerçek hayatta kimse bize bu sayıyı vermez. İktisatçılar bu sayıyı bulmak için birkaç yöntem kullanır.
+
+### Birinci yöntem: dumandan hastalığa, hastalıktan paraya
+
+Bu yöntem bir zincir gibidir. Önce santralin bacasından ne kadar kirletici çıktığı ölçülür. Sonra rüzgâr modelleriyle bu kirleticinin hangi mahalleye ne kadar ulaştığı hesaplanır. Ardından tıp araştırmalarından yararlanarak kaç kişinin hastalanacağı tahmin edilir. En sonda da bu hastalıklara ve ölümlere parasal bir değer verilir.
+
+Zincirin her halkasında belirsizlik vardır. Bu yüzden ciddi çalışmalar tek bir sayı değil, bir aralık verir.
+
+### Bir canın değeri olur mu?
+
+Zincirin en zor halkası sonuncusudur. Burada kullanılan sayının adı **istatistiksel yaşam değeridir**. Bu ad yanlış anlaşılmaya çok açıktır, bu yüzden bir örnekle anlatalım.
+
+10 000 kişilik bir kasabada hava kirliliği her yıl ortalama bir kişinin ölümüne neden oluyor. Kimin öleceğini kimse bilmiyor. Herkes için risk on binde birdir. Bu riskten kurtulmak için kişi başına ortalama 3000 TL ödemeye razı olunsun. Kasabanın toplam ödeme isteği şudur:
+
+$$10\,000 \times 3000 = 30 \text{ milyon TL}$$
+
+Bu para ile beklenen bir ölüm önlenir. "İstatistiksel yaşam değeri 30 milyon TL'dir" cümlesi yalnızca bunu söyler.
+
+::: {.sezgi}
+**Bu sayı kimsenin hayatının fiyatı değildir.** Hiç kimse kesin ölüme karşılık 30 milyon TL almayı kabul etmez. Sayı, çok sayıda kişinin *küçük bir risk* için ne ödediğini özetler. Biz de her gün böyle seçimler yaparız: emniyet kemeri takarız, ama her yolculukta en güvenli arabaya binmeyiz.
+:::
+
+::: {.hata}
+**Bu yöntemin ciddi bir sorunu var.** İnsanların ödemeye razı olduğu tutar gelirlerine bağlıdır. Yoksul bir kişi sağlığına daha az önem verdiği için değil, parası daha az olduğu için daha az öder. Bu sayı olduğu gibi kullanılırsa kirli santrali yoksul mahalleye kurmak "daha ucuz" görünür. Bu yüzden birçok kurum, aynı ülkedeki herkes için tek bir değer kullanır. Bu, yalnızca teknik değil, aynı zamanda ahlaki bir karardır.
+:::
+
+### İkinci yöntem: ev fiyatları
+
+Temiz havanın bir pazarı yoktur, ama evlerin vardır. İki ev her bakımdan aynıysa ve biri temiz, diğeri kirli bir mahalledeyse aradaki fiyat farkı, insanların temiz havaya verdiği değeri gösterir.
+
+Sorun, iki mahallenin hiçbir zaman her bakımdan aynı olmamasıdır. Kirli mahallede fabrika da vardır, yani iş de vardır. Kenneth Chay ve Michael Greenstone bu sorunu aşmak için ABD'de bir yasadan yararlandı. Yasa, kirliliği belirli bir sınırı aşan ilçelere sıkı kurallar getiriyordu. Sonuç şuydu: havadaki parçacıklar %10 azalınca ev değerleri yaklaşık %2 ile %3,5 arasında artıyor [4].
+
+### Üçüncü yöntem: doğal deneyler
+
+Kirlilik bazen sağlıkla ilgisi olmayan bir nedenle değişir. O zaman sağlığın nasıl değiştiğine bakabiliriz. Yukarıdaki gişe çalışması böyle bir örnektir. Türkiye'den bir örneği de bir sonraki kısımda göreceğiz.
+
+## Türkiye'den gerçek örnekler {#sec-turkiye}
+
+### Kömürün görünmeyen maliyeti
+
+2019'da elektriğin toptan fiyatı ortalama 260 TL/MWh, yani **0,26 TL/kWh** idi [5]. Aynı yıl Türkiye'de kömürden yaklaşık 113 milyar kWh elektrik üretildi [6]. Sağlık ve Çevre Birliği (HEAL), bu santrallerin 2019'da Türkiye'de yol açtığı sağlık zararını 26 ile 54 milyar TL arasında hesapladı [7].
+
+Zararı üretime bölersek kWh başına ortalama zararı buluruz:
+
+$$\frac{26{,}07 \text{ milyar TL}}{112{,}9 \text{ milyar kWh}} \approx 0{,}23 \text{ TL/kWh} \qquad \frac{53{,}60}{112{,}9} \approx 0{,}47 \text{ TL/kWh}$$
+
+Düşük tahminde bile zarar, elektriğin fiyatına yakındır. Yüksek tahminde fiyatın neredeyse iki katıdır.
+
+::: {.sekil}
+```{=html}
+<div id="g-komur"></div>
+```
+**Şekil 3.9.** 2019'da elektriğin toptan fiyatı ve kömürden üretilen bir kWh'in tahmin edilen sağlık zararı. Bölme işlemini biz yaptık.
+:::
+
+::: {.not}
+**Bu sayılara ne kadar güvenebiliriz?** Üç noktaya dikkat edelim. Birincisi, HEAL kömürden çıkılmasını savunan bir kuruluştur. Bu, hesabının yanlış olduğunu göstermez, ama yöntemine dikkatle bakmamızı gerektirir. İkincisi, sonuç büyük ölçüde ölümlere verilen değere bağlıdır. HEAL ölüm başına yaklaşık 2,2 milyon avro kullanmıştır [7]. Üçüncüsü, bulduğumuz sayı *ortalama* zarardır. Kısım 3.6'da gördüğümüz gibi karar için *marjinal* zararı bilmek gerekir. Ayrıca iklim değişikliğinin zararı bu hesapta yoktur.
+:::
+
+Kömür tek kaynak değildir. 2026'da yayımlanan bir çalışma, Türkiye'de yakılan bütün fosil yakıtların ince parçacık kirliliğini inceledi. Buna göre 2024'te yaklaşık 26 500 erken ölüm bu kirlilikle ilişkilidir ve ekonomik maliyet 55 milyar dolar, yani millî gelirin %4,1'i kadardır. Çalışma, ölüm sayısı için 15 600 ile 41 200 arasında bir aralık veriyor [8].
+
+### 1 Ocak 2020: santraller kapatıldı
+
+Eski kömür santrallerine, bacalarına arıtma sistemi kurmaları için 2019 sonuna kadar süre verilmişti. Süre dolunca Çevre ve Şehircilik Bakanlığı beş santrali tamamen, Soma santralini kısmen kapattı. Kapatılanlar Afşin A, Seyitömer, Tunçbilek, Kangal ve Çatalağzı santralleriydi [9]. Haziran 2020'de bu santrallerin bütün ya da bazı üniteleri, geçici faaliyet belgesiyle yeniden çalışmaya başladı [10].
+
+Bu olay bizim modelde eksik olan bir seçeneği gösteriyor. Dumanı azaltmanın tek yolu elektriği azaltmak değildir. Santral bacasına filtre takabilir. Filtre üretimi pahalılaştırır, ama kWh başına zararı düşürür. O hâlde santral neden kendiliğinden filtre takmıyor? Bunu Soru 4'te hesaplayacaksınız.
+
+### Doğal gaz ve bebek ölümleri
+
+Türkiye'de şehirler doğal gaza farklı yıllarda geçti. Evler kömür sobasından doğal gaza geçince şehrin havası temizlendi. Resul Cesur, Erdal Tekin ve Aydoğan Ulker, iller ve yıllar arasındaki bu farktan yararlandı. Doğal gaz abonelik oranı bir puan artınca bebek ölüm hızı yaklaşık %3,9 düşüyor. Bu, yalnızca 2011 yılı için yaklaşık 340 bebeğin hayatta kalması demektir [11].
+
+::: {.sezgi}
+**Burada dışsallık nerede?** Sobasında kömür yakan aile, dumanın bir kısmını kendisi solur. Ama dumanın çoğu bütün mahalleye yayılır. Doğal gaza geçen aile yalnızca kendi evini değil, komşusunun bebeğini de korur. Aile bu ikinci faydayı büyük olasılıkla hesaba katmaz.
+:::
+
+### Marmara'da müsilaj
+
+2021'in Mayıs ve Haziran aylarında Marmara Denizi'nin yüzeyi müsilajla (deniz salyası) kaplandı. Türkiye Bilimler Akademisi'nin yayımladığı çalışma üç neden sayıyor: yeterince arıtılmayan atık sular, yoğun sanayi ve iklim değişikliğiyle ısınan deniz. Müsilaj balıkların solungaçlarını tıkadı, balıkçılığa ve turizme zarar verdi [12].
+
+Bu örnekte kirleten tek bir santral değildir. Marmara Bölgesi'nde yaklaşık 26 milyon kişi yaşıyor [13] ve bu kişilerin evleri, belediyeleri ve fabrikaları aynı denize atık gönderiyor. Atık suyunu arıtmak isteyen bir belediye, masrafın tamamını kendisi öder. Temizlenen denizden ise bütün bölge yararlanır.
+
+### Aliağa: kirleten kim?
+
+Aliağa'da rafineri, petrokimya tesisleri, demir çelik fabrikaları ve gemi söküm tesisleri yan yana çalışıyor. Havası kirliyse nedenini tahmin etmek kolay görünüyor. Ama ölçümler daha karmaşık bir tablo gösteriyor.
+
+- 2008'de tamamlanan geniş bir ölçüm projesine göre bölgede kükürt dioksit, on beş yıl öncesine göre belirgin biçimde azalmıştı. Gemi söküm tesislerinin çevresinde parçacık kirliliği, petrokimya tesisi ile rafinerinin çevresinde ise uçucu organik bileşikler daha yüksekti. Buna karşın rapor, ilçedeki kirliliğin başlıca kaynakları olarak trafiği ve evlerin ısınmasını gösterdi [14].
+- 2025'te Dokuz Eylül Üniversitesi'nden Abdurrahman Bayram, Aliağa, Kemalpaşa ve Torbalı'daki sanayinin İzmir'in hava kirliliğinde önemli payı olduğunu söyledi. Şehirdeki ölçüm istasyonlarında, Aliağa sanayisinden gelen ağır metallere rastladıklarını da belirtti [15].
+
+::: {.sezgi}
+**İki açıklama birbiriyle çelişiyor mu?** Çelişmeyebilir. Aralarında on yedi yıl var, ölçülen kirleticiler farklı ve biri ilçeyi, diğeri bütün şehri anlatıyor. Bizim için asıl ders şudur: zararı görmek kolaydır, zararı *kimin verdiğini* bulmak ise zordur. Kısım 3.7'de gördüğümüz gibi doğru önlem, kimin ne kadar kirlettiğini bilmeye bağlıdır.
+:::
+
+## Kim düzeltecek? {#sec-cozum}
+
+Sorunun kaynağını artık biliyoruz: santralin kâr hesabında $MZ$ eksik. Dersin geri kalanında bu eksiği tamamlamanın farklı yollarını göreceğiz.
+
+| Yol | Nasıl çalışır? | Bölüm |
+|:--|:--|:-:|
+| Pazarlık | Zarar gören ile zarar veren kendi aralarında anlaşır | [4](coase-pazarligi.qmd) |
+| Kural koymak | Devlet ne kadar kirletilebileceğini belirler | [5](komuta-ve-kontrol.qmd) |
+| Vergi | Devlet zararı fiyata ekler | [6](pigou-vergisi.qmd) |
+| Destek | Devlet azaltana para verir | [7](pigou-subvansiyonu.qmd) |
+| İzin ticareti | Devlet toplam miktarı belirler, fiyatı piyasa bulur | [8](emisyon-ticareti.qmd) |
+
+: Tablo 3.6. Beş çözüm yolu.
+
+Verginin neden işe yaradığını merak ediyorsanız ispatı aşağıda bulabilirsiniz. Altıncı bölümde bu konuya sayılarla döneceğiz. Bu kısmı atlarsanız dersin devamını izlemekte zorlanmazsınız.
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Ek: Pigou vergisinin ispatı (yalnızca kuram)
+
+**Göstermek istediğimiz şey.** Devlet, üretilen her birimden etkin miktardaki marjinal zarar kadar vergi alırsa, yalnızca kendi kârını düşünen firmalar tam olarak etkin miktarı üretir.
+
+**A. Varsayımlar**
+
+**1.** $m$ tane firma var. $j$ numaralı firma $q_j$ birim üretir. Toplam üretim şudur:
+$$Q = q_1 + q_2 + \dots + q_m$$
+Diğer firmalar üretimini değiştirmezken $j$ numaralı firma bir birim fazla üretirse toplam da bir birim artar:
+$$\frac{\partial Q}{\partial q_j} = 1 \tag{E.1}$$
+
+**2.** Firmanın toplam maliyeti $tm_j(q_j)$'dir. Marjinal maliyeti $mm_j(q_j) = tm_j'(q_j)$ pozitiftir ve üretimle birlikte artar: $mm_j'(q_j) > 0$.
+
+**3.** Alıcıların toplam faydası $TF(Q)$'dur. Marjinal fayda $MF(Q) = TF'(Q)$ üretimle birlikte azalır: $MF'(Q) < 0$.
+
+**4.** Toplam zarar $Z(Q)$'dur. Marjinal zarar $MZ(Q) = Z'(Q)$ pozitiftir ve üretim arttıkça azalmaz: $MZ'(Q) \geq 0$.
+
+**5.** Piyasa rekabetçidir. Hiçbir firma $p$ fiyatını tek başına değiştiremez, bu yüzden firma $p$'yi sabit bir sayı olarak görür.
+
+**6.** Bütün firmalar sıfırdan büyük bir miktar üretir.
+
+**B. Toplum ne ister?**
+
+**7.** Birim başına $t$ TL vergi alındığını düşünelim ve herkesin kazancını ayrı ayrı yazalım.
+
+- Alıcılar: $TF(Q) - pQ$
+- Firmalar: $\sum_j \left[p\,q_j - tm_j(q_j) - t\,q_j\right] = pQ - \sum_j tm_j(q_j) - tQ$
+- Devlet: $tQ$
+- Zarar görenler: $-Z(Q)$
+
+**8.** Bunları toplayalım. $-pQ$ ile $+pQ$, $-tQ$ ile $+tQ$ birbirini götürür:
+$$W = TF(Q) - \sum_{j} tm_j(q_j) - Z(Q) \tag{E.2}$$
+Fiyat ve vergi, refah fonksiyonunda görünmez. Çünkü ikisi de yalnızca paranın kimin elinde olduğunu değiştirir. Refahı ancak üretimi değiştirerek etkileyebilirler.
+
+**9.** (E.2)'nin her teriminin $q_j$'ye göre türevini alalım. İlk terimde zincir kuralını ve (E.1)'i kullanırız:
+$$\frac{\partial TF(Q)}{\partial q_j} = TF'(Q) \cdot \frac{\partial Q}{\partial q_j} = MF(Q) \cdot 1 = MF(Q)$$
+
+**10.** Maliyetlerin toplamında $q_j$ yalnızca $j$ numaralı firmanın teriminde geçer. Diğer terimlerin türevi sıfırdır:
+$$\frac{\partial}{\partial q_j} \sum_{h=1}^{m} tm_h(q_h) = mm_j(q_j)$$
+
+**11.** Zarar terimi için yine zincir kuralını kullanırız:
+$$\frac{\partial Z(Q)}{\partial q_j} = Z'(Q) \cdot 1 = MZ(Q)$$
+
+**12.** Üç sonucu birleştirip sıfıra eşitleyelim. Etkin miktarları yıldızla gösterelim:
+$$MF(Q^*) - mm_j(q_j^*) - MZ(Q^*) = 0$$
+$$MF(Q^*) = mm_j(q_j^*) + MZ(Q^*) \qquad \text{her } j \text{ için} \tag{E.3}$$
+
+**13.** Bu nokta gerçekten bir maksimum mudur? $MF$ azaldığı için $TF$ içbükeydir. $mm_j$ arttığı için $-tm_j$ kesin içbükeydir. $MZ$ azalmadığı için $-Z$ içbükeydir. Bunların toplamı olan $W$ kesin içbükeydir. Demek ki (E.3) tek bir maksimumu gösterir.
+
+**C. Vergi yokken firma ne yapar?**
+
+**14.** Firmanın kârı, geliri ile maliyetinin farkıdır:
+$$\pi_j(q_j) = p\,q_j - tm_j(q_j)$$
+
+**15.** Türevini alıp sıfıra eşitleyelim:
+$$\pi_j'(q_j) = p - mm_j(q_j) = 0 \quad\Rightarrow\quad p = mm_j(q_j) \tag{E.4}$$
+İkinci türev $-mm_j'(q_j) < 0$ olduğu için bu bir maksimumdur.
+
+**16.** Alıcılar $p = MF(Q)$ olana kadar satın alır. Bunu (E.4) ile birleştirelim:
+$$MF(Q^p) = mm_j(q_j^p) \tag{E.5}$$
+(E.5)'i (E.3) ile karşılaştırınca $MZ$'nin eksik olduğunu görürüz.
+
+**D. Vergi varken firma ne yapar?**
+
+**17.** Firma, ürettiği her birim için $t$ TL öder:
+$$\pi_j(q_j) = p\,q_j - tm_j(q_j) - t\,q_j$$
+
+**18.** $t\,q_j$ teriminin türevi $t$'dir. Birinci türevi sıfıra eşitleyelim:
+$$\pi_j'(q_j) = p - mm_j(q_j) - t = 0 \quad\Rightarrow\quad p = mm_j(q_j) + t \tag{E.6}$$
+$t$ sabit olduğu için ikinci türev yine $-mm_j'(q_j) < 0$ olur.
+
+**19.** Alıcılar için yine $p = MF(Q)$ yazalım:
+$$MF(Q) = mm_j(q_j) + t \tag{E.7}$$
+
+**20.** (E.7) firmaların davranışını, (E.3) toplumun istediğini gösterir. İkisi arasındaki tek fark, birinde $t$, diğerinde $MZ(Q^*)$ olmasıdır. Bu yüzden vergiyi şöyle seçelim:
+$$t^* = MZ(Q^*) \tag{E.8}$$
+
+**21.** Doğrulayalım. (E.8)'i (E.7)'ye koyarsak $MF(Q) = mm_j(q_j) + MZ(Q^*)$ olur. Her firma $q_j^*$ üretirse toplam üretim $Q^*$ olur ve bu eşitlik (E.3)'ün aynısına dönüşür. (E.3)'ün doğru olduğunu biliyoruz. Demek ki etkin miktarlar, bu vergiyle piyasa dengesidir.
+
+**E. Kalan iki soru**
+
+**22. Aynı vergiyle başka bir denge de olabilir mi?** (E.6)'ya göre firma, $mm_j(q_j) = p - t$ olacak kadar üretir. $mm_j$ artan bir fonksiyon olduğu için $p$ yükseldikçe her firma daha çok üretir. Alıcılar ise $p$ yükseldikçe daha az satın alır. Artan bir arz ile azalan bir talep yalnızca bir kez kesişir. Bu yüzden başka denge yoktur.
+
+**23. Başka bir vergi de etkin miktarı sağlayabilir mi?** Bir $t$ vergisinin etkin miktarları sağladığını düşünelim. O zaman (E.7) bu miktarlarda sağlanmalıdır:
+$$t = MF(Q^*) - mm_j(q_j^*)$$
+(E.3)'e göre sağ taraf $MZ(Q^*)$'a eşittir. Demek ki $t = MZ(Q^*)$ olmak zorundadır. Etkin miktarı sağlayan tek vergi budur. $\blacksquare$
+
+**Dikkat edilmesi gereken iki nokta.** Birincisi, vergi bugünkü miktardaki zarara değil, *etkin* miktardaki zarara eşittir. Marjinal zarar üretimle artıyorsa bu ikisi farklıdır. İkincisi, bu ispatta her birimin aynı zararı verdiğini varsaydık. Kısım 3.7'deki gibi firmalar farklı ölçüde kirletiyorsa vergi üretimden değil, emisyondan alınmalıdır.
+:::
+
+## Özet {#sec-ozet}
+
+| Sembol | Adı | Ne sorar? | Kasabamızda |
+|:--|:--|:--|:--|
+| $MM$ | Marjinal özel maliyet | Bir kWh daha santrale kaça mal olur? | $1 + Q/300$ |
+| $MZ$ | Marjinal zarar | Aynı kWh mahallelere kaça mal olur? | 1,5 TL |
+| $MSM$ | Marjinal sosyal maliyet | Aynı kWh herkese kaça mal olur? | $2{,}5 + Q/300$ |
+| $Q^p$ | Piyasanın seçtiği üretim | $MF = MM$ olan miktar nedir? | 900 bin kWh |
+| $Q^*$ | Etkin üretim | $MF = MSM$ olan miktar nedir? | 750 bin kWh |
+
+- Dışsallık, bir kararın başkasına yaptığı ve karar verenin hesabına girmeyen etkidir. Fiyat yoluyla gelen etkiler dışsallık sayılmaz.
+- Aynı duman herkese ulaştığı için kişilerin zararları dikey toplanır.
+- Negatif dışsallıkta piyasa gereğinden çok, pozitif dışsallıkta gereğinden az üretir.
+- En iyi kirlilik miktarı genellikle sıfır değildir. Ama zarar çok büyükse sıfır olabilir.
+- Toplam zarar ile refah kaybı farklı şeylerdir. Marjinal zarar sabitken refah kaybı, zararın karesiyle büyür.
+- Firmalar farklı ölçüde kirletiyorsa herkese aynı kesintiyi uygulamak, elde edilebilecek kazancın çoğunu kaybettirir.
+
+## Sorular {#sec-sorular}
+
+### Isınma
+
+**1. Dışsallık mı, değil mi?** Aşağıdaki durumların her birinde dışsallık olup olmadığını söyleyin. Varsa türünü belirtin. (a) Komşunuz bahçesine ağaç dikiyor ve sizin eviniz yazın daha serin oluyor. (b) Turistler gelince semtinizde kiralar artıyor. (c) Aynı turistler gece yarısı sokakta bağırıyor. (d) Fabrika, zarar verdiği çiftçiye mahkeme kararıyla zararının tamamını ödüyor.
 
 ::: {.callout-note collapse="true" icon="false" appearance="simple"}
 ## Çözüm
 
-$100 - Q = 40 + Q$, yani $Q^* = 30$.
+**(a)** Pozitif dışsallıktır. Serinlikten yararlanıyorsunuz ama komşunuz ağacı dikerken sizin kazancınızı hesaba katmıyor.
 
-Kayıp $= \frac{1}{2} \times (40 - 30) \times 20 = 100$ TL. @eq-kayip ile de aynı sonuç çıkar: $20^2 / 4 = 100$.
+**(b)** Dışsallık değildir. Etki fiyat yoluyla gelir. Kiracıların fazladan ödediği parayı ev sahipleri kazanır. Kiracıların zor durumda kalması yine de önemli bir sorundur, ama bu bir gelir dağılımı sorunudur.
+
+**(c)** Negatif dışsallıktır. Uykunuz bozulur ve bunun karşılığını kimse ödemez.
+
+**(d)** Fabrika bu ödemeyi yapacağını üretim kararını verirken biliyorsa dışsallık kalmaz, çünkü zarar artık fabrikanın maliyetidir. Ödemeyi hiç beklemiyorsa üretimini ona göre seçmemiştir ve o dönemde dışsallık vardır.
 :::
 
-**2.** Zarar sabit değil, üretimle artıyor: $D = \frac{1}{2}Q$. $Q^*$ ve refah kaybı nedir?
+**2. Aşağı Mahalle taşınıyor.** Belediye, Aşağı Mahalle'de oturan herkesi dumanın ulaşmadığı bir yere taşıyor. (a) Yeni marjinal zarar kaç TL olur? (b) Etkin üretim ve refah kaybı ne olur? (c) Taşınmanın aylık maliyeti 500 bin TL ise ve üretim 900'de kalacaksa bu karar doğru mudur?
 
 ::: {.callout-note collapse="true" icon="false" appearance="simple"}
 ## Çözüm
 
-$MSM = 20 + Q + \frac{1}{2}Q = 20 + 1{,}5Q$
+**(a)** $1{,}5 - 0{,}5 = 1$ TL/kWh.
 
-$100 - Q = 20 + 1{,}5Q$, $80 = 2{,}5Q$, yani $Q^* = 32$.
+**(b)** $10 - Q/150 = 2 + Q/300$ eşitliğinden $Q^* = 800$ bin kWh çıkar. Kayıp $\frac{1}{2} \times 100 \times 1 = 50$ bin TL'dir.
 
-$Q = 40$ noktasında $MSM = 80$, $MF = 60$, fark 20 TL. Kayıp $= \frac{1}{2} \times 8 \times 20 = 80$ TL.
+**(c)** Üretim 900'de kalırsa taşınma ayda $0{,}5 \times 900 = 450$ bin TL zararı önler. Maliyeti 500 bin TL olduğu için bu hesaba göre doğru değildir. Ama maliyet 400 bin TL olsaydı doğru olurdu. Yani zararı azaltmanın en ucuz yolu her zaman santralin bir şey yapması olmayabilir. Taşınmanın parasını kimin ödeyeceği ve insanların taşınmak isteyip istemediği ise ayrı sorulardır.
 :::
 
-**3.** Fabrika kapatılırsa ($Q = 0$) toplum ne kaybeder? Hiç müdahale edilmemesinden daha mı iyi, daha mı kötü?
+**3. Gazete haberi.** Bir gazete şöyle yazıyor: "Duman kasabaya her ay 1 milyon 350 bin TL'ye mal oluyor. Santraller kapatılırsa bu para kasabada kalır." Bu cümlede eksik olan nedir? Kapatmanın kasabaya net etkisini hesaplayın.
 
 ::: {.callout-note collapse="true" icon="false" appearance="simple"}
 ## Çözüm
 
-$Q = 0$ noktasında $MF - MSM = 100 - 50 = 50$ TL. Kayıp $= \frac{1}{2} \times 25 \times 50 = 625$ TL. Müdahale edilmezse kayıp 225 TL'dir. Bu örnekte fabrikayı kapatmak, hiçbir şey yapmamaktan daha kötüdür.
+Haber, elektriğin sağladığı faydayı hesaba katmıyor. Birinci bölümde bu piyasanın her ay hanelere ve santrallere toplam 4050 bin TL'lik kazanç sağladığını bulmuştuk. Santraller kapanırsa bu kazanç da yok olur.
+
+$$1350 - 4050 = -2700 \text{ bin TL}$$
+
+Kasaba 1350 bin TL'lik zarardan kurtulur ama 4050 bin TL'lik kazançtan vazgeçer. Net kaybı ayda 2 milyon 700 bin TL'dir. Haberin söylediği sayı doğrudur, ama tek başına karar vermeye yetmez.
 :::
 
-## Kaynaklar
+### Uygulama
 
-- Pigou, A. C. (1920). *The Economics of Welfare*. Macmillan.
-- Baumol, W. J. ve Oates, W. E. (1988). *The Theory of Environmental Policy* (2. baskı). Cambridge University Press.
+**4. Filtre.** Santrallerin hepsine filtre takılabiliyor. Filtre üretimi kWh başına 0,5 TL pahalılaştırıyor ve kWh başına zararı 1,5 TL'den 0,3 TL'ye düşürüyor. (a) Bir santral filtreyi kendiliğinden takar mı? (b) Filtre varken etkin üretim ve refah ne olur? (c) Devlet yalnızca filtre takmayı zorunlu kılarsa ve üretime karışmazsa refah ne olur? Tablo 3.2 ile karşılaştırın.
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** Takmaz. Filtre santrale kWh başına 0,5 TL'ye mal olur. Sağladığı 1,2 TL'lik fayda ise mahallelere gider. Toplum için kârlı olan yatırım, santral için zarardır.
+
+**(b)** Filtreyle birlikte marjinal sosyal maliyet $1 + Q/300 + 0{,}5 + 0{,}3 = 1{,}8 + Q/300$ olur.
+$$10 - \frac{Q}{150} = 1{,}8 + \frac{Q}{300} \quad\Rightarrow\quad Q^* = 820 \text{ bin kWh}$$
+Refah $W(Q) = 8{,}2Q - Q^2/200$ formülünden $W(820) = 6724 - 3362 = 3362$ bin TL çıkar.
+
+**(c)** Santral artık filtrenin parasını öder, ama kalan 0,3 TL'lik zararı hesaba katmaz. Piyasa dengesi $10 - Q/150 = 1{,}5 + Q/300$ eşitliğinden $Q = 850$ olur. Refah $8{,}2 \times 850 - 850^2/200 = 6970 - 3612{,}5 = 3357{,}5$ bin TL'dir.
+
+Tablo 3.2'deki en iyi sonuç 2812,5 bin TL idi. Filtre zorunluluğu tek başına bunu geçiyor ve filtreli en iyi sonuca çok yaklaşıyor. Kirliliği azaltmanın ucuz bir yolu varsa üretimi kısmaktan daha iyi olabilir.
+:::
+
+**5. Kapatmak ne zaman doğrudur?** kWh başına zarar $z$ olsun. (a) Hiçbir şey yapmamanın refahını $z$'nin fonksiyonu olarak yazın. (b) Kapatmak, hangi $z$ değerlerinde hiçbir şey yapmamaktan daha iyidir? (c) Kapatmak, hangi $z$ değerlerinde bütün seçenekler içinde en iyisidir? (d) $z = 6$ iken bir siyasetçi "ya kapatacağız ya da böyle devam edeceğiz" diyor. Neyi atlıyor?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** Refah $W(Q) = (9 - z)Q - Q^2/200$'dür. $Q = 900$ koyarsak $W = 8100 - 900z - 4050 = 4050 - 900z$ olur.
+
+**(b)** Kapatmanın refahı sıfırdır. $4050 - 900z < 0$ olması için $z > 4{,}5$ olmalıdır.
+
+**(c)** Etkin üretim $900 - 100z$'dir. Bu sayı $z \geq 9$ iken sıfıra iner.
+
+**(d)** $z = 6$ iken etkin üretim 300 bin kWh'tir ve refah $3 \times 300 - 300^2/200 = 450$ bin TL'dir. Kapatmanın refahı 0, böyle devam etmenin refahı $4050 - 5400 = -1350$ bin TL'dir. Siyasetçi ikisi arasından seçim yapılacaksa kapatmakta haklıdır. Ama üretimi azaltma seçeneğini atlıyor ve en iyi sonuç oradadır.
+:::
+
+**6. Daha hızlı artan zarar.** Marjinal zarar $MZ(Q) = Q/150$ olsun. (a) Etkin üretimi bulun. (b) Piyasadaki toplam zararı ve refah kaybını hesaplayın. (c) Belediye "son kWh'in bugünkü zararı kadar" bir vergi koyarsa üretim ne olur? Bu doğru bir vergi midir?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** $10 - Q/150 = 1 + Q/300 + Q/150$ eşitliğini 300 ile çarpalım: $3000 - 2Q = 300 + 3Q$. Buradan $Q^* = 540$ bin kWh çıkar.
+
+**(b)** Toplam zarar $Z(Q) = Q^2/300$ olduğu için $Z(900) = 2700$ bin TL'dir. Son kWh'in zararı $900/150 = 6$ TL'dir. Kayıp $\frac{1}{2} \times (900 - 540) \times 6 = 1080$ bin TL'dir.
+
+**(c)** 6 TL vergiyle denge $10 - Q/150 = 7 + Q/300$ olur ve $Q = 300$ bin kWh çıkar. Bu, etkin üretimden çok daha azdır. Üretim azaldıkça son kWh'in zararı da azalır. Doğru vergi, *etkin* üretimdeki zarara eşittir: $540/150 = 3{,}6$ TL.
+:::
+
+**7. Arıcı ile bahçe sahibi anlaşıyor.** Bahçe sahibi, arıcıdan kovan sayısını 150'den 200'e çıkarmasını istiyor ve bunun için toplu bir para öneriyor. (a) Arıcı en az kaç TL ister? (b) Bahçe sahibi en çok kaç TL verir? (c) Bahçe sahibi toplu para yerine her kovan için 1000 TL verse arıcı kaç kovan koyar?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** Eklenen kovanlarda maliyet ile bal geliri arasındaki fark sıfırdan başlayıp $1500 + 20 \times 200 - 4500 = 1000$ TL'ye çıkar. Arıcının toplam kaybı $\frac{1}{2} \times 50 \times 1000 = 25\,000$ TL'dir. En az bu kadar ister.
+
+**(b)** Bahçe, 50 kovandan $50 \times 1000 = 50\,000$ TL kazanır. En çok bu kadar verir. 25 000 ile 50 000 TL arasındaki her ödemede iki taraf da kazançlı çıkar.
+
+**(c)** Arıcının kovan başına kazancı 5500 TL olur. $5500 = 1500 + 20K$ eşitliğinden $K = 200$ çıkar. Bu durumda arıcı, ilk 150 kovan için de para aldığından kazancın daha büyük kısmını alır. Kovan sayısı ise yine en iyi sayıdır.
+:::
+
+**8. Geçiş ücreti.** Kısım 3.9'daki sürücüler için bir dakikanın değeri 4 TL olsun. Belediye kısa yola geçiş ücreti koyuyor. (a) Kısa yolda 2000 araç olması için ücret kaç TL olmalıdır? (b) Bu ücretin, bir sürücünün diğerlerine verdiği zarara eşit olduğunu gösterin. (c) Ücretin geliri hiç kimseye dağıtılmazsa sürücüler kazançlı çıkar mı?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** 2000 araç varken kısa yol 40, uzun yol 60 dakika sürer. Sürücülerin iki yol arasında kararsız kalması için ücret, 20 dakikanın değerine eşit olmalıdır: $20 \times 4 = 80$ TL.
+
+**(b)** (3.16)'ya göre bir sürücü diğerlerine $N/100 = 2000/100 = 20$ dakika kaybettirir. Bunun değeri de $20 \times 4 = 80$ TL'dir.
+
+**(c)** Çıkmazlar. Kısa yolu kullananlar 20 dakika kazanır ama 80 TL öder. Uzun yolu kullananların süresi yine 60 dakikadır. Yani sürücülerin durumu değişmez ve kazancın tamamı belediyede toplanır: $2000 \times 80 = 160\,000$ TL. Bu para toplu taşımaya harcanır ya da sürücülere geri verilirse herkes kazançlı çıkabilir. Geçiş ücretlerine neden sık itiraz edildiğini bu sonuç da açıklar.
+:::
+
+**9. Kirli santrale vergi, temiz santrale vergi.** Kısım 3.7'deki kasabada belediye iki farklı vergi düşünüyor. Birincisi, bütün santrallerden kWh başına 1,5 TL alıyor. İkincisi, yalnızca kirli santrallerden kWh başına 2,5 TL alıyor. (a) İki vergide üretimler ne olur? (b) Birinci vergi *ortalama* zarara eşittir. Yine de neden kötü sonuç veriyor?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** Birinci vergide $300(p - 1{,}5 - 1) = 1500 - 150p$ eşitliğinden $p = 5$ çıkar. Santraller $20j \times 2{,}5$ bin kWh üretir. Temiz santraller 300, kirli santraller 450 bin kWh üretir. Bu, Tablo 3.4'teki ikinci sütundur ve refah 2812,5 bin TL'dir.
+
+İkinci vergide $120(p - 1) + 180(p - 3{,}5) = 1500 - 150p$ eşitliğinden yine $p = 5$ çıkar. Temiz santraller 480, kirli santraller 270 bin kWh üretir. Refah 3037,5 bin TL'dir.
+
+**(b)** Birinci vergi, kirli santrale verdiği zarardan az, temiz santrale ise hiç vermediği bir zarar için ödetiyor. Bu yüzden hiçbir santralin temiz olmak için bir nedeni kalmıyor. Fiyat iki durumda da 5 TL olduğu için haneler aradaki farkı faturalarında göremez. Fark, soludukları havadadır.
+:::
+
+### Düşünme
+
+**10. Kim önce geldi?** Santral 1970'te boş bir araziye kuruldu. Aşağı Mahalle'deki evler 1995'ten sonra yapıldı ve arsalar dumandan dolayı ucuza satıldı. Bugün mahalleli santralden şikâyetçi. (a) Etkin üretim, kimin önce geldiğine bağlı mıdır? (b) Mahallelinin tazminat istemeye hakkı var mıdır? (c) Tazminat ödeneceği önceden bilinseydi 1995'te kaç ev yapılırdı?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** Bağlı değildir. Evler ve santral bugün oradaysa etkin üretimi bugünkü fayda, maliyet ve zarar belirler. Duman, kimin önce geldiğine bakmadan zarar verir.
+
+**(b)** Bu, etkinlikle cevaplanabilecek bir soru değildir. Evleri ucuza alanların zararı bir ölçüde fiyattan düştüğü söylenebilir. Öte yandan duman o zaman daha az olabilir ya da insanlara riskleri anlatılmamış olabilir. Sonradan doğan çocuklar ise bu seçimi hiç yapmadı.
+
+**(c)** Muhtemelen daha çok ev yapılırdı. Zararının tamamının karşılanacağını bilen kişi, dumanlı bir yere taşınmaktan çekinmez. Bu da toplam zararı büyütür. Demek ki yalnızca zarar verenin değil, zarar görenin kararları da önemlidir. Dördüncü bölümde bu düşünceyi ayrıntılı olarak inceleyeceğiz.
+:::
+
+**11. Aynı ülke, iki farklı değer.** Bir çalışma bir ölümü önlemenin değerini 2,2 milyon avro, başka bir çalışma yaklaşık 2 milyon dolar alıyor. Bir bakan, "Bizim ülkemizde gelir düşük, bu değerleri dörtte birine indirelim" diyor. (a) Bu öneri, kömür santrallerinin hesaplanan zararını nasıl değiştirir? (b) Öneriyi savunan ve öneriye karşı çıkan birer gerekçe yazın. (c) Hiç parasal değer vermeden karar vermek mümkün müdür?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** Zararın büyük kısmı ölümlerin değerinden oluştuğu için hesaplanan zarar yaklaşık dörtte birine iner. Hastalık ve iş günü kayıpları aynı kalabilir. Ölen kişi sayısı ise hiç değişmez.
+
+**(b)** Savunan gerekçe: Bu değer, insanların kendi gelirlerinden riski azaltmak için ne ayırdığını gösterir. Yüksek bir değer kullanmak, insanları okul ya da gıda gibi daha çok istedikleri şeylerden vazgeçirecek harcamalara yol açabilir.
+
+Karşı çıkan gerekçe: Değer gelire bağlanırsa yoksulların hayatını korumak hesapta daha az önemli görünür. Kirli tesisler yoksul yerlere kayar. Devletin görevi bu eşitsizliği hesaba yansıtmak olmayabilir.
+
+**(c)** Açıkça bir değer yazmadan karar verilebilir, ama karar yine de bir değer içerir. Örneğin 100 milyon TL'ye bir ölümü önleyecek bir yatırımdan vazgeçilirse, bir ölümü önlemenin bu paraya değmediği söylenmiş olur. Sayıyı açıkça yazmanın yararı, tartışılabilir hâle gelmesidir.
+:::
+
+**12. Kirleteni bulmak.** Bir sahil ilçesinde demir çelik fabrikası, yoğun trafik ve kömür sobaları var. Havadaki parçacıkların ne kadarının fabrikadan geldiğini bulmanız isteniyor. (a) Fabrikanın çalıştığı ve bakım için durduğu haftaların kirliliğini karşılaştırmak yeterli midir? (b) Rüzgârın yönünden nasıl yararlanabilirsiniz? (c) Bulduğunuz sonuç, doğru politikayı seçmenize nasıl yardım eder?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** Tek başına yeterli değildir. Bakım genellikle belirli bir mevsimde yapılır. Bakım yazın yapılıyorsa sobalar da yanmıyordur ve düşüşün ne kadarının fabrikadan geldiği anlaşılmaz. Fabrikadan etkilenmeyen, ama benzer sobaları ve trafiği olan bir ilçeyle karşılaştırmak daha iyidir. Aynı haftalarda iki ilçedeki değişimin farkına bakılır.
+
+**(b)** Rüzgâr bazı günler fabrikadan ilçeye, bazı günler denize doğru eser. Rüzgârın yönünü ne sürücüler ne de soba yakanlar belirler. Aynı mevsimde bu iki tür günü karşılaştırırsak aradaki farkın büyük kısmı fabrikadan gelir. Yine de rüzgâr yönünün sıcaklıkla ya da yağmurla birlikte değişip değişmediğine bakmak gerekir.
+
+**(c)** Kirliliğin çoğu sobalardan geliyorsa fabrikaya konacak ağır bir vergi, havayı az temizler ve pahalıya mal olur. Çoğu fabrikadan geliyorsa sobaları değiştirmek için harcanan para yanlış yere gider. Kısım 3.7'deki sonuç burada da geçerlidir: önlem, zararı kim veriyorsa ona yönelmelidir.
+:::
+
+## Kaynaklar {.unnumbered}
+
+1. Cheung, S. N. S. (1973). The fable of the bees: An economic investigation. *Journal of Law and Economics*, 16(1). Meade'in 1952 tarihli makalesi *Economic Journal*'dadır.
+2. ABD Tarım Bakanlığı, Ekonomik Araştırma Servisi. [Tozlaştırma hizmetleri, 2024 verileri](https://ers.usda.gov/data-products/charts-of-note/112782).
+3. Currie, J. ve Walker, R. (2011). [Traffic congestion and infant health: Evidence from E-ZPass](https://www.nber.org/papers/w15413). *American Economic Journal: Applied Economics*, 3(1), 65–90.
+4. Chay, K. Y. ve Greenstone, M. (2005). [Does air quality matter? Evidence from the housing market](https://epic.uchicago.edu/research/does-air-quality-matter-evidence-from-the-housing-market). *Journal of Political Economy*, 113(2), 376–424. Bulunan esneklik −0,20 ile −0,35 arasındadır.
+5. EPİAŞ (2020). [2019 yıllık bülteni](https://www.epias.com.tr/wp-content/uploads/2020/01/EPİAS_2019_Yıllık_Bülten-TEİAŞ-Hariç_.pdf). Piyasa takas fiyatının yıllık ortalaması 260,32 TL/MWh.
+6. Ember (2022). [Türkiye elektrik görünümü 2022](https://ember-energy.org/app/uploads/2022/01/TR-Turkey-Electricity-Review-2022.pdf). 2018'de 113,2 TWh, 2019'da bundan 0,3 TWh az.
+7. HEAL (2021). [Chronic coal pollution: Turkey](https://www.env-health.org/wp-content/uploads/2021/02/Chronic-Coal-Pollution-Turkey_web.pdf). Türkiye içindeki maliyet 26,07–53,60 milyar TL.
+8. CREA (2026). [Burning through Türkiye's GDP](https://energyandcleanair.org/wp/wp-content/uploads/2026/10/CREA_Turkiye-Fossil-Fuels-Report_ENG.pdf).
+9. NTV (2020). [Filtre takmayan 5 termik santrale mühür](https://www.ntv.com.tr/turkiye/filtre-takmayan-5-termik-santrale-muhur-Y7kva9gdgUChocttVD0Hfw).
+10. Temiz Hava Hakkı Platformu (2021). [Geçici faaliyet belgeleri hakkında açıklama](https://www.temizhavahakki.org/wp-content/uploads/2021/03/İzinvermeyin.pdf).
+11. Cesur, R., Tekin, E. ve Ulker, A. (2017). [Air pollution and infant mortality: Evidence from the expansion of natural gas infrastructure](https://www.nber.org/papers/w18736). *The Economic Journal*, 127(600), 330–362.
+12. Türkiye Bilimler Akademisi (2021). [Marmara Denizi'nin ekolojisi: Deniz salyası oluşumu, etkileşimleri ve çözüm önerileri](https://www.tuba.gov.tr/files/yayinlar/bilim-ve-dusun/marmara-deniz-salyasi/TUBA-978-605-2249-73-4_Ch8.pdf), Bölüm 8.
+13. Marmara Belediyeler Birliği (2021). [Marmara Denizi Eylem Planı, ihtiyaçlar ve çözüm önerileri raporu](https://marmara.gov.tr/uploads/mbb-marmara-denizi-bilim-ve-teknik-kurulu-ichtiyacglar-ve-cgoezuem-oenerileri-raporu.pdf).
+14. Tuncel, G., Müezzinoğlu, A., Tuncel, S. ve diğerleri (2008). [İzmir Aliağa endüstri bölgesinde hava kirliliğine neden olan kirleticilerin düzeyleri, kaynakları ve sağlık etkileri](https://core.ac.uk/download/480559503.pdf). Proje 104Y276. Yalnızca özetinden yararlandık.
+15. Daily Sabah ve Anadolu Ajansı (2 Şubat 2025). [Air pollution in Türkiye's Izmir rises due to industrial emissions](https://www.dailysabah.com/turkiye/air-pollution-in-turkiyes-izmir-rises-due-to-industrial-emissions/news).
+
+**Kuramın kaynakları.** Pigou, A. C. (1920), *The Economics of Welfare*. Baumol, W. J. ve Oates, W. E. (1988), *The Theory of Environmental Policy*. Meade, J. E. (1952), External economies and diseconomies in a competitive situation.
 
 ```{=html}
-<script src="../../js/ders.js"></script><script>Ders.dissal("g")</script>
+<script src="../../js/grafik.js"></script><script src="../../js/dissal.js"></script>
+<script>addEventListener("load",function(){["sinif","mahalle","sosyal","refah","artan","kirli","ari","trafik","komur"].forEach(function(k){Dissal[k]("g-"+k)})})</script>
 ```
