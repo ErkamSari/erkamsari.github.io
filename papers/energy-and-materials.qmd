@@ -4,6 +4,7 @@ description: "Europe has pushed hard on energy. How it uses materials got far le
 date: 2021-04-01
 rank: 4
 kind: "Paper, 2021"
+dergi: "Resources, Conservation and Recycling"
 cover: "covers/energy.svg"
 image: ../covers/energy.png
 ---

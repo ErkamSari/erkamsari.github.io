@@ -9,42 +9,47 @@ listing:
   template: feed.ejs
 ---
 
-::: {.now}
-::: {.now-main}
-# I’m writing a textbook, one chapter at a time
+::: {.ben}
+![](covers/erkam-sari.jpg){.foto fig-alt="Erkam Sarı"}
 
-It covers environmental and climate public finance, it’s in Turkish, and you can drag the graphs. Three of the eight chapters are finished. Bargaining over pollution comes next.
+::: {.ben-yazi}
+I am an assistant professor of public finance at Aydın Adnan Menderes University. I work on public economics and political economy, with a current focus on corruption and on public attitudes towards the state.
 
-```{=html}
-<ol class="prog" aria-label="Chapters of Çevre ve İklim Maliyesi I">
-<li class="done"><a href="dersler/iklim-1/piyasa-dengesi.html"><b>1</b><span lang="tr">Piyasalar</span></a></li>
-<li class="done"><a href="dersler/iklim-1/kamusal-mallar.html"><b>2</b><span lang="tr">Kamusal mallar</span></a></li>
-<li class="done"><a href="dersler/iklim-1/dissalliklar.html"><b>3</b><span lang="tr">Dış&shy;sal&shy;lıklar</span></a></li>
-<li class="next"><a href="dersler/iklim-1/coase-pazarligi.html"><b>4</b><span lang="tr">Coase pazarlığı</span><em>Next</em></a></li>
-<li><a href="dersler/iklim-1/komuta-ve-kontrol.html"><b>5</b><span lang="tr">Komuta ve kontrol</span></a></li>
-<li><a href="dersler/iklim-1/pigou-vergisi.html"><b>6</b><span lang="tr">Pigou vergisi</span></a></li>
-<li><a href="dersler/iklim-1/pigou-subvansiyonu.html"><b>7</b><span lang="tr">Pigou süb&shy;van&shy;si&shy;yonu</span></a></li>
-<li><a href="dersler/iklim-1/emisyon-ticareti.html"><b>8</b><span lang="tr">Emisyon ticareti</span></a></li>
-</ol>
-```
+[Curriculum vitae](cv.qmd) [Google Scholar](https://scholar.google.com/citations?user=r44aYPwAAAAJ) [ORCID](https://orcid.org/0000-0001-5157-3173)
+:::
 :::
 
-::: {.now-side}
+::: {.isler}
+## Work in progress
+
+Corruption and public services
+:   Whether perceived corruption changes who citizens want to provide public services.
+
+Corruption and public employment
+:   Perceived corruption, work motives and the preference for a government job.
+
+Tax fairness
+:   How fair people in Turkey consider the taxes they pay, and what shapes that view.
+
+Environment and climate
+:   Free riding in environmental behaviour, alongside earlier work on material and energy use.
+:::
+
+::: {.alt}
+::: {#feed}
+:::
+
+::: {.ders}
 ## Teaching
 
-Environmental and Climate Public Finance I this term. Part II and the Public Finance Seminars start in spring. [Lecture notes](dersler/index.qmd)
+Interactive lecture notes, in Turkish, for Environmental and Climate Public Finance I.
 
-## Research
+1. [Piyasalar](dersler/iklim-1/piyasa-dengesi.qmd)
+2. [Kamusal mallar](dersler/iklim-1/kamusal-mallar.qmd)
+3. [Dışsallıklar](dersler/iklim-1/dissalliklar.qmd)
 
-Public economics, with interests in political economy and in environmental and climate economics. [CV](cv.qmd)
-
-::: {.tarih}
-Updated December 2026
+[All courses](dersler/index.qmd)
 :::
-:::
-:::
-
-::: {#feed}
 :::
 
 ```{=html}

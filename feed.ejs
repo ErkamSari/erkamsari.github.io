@@ -1,15 +1,14 @@
 ```{=html}
 <section class="akis" aria-labelledby="akis-t">
-<div class="akis-bas"><h2 id="akis-t">Papers, told briefly</h2><button type="button" class="dur" hidden>Pause</button></div>
-<div class="serit list" tabindex="0" role="group" aria-label="Papers, scroll sideways">
-<% items.slice().sort((a,b)=>Number(a.rank)-Number(b.rank)).forEach((item) => { %>
+<div class="akis-bas"><h2 id="akis-t">Published papers</h2><button type="button" class="dur" hidden>Pause</button></div>
+<div class="cerceve"><div class="kol list">
+<% items.slice().sort((a,b)=>new Date(b.date)-new Date(a.date)).forEach((item) => { %>
 <article class="story" <%= metadataAttrs(item) %>>
-<a class="pic" href="<%- item.path %>" tabindex="-1" aria-hidden="true"><img src="<%- item.cover %>" alt="" draggable="false"></a>
-<p class="kind"><%= item.kind %></p>
-<h3><a href="<%- item.path %>" draggable="false"><%= item.title %></a></h3>
-<p class="sum"><%= item.description %></p>
+<a class="pic" href="<%- item.path %>" tabindex="-1" aria-hidden="true"><img src="<%- item.cover %>" alt=""></a>
+<div><h3><a href="<%- item.path %>"><%= item.title %></a></h3>
+<p><i><%= item.dergi %></i>, <%= String(item.kind).replace(/\D/g,'') %></p></div>
 </article>
 <% }) %>
-</div>
+</div></div>
 </section>
 ```

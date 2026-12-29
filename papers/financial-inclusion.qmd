@@ -4,6 +4,7 @@ description: "We sorted all 81 provinces by where they are heading. Find yours o
 date: 2024-04-01
 rank: 2
 kind: "Paper, 2024"
+dergi: "Applied Economics Letters"
 cover: "covers/finance.svg"
 image: ../covers/finance.png
 ---

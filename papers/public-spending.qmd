@@ -4,6 +4,7 @@ description: "Does the state spend the same on you wherever you live? Pick a pro
 date: 2021-11-01
 rank: 3
 kind: "Paper, 2021"
+dergi: "Social Indicators Research"
 cover: "covers/spending.svg"
 image: ../covers/spending.png
 ---
