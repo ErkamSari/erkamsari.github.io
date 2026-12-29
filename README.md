@@ -7,4 +7,4 @@ The site is written in [Quarto](https://quarto.org). Every change pushed to `mai
 - `cv.qmd`, `opinions/`: the other pages.
 - `js/`: the interactive graphs and their data. `covers/`: front page pictures.
 
-Province outlines in `js/turkey.js` come from [turkey-map-react](https://www.npmjs.com/package/turkey-map-react) (MIT, © 2020 Erdi Gökçe). Fonts: Archivo and Source Serif 4 (SIL Open Font License).
+Province outlines in `js/turkey.js` come from [turkey-map-react](https://www.npmjs.com/package/turkey-map-react) (MIT, © 2020 Erdi Gökçe). Fonts: Archivo, Source Serif 4 and STIX Two Math (SIL Open Font License).
