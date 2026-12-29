@@ -34,28 +34,37 @@ website:
       - text: Opinions
         href: opinions/index.qmd
   sidebar:
-    - id: iklim1
-      title: "Çevre ve İklim Maliyesi I"
-      style: floating
+    - id: dersler
+      style: docked
+      background: "#f4f6fa"
+      collapse-level: 2
       contents:
-        - text: "Dersler"
-          href: dersler/index.qmd
-        - text: "1  Piyasa dengesi"
-          href: dersler/iklim-1/piyasa-dengesi.qmd
-        - text: "2  Kamusal mallar"
-          href: dersler/iklim-1/kamusal-mallar.qmd
-        - text: "3  Dışsallıklar"
-          href: dersler/iklim-1/dissalliklar.qmd
-        - text: "4  Coase pazarlığı"
-          href: dersler/iklim-1/coase-pazarligi.qmd
-        - text: "5  Komuta ve kontrol"
-          href: dersler/iklim-1/komuta-ve-kontrol.qmd
-        - text: "6  Pigou vergisi"
-          href: dersler/iklim-1/pigou-vergisi.qmd
-        - text: "7  Pigou sübvansiyonu"
-          href: dersler/iklim-1/pigou-subvansiyonu.qmd
-        - text: "8  Emisyon ticareti"
-          href: dersler/iklim-1/emisyon-ticareti.qmd
+        - text: "<span class='duzey'>Lisans</span>"
+        - text: "Mali Matematik I"
+        - text: "Mali Matematik II"
+        - section: "Çevre ve İklim Maliyesi I"
+          contents:
+            - text: "1  Piyasa dengesi"
+              href: dersler/iklim-1/piyasa-dengesi.qmd
+            - text: "2  Kamusal mallar"
+              href: dersler/iklim-1/kamusal-mallar.qmd
+            - text: "3  Dışsallıklar"
+              href: dersler/iklim-1/dissalliklar.qmd
+            - text: "4  Coase pazarlığı"
+              href: dersler/iklim-1/coase-pazarligi.qmd
+            - text: "5  Komuta ve kontrol"
+              href: dersler/iklim-1/komuta-ve-kontrol.qmd
+            - text: "6  Pigou vergisi"
+              href: dersler/iklim-1/pigou-vergisi.qmd
+            - text: "7  Pigou sübvansiyonu"
+              href: dersler/iklim-1/pigou-subvansiyonu.qmd
+            - text: "8  Emisyon ticareti"
+              href: dersler/iklim-1/emisyon-ticareti.qmd
+        - text: "Çevre ve İklim Maliyesi II"
+        - text: "Kamu Tercihi Teorisi"
+        - text: "<span class='duzey'>Yüksek Lisans</span>"
+        - text: "Ekonometri"
+        - text: "Uygulamalı Ekonometri"
   page-footer:
     border: false
     left: "Erkam Sarı, Aydın Adnan Menderes University"
@@ -67,4 +76,6 @@ format:
     toc: false
     html-math-method: mathml
     anchor-sections: false
+    grid:
+      sidebar-width: 290px
 lang: en

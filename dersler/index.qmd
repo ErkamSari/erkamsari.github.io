@@ -2,7 +2,7 @@
 title: "Dersler"
 description: "Okuyabileceğiniz, grafiklerini oynatabileceğiniz ve kendinizi sınayabileceğiniz ders notları."
 lang: tr
-sidebar: false
+sidebar: dersler
 rank: 5
 kind: "Dersler"
 cover: "covers/dersler.svg"
