@@ -1,6 +1,7 @@
 project:
   type: website
   output-dir: _site
+  post-render: python3 tools/version.py
   render:
     - "*.qmd"
     - "papers/*.qmd"
