@@ -1,142 +1,745 @@
 ---
 title: "Coase pazarlığı"
 subtitle: "Bölüm 4"
+number-sections: true
+number-depth: 2
+body-classes: kitap bolum4
 description: "Taraflar kendi aralarında anlaşabilir mi?"
 ---
 
-::: {.hedef}
-**Bu bölümün sonunda** pazarlığın etkin miktara nasıl ulaştığını gösterebilecek, hakkın kimde olduğunun neyi değiştirip neyi değiştirmediğini açıklayabilecek ve bunun gerçek hayatta neden zor olduğunu tartışabileceksiniz.
+## Kim kime zarar veriyor? {#sec-giris}
+
+Üçüncü bölümü bir soruyla bitirmiştik. Bahçe sahibi arıcıya para ödeyince arıcı, bahçenin kazancını kendi hesabına katıyordu ve dışsallık ortadan kalkıyordu. Mahalleler de santrallerle böyle bir anlaşma yapabilir mi?
+
+İlk tepkimiz şu olabilir: "Neden anlaşsınlar? Kirleten santraldir. Haksız olan odur ve durması gerekir."
+
+Ronald Coase 1960'ta yazdığı bir makalede bu tepkiye itiraz etti [1]. Makaledeki örneklerden biri gerçek bir davadır. Londra'da bir şekerci, mutfağındaki makineleri yıllardır çalıştırıyordu. Yan binadaki doktor, bahçesine bir muayene odası yaptırdı. Makinelerin gürültüsü yüzünden bu odada çalışamadı ve şekerciyi mahkemeye verdi.
+
+Şekerci doktora zarar veriyor. Bu doğru. Ama mahkeme makineleri durdurursa bu kez doktor şekerciye zarar vermiş olur. Coase'a göre zarar **karşılıklıdır**. Bu yüzden "kim kime zarar veriyor?" sorusu bizi bir yere götürmez. Sormamız gereken soru şudur: iki zarardan hangisi daha büyüktür ve hangisinden kaçınmalıyız?
+
+::: {.sezgi}
+**Karşılıklı olmak, eşit derecede suçlu olmak demek değildir.** Coase şekerci ile doktorun ya da santral ile hasta çocuğun ahlaken aynı durumda olduğunu söylemiyor. Yalnızca şunu söylüyor: dumanı durdurmanın da bir bedeli vardır ve bu bedeli de birileri öder. Bu bedeli görmeden doğru kararı veremeyiz.
 :::
 
-Fabrika nehri kirletiyor, balıkçı zarar görüyor. "Kirleten haksızdır, devlet durdursun" deriz.
+Bu bölümde santraller ile mahalleleri bir masaya oturtacağız. Önce pazarlığın nerede biteceğini ve kimin kime ne kadar ödeyebileceğini bulacağız. Sonra bu masanın gerçek hayatta neden çoğu zaman kurulamadığını göreceğiz.
 
-Coase soruyu ters çevirdi. Fabrikanın üretmesi balıkçıya zarar verir, ama fabrikanın durdurulması da fabrikaya zarar verir. Zarar karşılıklıdır. Öyleyse taraflar oturup anlaşamaz mı?
+### Kasabanın sayıları
 
-## Tarafların hesabı
+Kasabamız aynı kasaba. Üçüncü bölümün 3.6 numaralı kısmındaki *artan* zararı kullanacağız, çünkü hava kirlendikçe eklenen her kWh daha çok zarar veriyor. $Q$, bir ayda üretilen elektriktir ve birimi bin kWh'tir.
 
-Sayılar önceki bölümle aynı. Fabrikanın bir birim daha üretmekten net kazancına **marjinal kazanç** ($MK$) diyelim. Marjinal fayda ile marjinal özel maliyetin farkıdır:
+$$MF(Q) = 10 - \frac{Q}{150} \tag{4.1}$$
 
-$$MK = (100 - Q) - (20 + Q)$$
+$$MM(Q) = 1 + \frac{Q}{300} \tag{4.2}$$
 
-$$MK = 80 - 2Q$$ {#eq-mk}
+$$MZ(Q) = \frac{Q}{300} \tag{4.3}$$
 
-Balıkçının marjinal zararı $D = 30$ TL. Etkin miktar bu ikisinin eşit olduğu yerdir:
+$$MSM(Q) = MM(Q) + MZ(Q) = 1 + \frac{Q}{150} \tag{4.4}$$
 
-$$80 - 2Q = 30$$
+- **$MF$**, marjinal faydadır. Bir kWh daha elektriğin kullananlar için kaç TL ettiğini gösterir.
+- **$MM$**, marjinal özel maliyettir. Aynı kWh'in santrallere kaça mal olduğunu gösterir.
+- **$MZ$**, marjinal zarardır. Aynı kWh'in dumanının beş mahalleye kaça mal olduğunu gösterir.
+- **$MSM$**, marjinal sosyal maliyettir. Son ikisinin toplamıdır.
 
-$$Q^* = 25$$
+Bu sayılarla iki üretim miktarı bulmuştuk. Piyasa, $MF = MM$ olan yerde durur:
 
-Aynı sonucu üçüncü bölümde de bulmuştuk.
+$$10 - \frac{Q}{150} = 1 + \frac{Q}{300} \quad\Rightarrow\quad Q^p = 900 \text{ bin kWh}$$
+
+Kasaba için en iyi üretim, yani etkin üretim ise $MF = MSM$ olan yerdedir:
+
+$$10 - \frac{Q}{150} = 1 + \frac{Q}{150} \quad\Rightarrow\quad Q^* = 675 \text{ bin kWh}$$
+
+Pazarlığın sonucunu bu iki sayıyla karşılaştıracağız.
+
+### Masada kim oturuyor?
+
+Masanın bir tarafında **mahalleler** var. Onlar dumanın zararını görüyor. Beş mahallenin tek bir temsilciyle konuştuğunu varsayalım. Kısım 4.9'da bu varsayımı bırakacağız.
+
+Masanın diğer tarafında **santraller** var. Üretim bir kWh azalırsa bu tarafın kaybı, o kWh'in faydası ile maliyetinin farkıdır. Bu farka **marjinal net kazanç** diyelim ve $MK$ ile gösterelim:
+
+$$MK(Q) = MF(Q) - MM(Q) \tag{4.5}$$
+
+$$MK(Q) = \left(10 - \frac{Q}{150}\right) - \left(1 + \frac{Q}{300}\right) = 9 - \frac{Q}{100}$$
+
+$MK$, grafikte $MF$ ile $MM$ eğrileri arasındaki dikey uzaklıktır. 0'da 9 TL'dir, üretim arttıkça küçülür ve 900'de sıfıra iner.
 
 ::: {.not}
-Kolaylık için çimento piyasasının bütün kazancını fabrikaya yazıyoruz. Yani $MK$, alıcıların kazancını da içeriyor.
+**Bir kolaylık.** $MF - MM$ farkının içinde hem santrallerin kârı hem de elektriği kullananların kazancı vardır. Santrallerin masada elektriği kullananları da temsil ettiğini varsayıyoruz. Bu önemsiz bir ayrıntı değildir. Kullananlar masada unutulursa ne olacağını Soru 6'da hesaplayacaksınız.
 :::
 
-## Hak fabrikadaysa
+## Hak kimde? {#sec-hak}
 
-Fabrika istediği kadar kirletebilsin. Pazarlık başlamadan $Q = 40$ olur.
+Pazarlık boş bir masada başlamaz. Taraflar anlaşamazsa ne olacağını herkes bilir ve teklifini buna göre yapar. Bunu belirleyen şey haktır.
 
-Balıkçı fabrikaya "bir birim az üret, sana para vereyim" der. Kırkıncı birimden vazgeçmek fabrikaya neredeyse hiçbir şey kaybettirmez: $MK = 80 - 80 = 0$. Balıkçı ise 30 TL kurtarır. Anlaşırlar.
+::: {.tanim}
+**Tanım 4.1 (Hak).** Anlaşma olmazsa kimin istediğinin olacağını belirleyen kurala **hak** diyeceğiz. Hakkı yasa, mahkeme kararı ya da yerleşmiş bir uygulama verebilir. Hakkın sahibi, bu hakkını para karşılığında kısmen ya da tamamen bırakabilir.
+:::
 
-Otuzuncu birimde fabrikanın kaybı $80 - 60 = 20$ TL, balıkçının kazancı yine 30 TL. Anlaşırlar. Yirmi beşinci birimde fabrikanın kaybı 30 TL olur. Balıkçı daha fazlasını vermez, pazarlık burada durur.
+Bizim kasabada iki uç durum var.
 
-40'tan 25'e inmenin hesabı:
+- **Hak santrallerde.** Santraller istedikleri kadar duman çıkarabilir. Anlaşma olmazsa kazançlarını en yüksek yapan miktarı, yani 900 bin kWh'i üretirler. Dumanı azaltmak isteyen mahallelerdir. Bu yüzden *teklifi mahalleler yapar*.
+- **Hak mahallelerde.** Mahallelerin izni olmadan hiç duman çıkarılamaz. Anlaşma olmazsa üretim sıfır olur. Üretmek isteyen santrallerdir. Bu yüzden *teklifi santraller yapar*.
 
-- Balıkçının kurtardığı: $30 \times 15 = 450$ TL.
-- Fabrikanın kaybettiği: $\frac{1}{2} \times 15 \times 30 = 225$ TL.
-- Anlaşmanın kazancı: $450 - 225 = 225$ TL.
+| | Hak santrallerde | Hak mahallelerde |
+|:--|:--|:--|
+| Anlaşma olmazsa üretim | 900 bin kWh | 0 |
+| Teklifi yapan | Mahalleler | Santraller |
+| Ne istiyor? | Üretim azalsın | Üretime izin verilsin |
 
-Balıkçının ödeyeceği tutar 225 ile 450 TL arasında bir yerdedir. Tam yerini pazarlık gücü belirler.
+: Tablo 4.1. Pazarlığın başladığı iki uç.
 
-## Hak balıkçıdaysa
+İki uçtan da başlayalım. Kullanacağımız soru hep aynı olacak: **bir sonraki kWh için anlaşmak iki tarafın da işine gelir mi?**
 
-Şimdi kimse balıkçının izni olmadan nehri kirletemesin. Başlangıç $Q = 0$ olur.
+## Birinci uç: hak santrallerde {#sec-santral}
 
-Bu kez fabrika öder. İlk birim fabrikaya yaklaşık 80 TL kazandırır, balıkçıya 30 TL zarar verir. Anlaşırlar. $80 - 2Q = 30$ olana kadar devam ederler: yine $Q = 25$.
+### Son kWh'ten başlayalım
 
-- Fabrikanın kazancı: $80 \times 25 - 25^2 = 1375$ TL.
-- Balıkçının zararı: $30 \times 25 = 750$ TL.
-- Anlaşmanın kazancı: $1375 - 750 = 625$ TL.
+Üretim 900 bin kWh. Mahalleler, santrallere "son kWh'i üretmeyin, karşılığında size para verelim" diyor.
 
-Fabrikanın ödeyeceği tutar 750 ile 1375 TL arasındadır.
+- Bu kWh'in dumanı mahallelere $MZ(900) = 900/300 = 3$ TL zarar veriyor.
+- Bu kWh'ten vazgeçmek santrallere $MK(900) = 9 - 900/100 = 0$ TL kaybettiriyor.
+
+Santraller için bu kWh'in neredeyse hiçbir değeri yok, mahalleler ise onun için 3 TL'ye kadar vermeye razı. Mesela 1 TL'ye anlaşırlar ve ikisi de kazançlı çıkar. Sonra bir önceki kWh'e geçerler. Aynı soruyu birkaç farklı üretimde soralım:
+
+| Üretim (bin kWh) | Mahallelerin kurtulduğu zarar, $MZ$ (TL) | Santrallerin kaybı, $MK$ (TL) | Bir kWh daha azaltırlar mı? |
+|--:|--:|--:|:--|
+| 900 | 3,00 | 0,00 | Evet |
+| 800 | 2,67 | 1,00 | Evet |
+| 700 | 2,33 | 2,00 | Evet |
+| **675** | **2,25** | **2,25** | **Burada dururlar** |
+| 600 | 2,00 | 3,00 | Hayır |
+
+: Tablo 4.2. Hak santrallerdeyken pazarlık.
+
+Üretim azaldıkça iki şey olur. Santraller artık daha değerli kWh'lerden vazgeçer, bu yüzden kayıpları büyür. Hava temizlendikçe bir kWh'in zararı da küçülür. İki sayı 675'te eşitlenir. 600'de ise son kWh'ten vazgeçmek santrallere 3 TL kaybettirir, mahalleler buna en çok 2 TL verir. Anlaşamazlar.
+
+Pazarlık 675'te durdu. Bu, etkin üretimin ta kendisidir ve kimse etkin üretimi hesaplamadı.
+
+### Mahalleler en çok ne kadar verir?
+
+Şimdi kWh'leri tek tek değil, hep birlikte düşünelim. Mahalleler üretimin 900'den 675'e inmesi için toplu bir para öneriyor. En çok ne kadar verebilirler?
+
+İlk akla gelen cevap 1350 bin TL'dir, çünkü 900 bin kWh'in toplam zararı bu kadardı. Bu cevap yanlıştır. Üretim 675'e indiğinde duman bitmez, yalnızca azalır. Mahalleler kalan dumanın zararını görmeye devam eder. Ödeyebilecekleri tutar, *kurtuldukları* zarar kadardır.
+
+Bu zarar, 675 ile 900 arasında $MZ$'nin toplamıdır. Grafikte $MSM$ ile $MM$ eğrileri arasındaki alandır, çünkü bu iki eğrinin farkı $MZ$'dir. Marjinal zarar 675'te 2,25 TL, 900'de 3 TL'dir. Alan bir yamuktur:
+
+$$\frac{2{,}25 + 3}{2} \times (900 - 675) = 590{,}6 \text{ bin TL}$$
+
+Mahalleler kendi zararlarını bilir. Bu yüzden **en yüksek tekliflerini** her zaman hesaplayabilirler: ayda 590,6 bin TL. Daha fazlasını verirlerse anlaşmadan zararlı çıkarlar.
+
+### Santraller en az ne kadar ister?
+
+Santraller 675 ile 900 arasındaki kWh'lerden vazgeçince $MK$ kadar kaybeder. Grafikte bu, $MF$ ile $MM$ eğrileri arasındaki alandır. $MK$ 675'te 2,25 TL, 900'de sıfırdır. Alan bir üçgendir:
+
+$$\frac{1}{2} \times (900 - 675) \times 2{,}25 = 253{,}1 \text{ bin TL}$$
+
+Mahalleler santrallerin maliyetini, yani $MM$'yi biliyorsa bu üçgeni hesaplayabilir ve santrallere yalnızca bu kadar önerebilir. Bu, mahallelerin **en düşük teklifidir**. Daha azını önerirlerse santraller kabul etmez, çünkü 900 bin kWh üretmeye devam etmek onlar için daha iyidir.
+
+### Alanlara harf verelim
+
+- **$a$**: santrallerin kaybı. $MF$ ile $MM$ arasındaki üçgen. $a = 253{,}1$
+- **$a + b$**: mahallelerin kurtulduğu zarar. $MSM$ ile $MM$ arasındaki yamuk. $a + b = 590{,}6$
+- **$b$**: ikisinin farkı. $MSM$ ile $MF$ arasındaki üçgen. $b = 337{,}5$
+
+$$\underbrace{a}_{\text{en düşük teklif}} \;\le\; \text{ödeme} \;\le\; \underbrace{a + b}_{\text{en yüksek teklif}} \tag{4.6}$$
+
+$b$ alanı, anlaşmanın yarattığı kazançtır. Taraflar ödemenin miktarı için pazarlık ederken aslında $b$'yi paylaşır. Örneğin 400 bin TL'ye anlaşsınlar:
+
+- Mahalleler 590,6 bin TL'lik zarardan kurtulur ve 400 bin TL öder. Kazançları **190,6** bin TL'dir.
+- Santraller 400 bin TL alır ve 253,1 bin TL kaybeder. Kazançları **146,9** bin TL'dir.
+- İkisinin toplamı 337,5 bin TL, yani $b$ kadardır.
 
 ::: {.sekil}
 ```{=html}
-<div class="lab" id="g"></div>
+<div id="g-santral"></div>
 ```
-**Şekil 4.1.** Hakkı kimin elinde tuttuğunu seçin, sonra anlaşılan üretimi değiştirin. Yeşil alan anlaşmanın kazancı, kırmızı alan fazla ileri gitmenin kaybıdır.
+**Şekil 4.1.** Hak santrallerde. Üretimi 900'den sola doğru sürükleyin. $a$ santrallerin kaybı, $a+b$ mahallelerin kurtulduğu zarardır. 675'i geçince kırmızı alan belirir: orada mahallelerin verebileceği para santrallerin kaybını karşılamaz.
+:::
+
+::: {.sezgi}
+**$b$'yi daha önce görmüştük.** Üçüncü bölümde artan zararın refah kaybını hesaplamış ve 337,5 bin TL bulmuştuk. O sayı ile $b$ aynı üçgendir. Refah kaybı, masada bırakılmış paradır. Pazarlık bu parayı masadan alır ve iki tarafa dağıtır.
+:::
+
+## İkinci uç: hak mahallelerde {#sec-mahalle}
+
+### İlk kWh'ten başlayalım
+
+Şimdi hiç üretim yok. Santraller mahallelere geliyor ve "üretmemize izin verin, karşılığında size para verelim" diyor.
+
+- İlk kWh santrallere yaklaşık $MK(0) = 9$ TL kazandırır.
+- Hava henüz temiz olduğu için aynı kWh'in zararı neredeyse sıfırdır: $MZ(0) = 0$.
+
+Mahalleler küçük bir para karşılığında izin verir. Sonra bir sonraki kWh'e geçerler:
+
+| Üretim (bin kWh) | Santrallerin kazancı, $MK$ (TL) | Mahallelerin zararı, $MZ$ (TL) | Bir kWh daha için anlaşırlar mı? |
+|--:|--:|--:|:--|
+| 0 | 9,00 | 0,00 | Evet |
+| 300 | 6,00 | 1,00 | Evet |
+| 600 | 3,00 | 2,00 | Evet |
+| **675** | **2,25** | **2,25** | **Burada dururlar** |
+| 750 | 1,50 | 2,50 | Hayır |
+
+: Tablo 4.3. Hak mahallelerdeyken pazarlık.
+
+Diğer uçtan başladık ve yine 675'te durduk.
+
+### Santraller en çok ne kadar verir?
+
+Bu kez teklifi santraller yapıyor ve onlar da kendi eğrilerine bakıyor. 675 bin kWh için izin almanın onlara değeri, 0 ile 675 arasında $MF$ ile $MM$ eğrilerinin arasındaki alandır. $MK$ sıfırda 9 TL, 675'te 2,25 TL'dir:
+
+$$\frac{9 + 2{,}25}{2} \times 675 = 3796{,}9 \text{ bin TL}$$
+
+Bu, santrallerin **en yüksek teklifidir**.
+
+### Mahalleler en az ne kadar ister?
+
+Mahalleler 675 bin kWh'in dumanına katlanacak. Bunun toplam zararı, 0 ile 675 arasında $MSM$ ile $MM$ eğrilerinin arasındaki alandır. Marjinal zarar sıfırda 0 TL, 675'te 2,25 TL'dir:
+
+$$\frac{1}{2} \times 675 \times 2{,}25 = 759{,}4 \text{ bin TL}$$
+
+Santraller mahallelerin zararını biliyorsa yalnızca bu kadar önerebilir. Bu, santrallerin **en düşük teklifidir**. Yeni alanlara da harf verelim:
+
+- **$c$**: mahallelerin zararı. $c = 759{,}4$
+- **$c + d$**: santrallerin kazancı. $c + d = 3796{,}9$
+- **$d$**: ikisinin farkı, yani paylaşılacak kazanç. $d = 3037{,}5$
+
+2000 bin TL'ye anlaşsınlar:
+
+- Mahalleler 2000 bin TL alır ve 759,4 bin TL zarar görür. Kazançları **1240,6** bin TL'dir.
+- Santraller 3796,9 bin TL kazanır ve 2000 bin TL öder. Kazançları **1796,9** bin TL'dir.
+- İkisinin toplamı 3037,5 bin TL, yani $d$ kadardır.
+
+::: {.sekil}
+```{=html}
+<div id="g-kasaba"></div>
+```
+**Şekil 4.2.** Hak mahallelerde. Üretimi 0'dan sağa doğru sürükleyin. $c$ mahallelerin zararı, $c+d$ santrallerin kazancıdır.
+:::
+
+### İki ucu yan yana koyalım
+
+| bin TL/ay | Hak santrallerde | Hak mahallelerde |
+|:--|:--|:--|
+| Teklifi yapan | Mahalleler | Santraller |
+| **En yüksek teklif:** teklifi yapanın kendi alanı | $a + b = 590{,}6$ | $c + d = 3796{,}9$ |
+| **En düşük teklif:** karşı tarafın alanı | $a = 253{,}1$ | $c = 759{,}4$ |
+| Paylaşılacak kazanç | $b = 337{,}5$ | $d = 3037{,}5$ |
+| Anlaşılan üretim | **675 bin kWh** | **675 bin kWh** |
+
+: Tablo 4.4. Aynı üretim, ters yönde ödeme.
+
+::: {.sonuc}
+**Bütün hesap tek bir kurala dayanır.** En yüksek teklifiniz kendi alanınızdır. En düşük teklifiniz karşı tarafın alanıdır, tabii onu biliyorsanız.
+:::
+
+::: {.hata}
+**Sık yapılan hata: $a$ ile $c$'yi karıştırmak.** İki uçta da "en düşük teklif" sözünü kullanıyoruz, ama iki farklı tarafın iki farklı alanından söz ediyoruz. $a$ santrallerin *kaybıdır* ve 675 ile 900 arasındadır. $c$ ise mahallelerin *zararıdır* ve 0 ile 675 arasındadır. Hesaba başlamadan önce iki soru sorun: Hak kimde? Üretim nereden nereye gidiyor?
+:::
+
+## Neden aynı yere varıyoruz? {#sec-teorem}
+
+İki uçtan başlayıp aynı üretimi bulmamız bir rastlantı değildir. Nedenini iki satırda görebiliriz. Hak santrallerdeyken pazarlık, zarar kayıptan büyük olduğu sürece devam eder. Hak mahallelerdeyken, kazanç zarardan büyük olduğu sürece devam eder. İkisi de şu noktada durur:
+
+$$\underbrace{MSM - MM}_{MZ} = \underbrace{MF - MM}_{MK}$$
+
+İki tarafta da $MM$ var. Sadeleşince geriye etkin üretimin koşulu kalır:
+
+$$MSM = MF$$
+
+Santraller yalnızca kendi kazancını, mahalleler yalnızca kendi zararını düşünüyor. Ama karşılıklı ödeme, her birine diğerinin hesabını da gösteriyor.
+
+### Genel sonuç
+
+Şimdi bunu genel olarak gösterelim. $Q^0$, anlaşma olmazsa ortaya çıkan üretim olsun. Hak santrallerdeyse $Q^0 = Q^p$, hak mahallelerdeyse $Q^0 = 0$'dır. $K(Q)$ santrallerin toplam net kazancı, $Z(Q)$ mahallelerin toplam zararı olsun. Bunların türevleri $K'(Q) = MK(Q)$ ve $Z'(Q) = MZ(Q)$'dur. $MK$'nin azaldığını, $MZ$'nin azalmadığını varsayalım. $T$, santrallerin eline geçen ödeme olsun. Parayı santraller ödüyorsa $T$ negatiftir.
+
+Anlaşma, bir üretim ve bir ödemeden oluşur: $(Q, T)$. Anlaşmayla birlikte tarafların durumundaki değişme şudur:
+
+$$\Delta_S = K(Q) - K(Q^0) + T \tag{4.7}$$
+
+$$\Delta_M = Z(Q^0) - Z(Q) - T \tag{4.8}$$
+
+$\Delta_S$ santrallerin, $\Delta_M$ mahallelerin kazancıdır. İkisini toplayınca $T$ yok olur, çünkü birinin ödediğini diğeri alır:
+
+$$\Delta_S + \Delta_M = \left[K(Q) - Z(Q)\right] - \left[K(Q^0) - Z(Q^0)\right] \tag{4.9}$$
+
+::: {.onerme}
+**Önerme 4.1 (Coase teoremi).** Hak açıkça belirlenmişse, pazarlık masrafsızsa, taraflar birbirinin kazancını ve zararını biliyorsa ve ödeme tarafların $K$ ve $Z$ fonksiyonlarını değiştirmiyorsa, iki tarafın da daha iyisini bulamayacağı tek üretim $Q^*$'dır. Bu sonuç $Q^0$'a, yani hakkın kimde olduğuna bağlı değildir.
+:::
+
+::: {.ispat}
+*İspat.* **Birinci adım.** (4.9)'daki toplam kazancın en yüksek olduğu üretimi bulalım. $Q^0$ bir sabittir, bu yüzden ikinci köşeli parantezin $Q$'ya göre türevi sıfırdır:
+$$\frac{d(\Delta_S + \Delta_M)}{dQ} = K'(Q) - Z'(Q) = MK(Q) - MZ(Q) = 0$$
+$MK = MF - MM$ ve $MZ = MSM - MM$ yazınca $MF = MSM$ çıkar. Bu, $Q^*$'ın koşuludur. $MK$ azaldığı ve $MZ$ azalmadığı için $MK - MZ$ farkı azalır. Bu yüzden $Q^*$ bir maksimumdur ve başka maksimum yoktur. Bu koşulda $Q^0$ yoktur.
+
+**İkinci adım.** Tarafların başka bir $Q' \neq Q^*$ üretiminde anlaştığını düşünelim. Üretimi $Q^*$'a götürmek toplam kazancı bir $G > 0$ kadar artırır. Ödemeyi, bu artışın yarısı santrallere, yarısı mahallelere kalacak biçimde değiştirelim. İki taraf da öncekinden $G/2$ kadar daha iyi olur. Demek ki $Q'$ son anlaşma olamaz, çünkü ikisinin de tercih ettiği bir anlaşma daha vardır. $Q^*$ için böyle bir anlaşma yoktur, çünkü toplam kazanç orada zaten en yüksektir. $\blacksquare$
+:::
+
+::: {.onerme}
+**Önerme 4.2 (Kabul edilebilir ödemeler).** Bir $Q$ üretimi için iki tarafın da kabul edeceği ödemeler şunlardır:
+$$K(Q^0) - K(Q) \;\le\; T \;\le\; Z(Q^0) - Z(Q) \tag{4.10}$$
+Böyle bir ödemenin var olması için gerek ve yeter koşul, toplam kazancın negatif olmamasıdır.
+:::
+
+::: {.ispat}
+*İspat.* Santraller ancak $\Delta_S \ge 0$ ise kabul eder. (4.7)'den $T \ge K(Q^0) - K(Q)$ çıkar. Mahalleler ancak $\Delta_M \ge 0$ ise kabul eder. (4.8)'den $T \le Z(Q^0) - Z(Q)$ çıkar. Sol sınır sağ sınırdan büyük değilse aralıkta en az bir sayı vardır. Sağ sınırdan sol sınırı çıkarınca (4.9)'daki toplam kazanç elde edilir. $\blacksquare$
+:::
+
+Sayılarımızla kontrol edelim. Hak santrallerdeyse $Q^0 = 900$ olur ve (4.10) $253{,}1 \le T \le 590{,}6$ verir. Bunlar $a$ ve $a+b$'dir. Hak mahallelerdeyse $Q^0 = 0$ olur ve (4.10) $-3796{,}9 \le T \le -759{,}4$ verir. $T$'nin negatif olması parayı santrallerin ödediğini gösterir. Bunlar da $c + d$ ve $c$'dir.
+
+::: {.not}
+**Teoremin adı.** Coase makalesinde "teorem" sözcüğünü kullanmadı. Bu adı ona sonradan George Stigler verdi. Coase 1991'de Nobel ödülünü aldı.
+:::
+
+## Pasta aynı, dilimler farklı {#sec-paylasim}
+
+Coase teoremi üretim hakkındadır. Paranın kimde kaldığı hakkında değildir. "Hakkın kimde olduğu fark etmez" cümlesi, yalnızca üretimden söz ediyorsak doğrudur.
+
+Ödemenin aralığın neresinde olacağını tarafların **pazarlık gücü** belirler. Bunu tek bir sayıyla gösterelim. $\theta$ (teta), parayı *alan* tarafın toplam kazançtan aldığı pay olsun ve 0 ile 1 arasında değişsin:
+
+$$\text{ödeme} = \text{en düşük teklif} + \theta \times \text{paylaşılacak kazanç} \tag{4.11}$$
+
+$\theta = 0$ ise ödeme en düşük tekliftir ve kazancın tamamı parayı verene kalır. $\theta = 1$ ise ödeme en yüksek tekliftir ve kazancın tamamını parayı alan kazanır. Kazancı yarı yarıya bölüşürlerse $\theta = 1/2$ olur:
+
+$$\text{Hak santrallerde:} \quad 253{,}1 + \tfrac{1}{2} \times 337{,}5 = 421{,}9 \text{ bin TL}$$
+
+$$\text{Hak mahallelerde:} \quad 759{,}4 + \tfrac{1}{2} \times 3037{,}5 = 2278{,}1 \text{ bin TL}$$
+
+Tarafların ay sonundaki durumuna bakalım. Santrallerin durumu, üretimden kazandıkları ile ödemenin toplamıdır. Mahallelerin durumu, gördükleri zarar ile ödemenin toplamıdır.
+
+| bin TL/ay | Üretim | Santraller | Mahalleler | Toplam |
+|:--|--:|--:|--:|--:|
+| Hak santrallerde, anlaşma yok | 900 | 4050,0 | −1350,0 | 2700,0 |
+| Hak santrallerde, anlaşma var | 675 | 4218,8 | −1181,3 | 3037,5 |
+| Hak mahallelerde, anlaşma yok | 0 | 0,0 | 0,0 | 0,0 |
+| Hak mahallelerde, anlaşma var | 675 | 1518,8 | 1518,8 | 3037,5 |
+
+: Tablo 4.5. Kazanç yarı yarıya paylaşılırsa kim nerede olur? Yuvarlama yüzünden son basamaklar 0,1 oynayabilir.
+
+İkinci ve dördüncü satırların toplamı aynıdır. Ama mahalleler bir satırda ayda 1181 bin TL kaybediyor, diğerinde 1519 bin TL kazanıyor. Aradaki fark ayda 2,7 milyon TL'dir ve bu farkı yalnızca hakkın kime verildiği yaratıyor.
+
+::: {.sekil}
+```{=html}
+<div id="g-odeme"></div>
+```
+**Şekil 4.3.** Hakkı seçin ve ödemeyi iki sınır arasında sürükleyin. Üretim hiç değişmez, yalnızca tarafların payı değişir.
+:::
+
+::: {.hata}
+**Sık yapılan hata: "Etkin sonuç adil sonuçtur."** Hak santrallerdeyken mahalleler, kendilerine zarar verilmesin diye para öder. Etkinlik açısından bunda bir sorun yoktur. Adalet açısından ise büyük bir sorun olabilir. Coase teoremi bu soruya cevap vermez, yalnızca bunun ayrı bir soru olduğunu gösterir. "Kirleten öder" ilkesi de bir etkinlik sonucu değil, hakkın kime verileceği hakkında bir adalet tercihidir.
+:::
+
+## Kim neyi biliyor? {#sec-bilgi}
+
+Teoremin bir koşulu, tarafların birbirini tanımasıydı. Şimdi bu koşulu bırakalım.
+
+### En düşük teklifi kim yapabilir?
+
+Mahalleler kendi zararlarını bilir. Ama $a$ üçgenini bulmak için santrallerin maliyetini de bilmeleri gerekir. Santraller bu bilgiyi neden versin? Tersine, kayıplarını olduğundan büyük göstermek isterler. Aynı biçimde mahalleler de zararlarını kolayca söylemez. Kazancın kime kalacağı, büyük ölçüde kimin kimi tanıdığına bağlıdır.
+
+| Karşı tarafı kim biliyor? | Olası ödeme (hak santrallerde) | $b$ kime kalır? |
+|:--|:--|:--|
+| Yalnızca mahalleler | $a$'ya yakın, yani 253,1 | Mahallelere |
+| Yalnızca santraller | $a+b$'ye yakın, yani 590,6 | Santrallere |
+| İkisi de | İkisinin arasında | Pazarlık gücü belirler |
+| Hiçbiri | Belli değil, $a$'nın altında bile olabilir | Belki hiç kimseye |
+
+: Tablo 4.6. Bilgi, para demektir.
+
+Son satır en önemlisidir. Mahalleler santrallerin kaybını yanlış tahmin edip 200 bin TL önerirse santraller reddeder. İki tarafın da kazanacağı bir anlaşma, yalnızca bilgi eksik olduğu için kaybolur.
+
+### Bilerek göze alınan başarısızlık
+
+"Öyleyse yüksek teklif versinler ve işi sağlama alsınlar" diyebiliriz. Ama bu, mahallelerin işine gelmeyebilir. Bir örnek kuralım.
+
+Santrallerin 900'den 675'e inmekle ne kaybedeceğini mahalleler bilmiyor. İki olasılık görüyorlar:
+
+- Kayıp **düşük** olabilir: $a = 253{,}1$ bin TL.
+- Santraller elektriğe yeni bir alıcı bulmuş olabilir. O zaman kayıp **yüksektir**: 450 bin TL.
+
+İki durumda da mahallelerin kurtulacağı zarar 590,6 bin TL'dir ve bu iki sayıdan büyüktür. Yani anlaşma her durumda kazançlıdır. Mahalleler tek bir teklif yapacak ve santraller ya kabul edecek ya da reddedecek. Kaybın düşük olma olasılığı $\rho$ (ro) olsun.
+
+**Yüksek teklif: 450.** Santraller her durumda kabul eder. Mahallelerin kazancı kesindir:
+
+$$590{,}6 - 450 = 140{,}6 \text{ bin TL}$$
+
+**Düşük teklif: 253,1.** Santraller yalnızca kayıpları düşükse kabul eder. Mahalleler $\rho$ olasılıkla 337,5 bin TL kazanır, kalan durumlarda hiçbir şey kazanmaz. Ortalama kazançları şudur:
+
+$$\rho \times 337{,}5 + (1 - \rho) \times 0 = 337{,}5\,\rho$$
+
+Düşük teklif, ortalaması daha yüksekse seçilir:
+
+$$337{,}5\,\rho > 140{,}6 \quad\Rightarrow\quad \rho > \frac{140{,}6}{337{,}5} \approx 0{,}42$$
+
+İki olasılık eşitse, yani $\rho = 0{,}5$ ise düşük teklif ortalama 168,8 bin TL kazandırır ve mahalleler onu seçer. Sonuçta her iki durumdan birinde pazarlık *başarısız olur*. Mahalleler hata yapmadı. Daha ucuza anlaşma şansı için, hiç anlaşamama riskini bilerek göze aldılar.
+
+::: {.sekil}
+```{=html}
+<div id="g-bilgi"></div>
+```
+**Şekil 4.4.** Mahallelerin ortalama kazancını teklife göre gösterir. Teklifi sürükleyin ve kaybın düşük olma olasılığını değiştirin. İki tepe noktası var: 253,1 ve 450. Hangisi daha yüksekse mahalleler o teklifi yapar.
+:::
+
+::: {.sezgi}
+**Halıcıda pazarlık.** Halıcı size "son fiyat" dediğinde bu söze tam inanmazsınız. Biraz daha düşük bir fiyat söylersiniz ve bazen dükkândan halısız çıkarsınız. Oysa ikinizin de razı olacağı bir fiyat vardı. Kimse mantıksız davranmadı. İkiniz de diğerinin gerçek sınırını bilmiyordunuz.
+:::
+
+Roger Myerson ve Mark Satterthwaite 1983'te bunun genel bir sonuç olduğunu gösterdi [2]. İki tarafın da kendi değerini gizlediği ve anlaşmanın kazançlı olup olmadığının baştan belli olmadığı durumlarda, dışarıdan para koymadan her kazançlı anlaşmayı sağlayacak hiçbir pazarlık yöntemi yoktur.
+
+## Pazarlığın kendisi masraflıysa {#sec-masraf}
+
+### İşlem maliyeti
+
+Şimdiye kadar masaya oturmak bedavaydı. Gerçekte dumanı ölçmek, avukat tutmak, toplantı yapmak, sözleşme yazmak ve sonra sözleşmeye uyulup uyulmadığını izlemek gerekir.
+
+::: {.tanim}
+**Tanım 4.2 (İşlem maliyeti).** Bir anlaşmayı hazırlamanın, yapmanın ve uygulatmanın toplam maliyetine **işlem maliyeti** denir. $M$ ile göstereceğiz.
+:::
+
+::: {.onerme}
+**Önerme 4.3 (Anlaşma ne zaman olur?).** İşlem maliyeti, anlaşmanın kazancından büyükse anlaşma yapılmaz ve üretim $Q^0$'da kalır. Kazanç hakkın kimde olduğuna göre değiştiği için, işlem maliyeti varken hak üretimi de etkileyebilir.
+:::
+
+::: {.ispat}
+*İspat.* Anlaşma yapılırsa tarafların toplam kazancı (4.9)'daki kazançtan $M$ kadar az olur. Bu sayı negatifse, masraf nasıl paylaşılırsa paylaşılsın en az bir taraf zarar eder ve anlaşmaya yanaşmaz. Hak santrallerdeyken kazanç $b$, hak mahallelerdeyken $d$'dir. $M$ bu iki sayının arasındaysa anlaşma bir durumda yapılır, diğerinde yapılmaz. $\blacksquare$
+:::
+
+Kasabamızda $b = 337{,}5$ ve $d = 3037{,}5$ bin TL idi. İşlem maliyeti ayda 1000 bin TL olsun:
+
+- **Hak santrallerdeyse** $1000 > 337{,}5$ olduğu için anlaşma yapılmaz. Üretim 900'de kalır.
+- **Hak mahallelerdeyse** $1000 < 3037{,}5$ olduğu için anlaşma yapılır. Üretim 675 olur.
+
+Artık hakkın kimde olduğu, yalnızca parayı değil üretimi de değiştiriyor.
+
+### Hakkı kime vermeli?
+
+Üretim yalnızca ikinci durumda etkin çıktı. Demek ki hakkı mahallelere vermek daha mı iyi? Acele etmeyelim, çünkü işlem maliyeti de kasabanın cebinden çıkıyor. Refahı hesaplayalım:
+
+$$\text{Hak santrallerde:} \quad W = 2700 \text{ bin TL}$$
+
+$$\text{Hak mahallelerde:} \quad W = 3037{,}5 - 1000 = 2037{,}5 \text{ bin TL}$$
+
+Şaşırtıcı bir sonuç çıktı. Hak santrallerdeyken üretim etkin değil, ama refah daha yüksek. Bu durumda anlaşma yapılmadığı için masraf da yoktur. Çünkü 900, 675'e zaten yakındır ve bu yanlışı düzeltmek için 1000 bin TL harcamaya değmez. Hak mahallelerdeyken ise başlangıç noktası olan sıfır çok uzaktır. Oradan uzaklaşmak için bu masrafı ödemek zorunda kalırız.
+
+::: {.sonuc}
+**İşlem maliyeti yüksekse hakkı, pazarlık hiç yapılmasa bile iyi bir sonuç veren tarafa vermek gerekir.** Zarar küçükse bu taraf çoğu zaman üretendir. Zarar büyükse zarar görendir. Şekil 4.5'te "daha zararlı duman" seçeneğini deneyin: cevap tersine döner.
+:::
+
+::: {.sekil}
+```{=html}
+<div id="g-masraf"></div>
+```
+**Şekil 4.5.** İşlem maliyetini sürükleyin. Çizgiler, hak kimdeyse kasabanın refahının ne olacağını gösterir. Çizginin yatay kısmında artık anlaşma yapılmıyordur.
+:::
+
+Coase'un makalesinin asıl konusu da budur. Makale "pazarlık her şeyi çözer" demez. Önce masrafsız bir dünya kurar, sonra gerçek dünyanın neden öyle olmadığını anlatır ve hukukun bu yüzden önemli olduğunu söyler.
+
+::: {.hata}
+**Sık yapılan hata: "Coase devlete gerek yok dedi."** Pazarlığın başlayabilmesi için hakkın belli olması, sözleşmelerin geçerli sayılması ve mahkemelerin çalışması gerekir. Bunların hepsini devlet sağlar. Coase'un karşı çıktığı şey, her dışsallıkta hiç düşünmeden vergiye ya da yasağa başvurmaktır.
+:::
+
+## Beş mahalle masaya oturunca {#sec-bes}
+
+Mahallelerin tek bir ağızdan konuştuğunu varsaymıştık. Şimdi her mahalle kendi kararını versin. Mahallelerin zarardan aldığı paylar üçüncü bölümdeki gibidir: Tepe toplam zararın 1/15'ini, Çarşı 2/15'ini, İstasyon 3/15'ini, Okul 4/15'ini, Aşağı Mahalle 5/15'ini görür.
+
+### Hak santrallerdeyse: bedavacılık
+
+Aşağı Mahalle en çok zarar gören mahalledir ve santrallerle tek başına pazarlık etmeye karar verir. Kendi marjinal zararı, toplamın üçte biridir:
+
+$$MZ_5(Q) = \frac{1}{3} \times \frac{Q}{300} = \frac{Q}{900}$$
+
+Pazarlık, bu zararın santrallerin kaybına eşit olduğu yerde durur:
+
+$$9 - \frac{Q}{100} = \frac{Q}{900}$$
+
+İki tarafı 900 ile çarpalım:
+
+$$8100 - 9Q = Q \quad\Rightarrow\quad Q = 810 \text{ bin kWh}$$
+
+Üretim 900'den 810'a indi, ama 675'e inmedi. Aşağı Mahalle yalnızca kendi zararını hesaba kattı.
+
+Peki diğer mahalleler pazarlığı sürdürür mü? 810'da bir kWh daha azaltmak santrallere $9 - 8{,}1 = 0{,}9$ TL kaybettirir. Diğerlerinin içinde en çok zarar gören Okul'un marjinal zararı $\frac{4}{15} \times \frac{810}{300} = 0{,}72$ TL'dir. Okul 0,9 TL vermez. Daha az zarar gören üç mahalle de vermez. Oysa bu dört mahalle hiç para ödemeden, temizlenen havadan yararlanır:
+
+| bin TL/ay | Kurtulduğu zarar | Santrallere ödediği |
+|:--|--:|--:|
+| Aşağı Mahalle | 85,5 | en az 40,5 |
+| Diğer dört mahalle | 171,0 | 0 |
+
+: Tablo 4.7. Aşağı Mahalle öder, herkes yararlanır.
+
+Bu, ikinci bölümdeki sokak lambasının aynısıdır. Orada da lambaya yalnızca büyük ev para ödüyordu. Temiz hava kamusal bir maldır ve onu satın almak için pazarlık edenler **bedavacılık** sorunuyla karşılaşır.
+
+::: {.sekil}
+```{=html}
+<div id="g-bes"></div>
+```
+**Şekil 4.6.** Hangi mahallelerin pazarlığa katılacağını seçin. Beşi birden katılmadıkça üretim 675'e inmez.
+:::
+
+### Hak mahallelerdeyse: son imza
+
+Hak mahallelerdeyse sorun ters yönden gelir. Santrallerin üretim yapabilmesi için beş mahallenin beşinin de izin vermesi gerekir. Santraller 675 bin kWh için en çok 3796,9 bin TL verebilir ve bütün zarar yalnızca 759,4 bin TL'dir. Ortada çok büyük bir kazanç var.
+
+İlk dört mahalle imzaladı ve toplam 2500 bin TL aldı. Son imza Tepe'nin. Tepe'nin zararı yalnızca $759{,}4 / 15 = 50{,}6$ bin TL. Ama santrallerin elinde $3796{,}9 - 2500 = 1296{,}9$ bin TL kaldı ve Tepe imzalamazsa hiç üretim yapılamaz. Tepe neden 50,6 istesin? 1200 isteyebilir.
+
+Herkes son imzayı atan olmak isterse kimse ilk imzayı atmaz. Buna **son imza sorunu** diyelim. İngilizcede *holdout* denir.
+
+::: {.sezgi}
+**Müteahhit ve apartman.** Eski bir apartman yıkılıp yenilenecek. On dairenin dokuzu imzaladı. Onuncu dairenin sahibi "bana fazladan bir dükkân verirseniz imzalarım" diyor. Dairesi diğerlerinden değerli olduğu için değil, imzası olmadan iş yürümediği için bunu isteyebiliyor.
 :::
 
 ::: {.sonuc}
-**Coase teoremi.** Haklar açıkça tanımlanmışsa ve pazarlık masrafsızsa, taraflar etkin miktarda anlaşır. Hakkın kimde olduğu miktarı değiştirmez. Kimin kime ödeyeceğini değiştirir.
+**Kalabalık, iki hakta da pazarlığı bozar.** Hak üretendeyse zarar görenler *ödememek* için birbirini bekler. Hak zarar görenlerdeyse her biri *daha çok almak* için bekler. İki taraftan birinde binlerce kişi varsa Coase pazarlığına güvenemeyiz.
 :::
 
-Son cümleyi hafife almayın. Hak fabrikadayken balıkçı, hak balıkçıdayken fabrika öder. Etkinlik açısından fark yoktur, balıkçı açısından çok büyük fark vardır.
+## Teoremin söylemediği üç şey {#sec-sinirlar}
 
-## Pazarlık masraflıysa
+**Ödeme gücü.** Mahallelerin en yüksek teklifi 590,6 bin TL çıktı. Ama yoksul bir mahalle bu parayı bulamayabilir. O zaman anlaşma olmaz, oysa zarar gerçektir. Hak mahallelerde olsaydı böyle bir sorun çıkmazdı, çünkü parayı santraller öderdi. İnsanların ödemeye razı olduğu tutar ile vazgeçmek için istediği tutar da aynı olmayabilir. Çocuğunuzun temiz hava soluması için ayda 1000 TL'den fazlasını veremeyebilirsiniz. Ama kirli hava soluması için size 1000 TL önerilse büyük olasılıkla reddedersiniz. Bu fark büyükse $Z$ fonksiyonu hakkın kimde olduğuna göre değişir. O zaman Önerme 4.1'in son koşulu bozulur ve üretim de değişebilir.
 
-Avukat, ölçüm, toplantı, sözleşme: bunların hepsine **işlem maliyeti** denir. Anlaşmanın masrafı 300 TL olsun.
+**Masada olmayanlar.** İklim değişikliğinin zararının önemli bir kısmını henüz doğmamış insanlar görecek. Onların adına kimse teklif veremez.
 
-- Hak fabrikadaysa anlaşmanın kazancı 225 TL. Masrafı karşılamaz. Anlaşma olmaz, $Q = 40$ kalır.
-- Hak balıkçıdaysa anlaşmanın kazancı 625 TL. Masrafı karşılar. Anlaşırlar, $Q = 25$ olur.
+**Uzun dönem.** Hak santrallerdeyse duman çıkarmak bir gelir kapısı hâline gelebilir. Hiç üretim yapmayacak biri, yalnızca "yapmamak" için para almak amacıyla santral kurmakla tehdit edebilir. Hak mahallelerdeyse tersi olur. Zararının tamamı ödenen kişi, dumanlı yere taşınmaktan çekinmez. Üçüncü bölümün 10. sorusunda bunu konuşmuştuk. Demek ki hak, yalnızca bugünkü üretimi değil, yarın kimin nereye yerleşeceğini de etkiler.
 
-Artık hakkın kimde olduğu miktarı da değiştiriyor. Coase'un asıl vurgusu da budur: işlem maliyeti sıfır olmadığı için hukukun hakkı kime verdiği önemlidir.
+## Gerçek pazarlıklar {#sec-gercek}
 
-::: {.hata}
-**Sık yapılan hata.** "Coase devlete gerek yok dedi." Teorem, pazarlığın masrafsız olduğu bir dünyayı anlatır. Gerçek dünyada masraf vardır ve Coase da makalesinin büyük kısmını buna ayırır.
+### Vittel: zarar gören ödedi
+
+Vittel, Fransa'da bir maden suyu markasıdır. Suyun kaynağının çevresinde çiftçiler mısır yetiştiriyordu. Gübredeki nitrat toprağa, oradan da suya karışıyordu. Sudaki nitrat yasal sınırın altındaydı. Yani çiftçiler yasaya aykırı bir şey yapmıyordu: **hak çiftçilerdeydi**. Ama biraz daha nitrat, maden suyu markasını bitirebilirdi.
+
+Şirket çiftçilerle masaya oturdu. 1988'de bölgede 37 çiftlik vardı. Çiftçiler mısırı ve kimyasal gübreyi bırakacak, şirket de onlara para ödeyecekti. Anlaşmada hektar başına yılda ortalama 200 avro, çiftlik başına 150 bin avroya kadar yatırım desteği ve uzun süreli sözleşmeler vardı. Program ilk yedi yılda 24 milyon avrodan fazlaya mal oldu. 2004'te kalan 26 çiftliğin hepsi yeni sisteme geçmişti [3].
+
+Bu bölümde öğrendiğimiz her şey bu örnekte var:
+
+- Parayı zarar gören verdi, çünkü hak karşı taraftaydı.
+- Karşısında binlerce değil, 37 çiftlik vardı. Buna rağmen bütün çiftçilerin ikna olması yaklaşık **on yıl** sürdü.
+- Taraflar çiftçinin kaybının nasıl hesaplanacağı konusunda anlaşamadı. Bu, bizim $a$ üçgenimizin tartışılmasıdır.
+- Toprağı kaynağa en yakın olan çiftçinin eli daha güçlüydü. Bu da son imza sorunudur.
+
+### Cheshire: santral kasabayı satın aldı
+
+ABD'nin Ohio eyaletindeki Cheshire köyü, 2600 megavatlık bir kömür santralinin yanındaydı. 2001 yazında köyün üstüne mavi, asitli bir sis çöktü. İnsanların gözleri yandı, başları ağrıdı. Köylüler avukat tuttu.
+
+2002'de santralin sahibi American Electric Power şirketi, köydeki yaklaşık 90 evi ve 200 parseli **20 milyon dolara** satın almak için anlaştı. Şirket ev sahipleriyle tek tek değil, hepsini temsil eden avukatlarla pazarlık etti [4]. Haberlere göre köyün resmî değeri 6 milyon dolardan biraz azdı [5].
+
+Bu örnek bize iki şey gösterir. Birincisi, köylüler ortak avukat tuttuğu için bedavacılık ve son imza sorunları küçüldü. İkincisi, taraflar üretimi azaltmak yerine *insanları taşımayı* seçti. Bu, şirket için daha ucuzdu. Pazarlığın bir üstünlüğü, dışarıdan kimsenin aklına gelmeyen ucuz çözümü bulabilmesidir. Ama bu çözüm bir köyün büyük ölçüde boşalması demekti. Evin fiyatı ödendi. Komşuluğun fiyatının ödenip ödenmediğini ise bilemeyiz.
+
+### Muğla: on yıllık bir dava
+
+Hüseyin Öner, Muğla'nın Milas ilçesinde eşiyle birlikte 460 mandalina ağacı dikmişti. Kemerköy Termik Santrali çalışmaya başladıktan sonra yılda yaklaşık 45 ton olan ürünü 10–12 tona düştü. Öner 2004'te dava açtı ve 9 bin TL istedi. Ertesi yıl 11 bin TL'lik ikinci davayı açtı.
+
+Mahkeme 2010'da davaları reddetti, çünkü ürün kaybının santralden geldiğinin belirlenemediğini söyledi. Yargıtay 2012'de bu kararı bozdu. Sonunda santralin 5672 ve 8508 TL ile faizini ödemesine karar verildi ve karar 2014'te kesinleşti. Dava on yıl sürmüştü. Hüseyin Öner sonucu göremeden öldü [6].
+
+Kahramanmaraş'ın Afşin ilçesinde de bir çiftçi, termik santral yüzünden toprağının değer kaybettiğini söyleyerek dava açtı ve 110 bin TL kazandı. Avukatı, bölgede 360 benzer dava daha olduğunu söylüyordu [7].
+
+::: {.sezgi}
+**14 bin TL için on yıl.** Hak kâğıt üzerinde çiftçideydi. Ama hakkını kullanmak için dumanın kendi ağacına zarar verdiğini kanıtlaması gerekiyordu. İşlem maliyeti bu kadar yüksekse hak, sahibine çok az şey kazandırır. Santral de bunu bilir ve masaya oturmak için acele etmez.
 :::
 
-## Neden nadiren işe yarar?
+### Mahkemeden sonra pazarlık olur mu?
 
-1. **Taraflar çoktur.** Bir fabrika ile bir balıkçı anlaşabilir. Milyonlarca sürücü ile milyonlarca şehirli anlaşamaz.
-2. **Bedavacılık geri gelir.** Yüz balıkçı varsa her biri ödemeyi diğerinden bekler. İkinci bölümdeki sorunun aynısıdır.
-3. **Bilgi gizlidir.** Fabrika kaybını, balıkçı zararını abartır.
-4. **Hak belirsizdir.** Atmosferin sahibi kim?
-5. **Taraflardan biri masada değildir.** İklim değişikliğinin zararının büyük kısmını henüz doğmamış insanlar görecek.
+Teoreme göre mahkeme hakkı "yanlış" tarafa verirse taraflar sonradan pazarlık ederek bunu düzeltir. Ward Farnsworth bunu kontrol etmek için ABD'de komşular arasındaki rahatsızlık davalarından 20'sini inceledi. Bunların **hiçbirinde** mahkemeden sonra pazarlık yapılmamıştı. Avukatlar, davayı diğer taraf kazansaydı da pazarlık olmayacağını düşünüyordu [8]. Yıllarca davalı olan iki komşu, artık birbirinden bir şey satın almak istemiyor.
 
-Bu engeller yoksa pazarlık devletten iyi iş çıkarabilir, çünkü taraflar kendi kazanç ve zararını devletten iyi bilir. Engeller varsa sonraki bölümlerin araçlarına ihtiyaç duyarız.
+## Öyleyse ne zaman işe yarar? {#sec-nezaman}
 
-## Özet
+| Koşul | Arıcı ve bahçe | Vittel | Kasabanın dumanı | İklim |
+|:--|:--|:--|:--|:--|
+| Taraflar az mı? | Evet | Kısmen | Hayır | Hayır |
+| Hak belli mi? | Evet | Evet | Belki | Hayır |
+| Zararı ölçmek kolay mı? | Evet | Kısmen | Zor | Çok zor |
+| Herkes masada mı? | Evet | Evet | Çoğu | Hayır |
 
-- Zarar karşılıklıdır: kirletmek de, kirletmeyi yasaklamak da birine maliyet yükler.
-- Masrafsız pazarlık, hak kimde olursa olsun $MK = D$ noktasına götürür.
-- Hakkın kimde olduğu gelir dağılımını belirler.
-- İşlem maliyeti, anlaşmanın kazancını aşarsa pazarlık gerçekleşmez.
+: Tablo 4.8. Coase pazarlığı için dört soru.
 
-## Sorular
+Soldan sağa gittikçe pazarlık zorlaşır. Son iki sütunda, mahallelerin ve santrallerin yerine karar verecek birine ihtiyacımız var. Bu, genellikle devlettir. Ama devletin de bir sorunu var: tarafların kazancını ve zararını onlar kadar iyi bilmez. Devlet yine de bir şey yapmak zorundaysa en basit yol, "şu kadar üretebilirsin" demektir. Bir sonraki bölümde bunu, yani [komuta ve kontrolü](komuta-ve-kontrol.qmd) inceleyeceğiz.
 
-**1.** Zarar $D = 50$ TL olsun. Etkin miktarı ve iki hak durumunda anlaşmanın kazancını bulun.
+## Özet {#sec-ozet}
+
+| Harf | Hangi alan? | Ne anlama gelir? | bin TL/ay |
+|:-:|:--|:--|--:|
+| $a$ | $MF$ ile $MM$ arası, 675–900 | Santrallerin kaybı. Mahallelerin en düşük teklifi | 253,1 |
+| $a + b$ | $MSM$ ile $MM$ arası, 675–900 | Kurtulunan zarar. Mahallelerin en yüksek teklifi | 590,6 |
+| $b$ | $MSM$ ile $MF$ arası, 675–900 | Hak santrallerdeyken paylaşılacak kazanç | 337,5 |
+| $c$ | $MSM$ ile $MM$ arası, 0–675 | Mahallelerin zararı. Santrallerin en düşük teklifi | 759,4 |
+| $c + d$ | $MF$ ile $MM$ arası, 0–675 | Santrallerin kazancı. Santrallerin en yüksek teklifi | 3796,9 |
+| $d$ | $MF$ ile $MSM$ arası, 0–675 | Hak mahallelerdeyken paylaşılacak kazanç | 3037,5 |
+
+- Zarar karşılıklıdır. Dumanın da, dumanı durdurmanın da bir bedeli vardır.
+- En yüksek teklif, teklifi yapanın kendi alanıdır. En düşük teklif karşı tarafın alanıdır ve onu bilmeyi gerektirir.
+- Hak belliyse, pazarlık masrafsızsa ve taraflar birbirini tanıyorsa üretim $Q^*$ olur. Hak yalnızca kimin kime ödeyeceğini değiştirir.
+- Bilgi eksikse kazançlı bir anlaşma bile kaybolabilir.
+- İşlem maliyeti kazançtan büyükse anlaşma yapılmaz. O zaman hak, üretimi de belirler.
+- Kalabalık taraflarda bedavacılık ve son imza sorunu pazarlığı bozar.
+
+## Sorular {#sec-sorular}
+
+### Isınma
+
+**1. Hak kimde, kim öder?** Her durumda hakkın kimde olduğunu, anlaşma olursa kimin kime ödeyeceğini söyleyin. (a) Apartman yönetim planı, gece 22'den sonra müzik çalmayı yasaklıyor. Üst kattaki öğrenci doğum günü partisi yapmak istiyor. (b) Komşunuzun arsasına iki kat daha çıkma hakkı var. Çıkarsa sizin deniz manzaranız kapanacak. (c) Restoranda sigara içmek yasak değil ve yan masadaki kişi sigara yakıyor.
 
 ::: {.callout-note collapse="true" icon="false" appearance="simple"}
 ## Çözüm
 
-$80 - 2Q = 50$, yani $Q^* = 15$.
+**(a)** Hak, sessizlik isteyen komşulardadır. Öğrenci onlara bir şey vermelidir. Bu para olmak zorunda değildir: "Pazar sabahı kahvaltı benden" de bir ödemedir.
 
-**Hak fabrikada:** 40'tan 15'e inilir. Balıkçı $50 \times 25 = 1250$ TL kurtarır, fabrika $\frac{1}{2} \times 25 \times 50 = 625$ TL kaybeder. Kazanç 625 TL.
+**(b)** Hak komşunuzdadır. Manzaranızı korumak istiyorsanız siz ödersiniz. En yüksek teklifiniz manzaranın size değeri, en düşük teklifiniz komşunuzun iki kattan elde edeceği net kazançtır.
 
-**Hak balıkçıda:** 0'dan 15'e çıkılır. Fabrika $80 \times 15 - 15^2 = 975$ TL kazanır, balıkçı $50 \times 15 = 750$ TL zarar görür. Kazanç 225 TL.
+**(c)** Hak sigara içendedir. Rahatsız olan kişi ödeme yapabilir, ama bunu kimsenin yaptığını görmeyiz. Birkaç liralık bir kazanç için bir yabancıyla pazarlık etmenin verdiği sıkıntı daha büyüktür. Bu da bir işlem maliyetidir.
 :::
 
-**2.** Bir önceki soruda işlem maliyeti 300 TL ise hangi durumda anlaşma olur? Üretim kaç olur?
+**2. Pazarlık yarıda kaldı.** Hak santrallerde. Taraflar üretimi 900'den 800'e indirmek için anlaşıyor ve orada duruyor. (a) Bu anlaşma için mahallelerin en düşük ve en yüksek teklifi nedir? (b) Bu anlaşmanın toplam kazancı kaçtır? (c) Masada ne kadar para kaldı?
 
 ::: {.callout-note collapse="true" icon="false" appearance="simple"}
 ## Çözüm
 
-Hak fabrikadaysa $625 > 300$, anlaşırlar ve $Q = 15$ olur. Hak balıkçıdaysa $225 < 300$, anlaşma olmaz ve $Q = 0$ kalır. Metindeki örneğin tersi: zarar büyüyünce hakkın fabrikada olması etkin sonucu verdi.
+**(a)** En düşük teklif, santrallerin kaybıdır. $MK(800) = 1$ ve $MK(900) = 0$ olduğu için $\frac{1}{2} \times 100 \times 1 = 50$ bin TL eder.
+
+En yüksek teklif, kurtulunan zarardır. $MZ(800) = 2{,}67$ ve $MZ(900) = 3$ olduğu için $\frac{2{,}67 + 3}{2} \times 100 = 283{,}3$ bin TL eder.
+
+**(b)** $283{,}3 - 50 = 233{,}3$ bin TL.
+
+**(c)** Tam anlaşmanın kazancı 337,5 idi. Masada $337{,}5 - 233{,}3 = 104{,}2$ bin TL kaldı. Üretimin 225 bin kWh azalması gerekirken yalnızca 100 bin kWh azaldı, ama kazancın yaklaşık %70'i elde edildi. İlk kWh'ler en kârlı olanlardır.
 :::
 
-**3.** Bir şehirde hava kirliliğinden 500 bin kişi rahatsız. Neden fabrikayla pazarlık etmelerini beklemeyiz?
+**3. Köşe yazısı.** "Mahalleli, santrale para ödeyerek üretimi kıstırdı. Kirletene bir de ödül veriyoruz. Böyle bir anlaşma hem haksızdır hem de ekonomiye zarar verir." Bu cümlelerdeki iki iddiayı ayrı ayrı değerlendirin.
 
 ::: {.callout-note collapse="true" icon="false" appearance="simple"}
 ## Çözüm
 
-İki neden birlikte çalışır. 500 bin kişiyi bir araya getirmenin masrafı çok yüksektir. Ayrıca temiz hava kamusal maldır: her kişi ödemeyi başkasından bekler. Toplam zarar büyük olsa bile kişi başına katkı gelmez.
+**"Haksızdır."** Bu bir adalet yargısıdır ve savunulabilir. Yazarın asıl itirazı anlaşmaya değil, hakkın santrallerde olmasınadır. Hak mahallelerde olsaydı para ters yönde akardı.
+
+**"Ekonomiye zarar verir."** Bu, bugünkü üretim için yanlıştır. Hak santrallerdeyken anlaşma toplam kazancı ayda 337,5 bin TL artırır. Mahalleler de bu anlaşmayı kendileri istedi, çünkü anlaşmasız durumları daha kötüydü. Yine de yazarın haklı olabileceği bir nokta var: kirletmenin para getirdiğini gören yeni şirketler gelirse uzun dönemde zarar büyüyebilir.
 :::
 
-## Kaynaklar
+### Uygulama
 
-- Coase, R. H. (1960). The problem of social cost. *Journal of Law and Economics*, 3, 1–44.
+**4. Zeytinyağı fabrikası ve alabalık çiftliği.** Bir zeytinyağı fabrikası karasuyunu dereye bırakıyor. Derenin aşağısında bir alabalık çiftliği var. $Q$, fabrikanın günde işlediği zeytindir (ton). Değerler ton başına bin TL'dir:
+
+$$MF = 80 - Q, \qquad MM = 20 + Q, \qquad MZ = Q$$
+
+(a) $Q^p$ ve $Q^*$ kaçtır? (b) Hak fabrikadaysa en düşük ve en yüksek teklifi bulun. Teklifi kim yapar? (c) Hak çiftlikteyse aynı soruları cevaplayın. (d) Günlük işlem maliyeti 200 bin TL ise iki durumda üretim ne olur?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** Piyasa: $80 - Q = 20 + Q$, yani $Q^p = 30$ ton. Etkin üretim: $80 - Q = 20 + Q + Q$, yani $Q^* = 20$ ton.
+
+**(b)** Teklifi çiftlik yapar ve üretim 30'dan 20'ye iner. $MK = 60 - 2Q$ olduğu için 20'de 20, 30'da sıfırdır.
+
+- En düşük teklif: $a = \frac{1}{2} \times 10 \times 20 = 100$ bin TL
+- En yüksek teklif: $a + b = \frac{20 + 30}{2} \times 10 = 250$ bin TL
+- Paylaşılacak kazanç: $b = 150$ bin TL
+
+**(c)** Teklifi fabrika yapar ve üretim 0'dan 20'ye çıkar.
+
+- En düşük teklif: $c = \frac{1}{2} \times 20 \times 20 = 200$ bin TL
+- En yüksek teklif: $c + d = \frac{60 + 20}{2} \times 20 = 800$ bin TL
+- Paylaşılacak kazanç: $d = 600$ bin TL
+
+**(d)** Hak fabrikadaysa $200 > 150$ olduğu için anlaşma yapılmaz ve üretim 30'da kalır. Hak çiftlikteyse $200 < 600$ olduğu için anlaşma yapılır ve üretim 20 olur.
+:::
+
+**5. Filtre pazarlığa giriyor.** Ayda 400 bin TL'ye bir filtre sistemi kurulabiliyor. Filtreyle birlikte marjinal zarar $Q/900$'e düşüyor. (a) Filtre varken etkin üretim ve refah nedir? (b) Hak santrallerdeyse mahalleler "filtre takın ve üretimi bu miktara indirin" anlaşması için en az ve en çok ne kadar önerebilir? (c) Hak mahallelerdeyse filtre yine takılır mı?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** $9 - Q/100 = Q/900$ eşitliğinden $Q = 810$ bin kWh çıkar. Refah $\frac{1}{2} \times 9 \times 810 - 400 = 3645 - 400 = 3245$ bin TL'dir. Filtresiz en iyi sonuç 3037,5 idi. Filtre takmak daha iyidir.
+
+**(b)** Santrallerin kaybı, filtrenin parası ile vazgeçtikleri kWh'lerin toplamıdır: $400 + \frac{1}{2} \times 90 \times 0{,}9 = 440{,}5$ bin TL. En düşük teklif budur.
+
+Mahallelerin zararı 1350'den $\frac{1}{2} \times 810 \times 0{,}9 = 364{,}5$'e iner. En yüksek teklif $1350 - 364{,}5 = 985{,}5$ bin TL'dir. Paylaşılacak kazanç $985{,}5 - 440{,}5 = 545$ bin TL'dir ve üretimi kısmanın kazancından, yani 337,5'ten büyüktür.
+
+**(c)** Takılır. Bu kez santraller filtreyi kendi istekleriyle takar, çünkü filtre mahallelere ödemeleri gereken parayı azaltır. Üretim yine 810 olur. Pazarlık, yalnızca doğru miktarı değil, dumanı azaltmanın ucuz yolunu da bulur.
+:::
+
+**6. Masada unutulan haneler.** Belediye elektriğin fiyatını 4 TL'de sabitlemiş. Bu kez santraller pazarlıkta yalnızca *kendi* kârını düşünüyor. Hak santrallerde. (a) Santrallerin bir kWh'ten kârı $4 - MM(Q)$ ise pazarlık nerede durur? (b) Bu üretimde refah kaçtır? Hiç pazarlık olmamasıyla karşılaştırın. (c) Bu sonuç neyi gösteriyor? (Elektriğin, ona en çok değer verenlere gittiğini varsayın.)
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** Kâr $4 - 1 - Q/300 = 3 - Q/300$ TL'dir. Bunu marjinal zarara eşitleyelim: $3 - Q/300 = Q/300$. Buradan $Q = 450$ bin kWh çıkar.
+
+**(b)** Refah $W(Q) = K(Q) - Z(Q) = 9Q - \frac{Q^2}{200} - \frac{Q^2}{600} = 9Q - \frac{Q^2}{150}$'dir. $W(450) = 4050 - 1350 = 2700$ bin TL çıkar. Pazarlık olmasaydı $W(900) = 8100 - 5400 = 2700$ bin TL olurdu. İkisi **tam olarak aynıdır**.
+
+**(c)** Masadaki iki taraf da anlaşmadan kazançlı çıktı. Ama kazancın tamamı, masada olmayan hanelerin kaybından geldi: haneler 4 TL'den çok daha değerli olan elektriği bulamadı. Kasaba toplamda hiçbir şey kazanmadı. Pazarlığın sonucu, ancak etkilenen herkes masadaysa etkindir.
+:::
+
+**7. Yeni bir söylenti.** Kısım 4.7'deki örnekte mahalleler, santrallerin yeni bir alıcı bulduğunu duyuyor ve kaybın düşük olma olasılığını dörtte bire indiriyor. (a) Hangi teklifi yaparlar? (b) Santrallerin bu söylentiyi yayması için bir nedeni var mı? (c) Söylenti yalan olsa bile, etkinlik açısından iyi bir sonucu olabilir mi?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** Düşük teklif ortalama $0{,}25 \times 337{,}5 = 84{,}4$, yüksek teklif kesin 140,6 bin TL kazandırır. 450 bin TL önerirler.
+
+**(b)** Var. Kaybı gerçekte 253,1 olan santraller 450 alırsa $450 - 253{,}1 = 196{,}9$ bin TL kazanır. Düşük teklifte hiçbir şey kazanamazlardı.
+
+**(c)** Olabilir. 450 bin TL'lik teklif her durumda kabul edilir ve pazarlık hiç başarısız olmaz. Toplam kazanç kaybolmaz, yalnızca daha büyük kısmı santrallere gider. Ama mahalleler zamanla santrallerin sözlerine inanmamaya başlarsa sonraki pazarlıklar zorlaşır.
+:::
+
+**8. Çok daha zararlı duman.** Marjinal zarar $MZ = Q/50$ olsun. (a) $Q^*$'ı ve iki hak durumunda anlaşmanın kazancını bulun. (b) İşlem maliyeti ayda 2000 bin TL ise her iki durumda üretim ve refah ne olur? (c) Hakkı kime verirdiniz? Kısım 4.8'deki cevapla karşılaştırın.
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** $9 - Q/100 = Q/50$ eşitliğinden $Q^* = 300$ bin kWh çıkar. Bu üretimde refah $\frac{1}{2} \times 9 \times 300 = 1350$ bin TL'dir.
+
+Hak santrallerdeyken anlaşma olmazsa refah $4050 - \frac{1}{2} \times 900 \times 18 = 4050 - 8100 = -4050$ bin TL olur. Kazanç $1350 + 4050 = 5400$ bin TL'dir.
+
+Hak mahallelerdeyken anlaşma olmazsa refah sıfırdır. Kazanç 1350 bin TL'dir.
+
+**(b)** Hak santrallerdeyse $2000 < 5400$ olduğu için anlaşma yapılır. Üretim 300, refah $1350 - 2000 = -650$ bin TL olur. Hak mahallelerdeyse $2000 > 1350$ olduğu için anlaşma yapılmaz. Üretim 0, refah 0 olur.
+
+**(c)** Mahallelere. Üretim etkin olmaz, ama kasaba 2000 bin TL'lik masraftan kurtulur ve refah daha yüksek olur. Kısım 4.8'de cevap tersiydi, çünkü orada zarar küçüktü ve 900 en iyi üretime daha yakındı. Hakkı kime vermek gerektiği, zararın büyüklüğüne bağlıdır.
+:::
+
+**9. Beş imza.** Hak mahallelerde. Santraller 675 bin kWh için beş mahallenin de iznini almak zorunda. (a) Her mahalle, diğerlerinden habersiz 800 bin TL isterse ne olur? (b) Yasa "beş mahallenin üçü izin verirse yeterlidir ve hepsine zararı kadar ödenir" deseydi ne değişirdi? (c) Bu yasanın sakıncası nedir?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** Toplam istek $5 \times 800 = 4000$ bin TL'dir. Santraller en çok 3796,9 verebilir. Anlaşma olmaz ve 3037,5 bin TL'lik kazanç kaybolur. Oysa her mahallenin istediği tutar tek başına bakınca ulaşılabilir görünüyordu.
+
+**(b)** Tek bir mahalle artık işi durduramaz. Kimse son imza olmanın gücünü kullanamaz ve anlaşma kolaylaşır.
+
+**(c)** Zararı doğru ölçmek gerekir. Azınlıkta kalan iki mahalle, zararının düşük hesaplandığını düşünse bile dumana katlanmak zorunda kalır. Çoğunluk en az zarar gören üç mahalleyse, en çok zarar gören ikisi adına karar vermiş olur.
+:::
+
+### Düşünme
+
+**10. Bir körfezde pazarlık kurun.** Bir körfezde 6 fabrika, 40 balıkçı ve 60 bin sakin var. Fabrikaların atığı balığı azaltıyor ve denize girmeyi zorlaştırıyor. (a) Fabrikalar ile balıkçılar arasında pazarlık olabilir mi? Hangi koşullarda? (b) Aynı pazarlığa 60 bin sakini nasıl katarsınız? (c) Yalnızca balıkçılarla anlaşılırsa üretim etkin olur mu?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** Mümkündür. Taraflar azdır ve birbirini tanır. Balıkçıların bir kooperatifi varsa bedavacılık ve son imza sorunları küçülür. Atığın balığı ne kadar azalttığını iki tarafın da güvendiği biri ölçmelidir. Hakkın kimde olduğu da belli olmalıdır.
+
+**(b)** 60 bin kişi tek tek masaya oturamaz. Belediye onların adına oturabilir. Ama o zaman belediyenin sakinlerin zararını nasıl öğreneceği ve onları gerçekten temsil edip etmediği sorusu çıkar. Bu artık yalnızca bir pazarlık değil, kısmen bir siyasettir.
+
+**(c)** Olmaz. Balıkçılar yalnızca kendi zararlarını hesaba katar. Üretim azalır, ama Aşağı Mahalle'nin tek başına pazarlık ettiği örnekteki gibi etkin miktara kadar azalmaz.
+:::
+
+**11. Batan ada.** Deniz yükseldikçe toprağını kaybeden küçük bir ada ülkesi düşünün. Atmosfere karbon salma hakkının kimde olduğunu belirleyen bir kural olmasın. (a) Hak salım yapan ülkelerde sayılırsa ada ne önerebilir? (b) Hak adada sayılırsa ne olur? (c) Uluslararası iklim toplantılarında "kayıp ve zarar" için para istenmesini bu bölümün diliyle açıklayın.
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** Neredeyse hiçbir şey öneremez. Zararı bütün ülkesidir, ama geliri çok küçüktür. En yüksek teklifi zararı değil, ödeme gücü sınırlar. Üstelik yaptığı ödemeden bütün dünya yararlanır.
+
+**(b)** Salım yapan bütün ülkelerin adaya para ödemesi ya da salımı durdurması gerekir. Bu kez para ters yönde akar. Ama yaklaşık iki yüz ülkeyi buna zorlayacak bir mahkeme yoktur. Benzer durumda olan her ülke de izin isteyince son imza sorunu ortaya çıkar.
+
+**(c)** Kayıp ve zarar tartışması, büyük ölçüde hakkın kimde olduğu tartışmasıdır. Para isteyen ülkeler "zarar görmeme hakkı bizdeydi" demiş olur. Zengin ülkeler ise para vermeyi kabul etseler bile bunun bir tazminat sayılmasını istemez, çünkü o zaman hakkın karşı tarafta olduğunu kabul etmiş olurlar.
+:::
+
+## Kaynaklar {.unnumbered}
+
+1. Coase, R. H. (1960). The problem of social cost. *Journal of Law and Economics*, 3, 1–44. Şekerci ile doktor davası *Sturges v. Bridgman*'dır (1879).
+2. Myerson, R. B. ve Satterthwaite, M. A. (1983). Efficient mechanisms for bilateral trading. *Journal of Economic Theory*, 29(2), 265–281.
+3. Perrot-Maître, D. (2006). [The Vittel payments for ecosystem services: A "perfect" PES case?](https://core.ac.uk/download/75783414.pdf) IIED, Londra.
+4. American Electric Power (16 Nisan 2002). [Cheshire'daki arazilerin alınması hakkında basın açıklaması](https://www.aep.com/news/stories/view/469).
+5. Edie (2002). [US utility relocates local community following pollution incidents](https://www.edie.net/us-utility-relocates-local-community-following-pollution-incidents/).
+6. BirGün (23 Nisan 2015). [10 yıllık termik mücadelesini çiftçi kazandı](https://www.birgun.net/haber/10-yillik-termik-mucadelesini-ciftci-kazandi-77939).
+7. BirGün (11 Ocak 2010). [Termik santralden çiftçiye 110 bin tazminat](https://www.birgun.net/haber/termik-santralden-ciftciye-110-bin-tazminat-50408).
+8. Farnsworth, W. (1999). [Do parties to nuisance cases bargain after judgment? A glimpse inside the cathedral](https://chicagounbound.uchicago.edu/uclrev/vol66/iss2/2). *University of Chicago Law Review*, 66(2). Yalnızca özetinden yararlandık.
 
 ```{=html}
-<script src="../../js/ders.js"></script><script>Ders.coase("g")</script>
+<script src="../../js/grafik.js"></script><script src="../../js/coase.js"></script>
+<script>addEventListener("load",function(){["santral","kasaba","odeme","bilgi","masraf","bes"].forEach(function(k){Coase[k]("g-"+k)})})</script>
 ```
