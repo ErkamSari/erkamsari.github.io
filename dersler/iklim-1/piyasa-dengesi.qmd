@@ -1,171 +1,927 @@
 ---
-title: "Piyasa dengesi"
+title: "Piyasalar"
 subtitle: "Bölüm 1"
-description: "Piyasa ne zaman işini iyi yapar?"
+number-sections: true
+number-depth: 2
+body-classes: kitap bolum1
+description: "Fiyat nereden çıkar, kime ne kazandırır, ne zaman doğru miktarı bulur?"
 ---
 
-::: {.hedef}
-**Bu bölümün sonunda** talep ve arz eğrilerini fayda ve maliyet olarak okuyabilecek, dengeyi hesaplayabilecek, refahı üçgenlerle ölçebileceksiniz.
+## Bir elektrik faturası {#sec-giris}
+
+Elektrik faturası yüksek geliyor. Devlet fiyatı düşürse herkes kazanmaz mı?
+
+İlk cevap "evet"tir. Daha az öderiz, daha rahat kullanırız. Ama bu cevap bir soruyu atlar: ucuzlayan elektriği kim üretecek? Fiyat yalnızca bizim ödediğimiz para değildir, aynı zamanda santralin çalışma sebebidir. Bölümün sonunda bu soruya sayılarla cevap vereceğiz. Cevap ilk bakışta göründüğü gibi çıkmayacak.
+
+Bölüm boyunca küçük bir kasabanın elektrik piyasasını kuracağız. Önce tek bir haneye bakacağız, sonra tek bir santrale. Ardından hepsini toplayıp fiyatın nereden çıktığını göreceğiz. En sonda Türkiye'nin gerçek toptan elektrik piyasasına gidip kurduğumuz modelin orada ne kadar işe yaradığını sınayacağız.
+
+**Sayılar nereden geliyor?** 2026 sonunda bir evin ödediği fiyat, vergiler dahil, günde ortalama 8 kWh'e kadar 3,24 TL, bunun üstünde 4,86 TL'dir [1]. Ortalama bir hane ayda 190–200 kWh tüketir [2]. Bu yüzden kasabamızda fiyat 4 TL civarında, hanelerin tüketimi de 90 ile 270 kWh arasında olacak. Eğrilerin eğimleri ise gerçek ölçüm değildir. Hesabı elle yapabilelim diye biz seçtik.
+
+::: {.sezgi}
+**kWh nedir?** Kilovatsaat, elektriğin "kilosudur". 1000 vatlık bir ütü bir saat açık kalırsa 1 kWh harcar. 10 vatlık bir LED ampul aynı 1 kWh ile yüz saat yanar.
 :::
 
-Çimento pahalı. Devlet fiyatı düşürse herkes için daha iyi olmaz mı?
+::: {.not}
+**Bir uyarı.** Türkiye'de evlerin elektrik fiyatını piyasa değil, EPDK'nın tarifesi belirler. Kasabamızda ise fiyat serbest. Önce serbest piyasanın ne yapacağını bilmemiz gerekir. Bir müdahalenin neyi değiştirdiğini ancak ondan sonra söyleyebiliriz.
+:::
 
-İlk cevap genellikle "evet"tir, çünkü ucuz mal alıcının işine gelir. Ama ucuz fiyata kim satacak? Bu bölümde bu cevabın neden eksik olduğunu göreceğiz. Bunun için önce iki eğriyi doğru okumayı öğrenmemiz gerekiyor.
+## Bireysel talep {#sec-talep}
 
-## Talep: bir birim daha ne kadar eder?
+### Fonksiyon
 
-$Q$, üretilen ve tüketilen çimento miktarı olsun. $TF(Q)$, alıcıların $Q$ birimden elde ettiği toplam fayda olsun. TL ile ölçüyoruz.
+Kasabada $n$ hane türü olsun. Onları $i = 1, 2, \dots, n$ ile numaralandıralım. $p$ elektriğin fiyatı, $q_i^d$ ise $i$ numaralı hanenin almak istediği miktar olsun. Tek bir kişiye ya da firmaya ait miktarları **küçük harfle** yazacağız. Büyük harfleri piyasa toplamlarına saklıyoruz.
 
 ::: {.tanim}
-**Tanım: Marjinal fayda ($MF$).** Bir birim daha tüketmenin toplam faydaya eklediği miktardır. Toplam faydanın türevidir: $MF = dTF/dQ$.
+**Tanım 1.1 (Bireysel talep).** Diğer her şey aynı kalırken, $i$ numaralı hanenin her fiyatta satın almak istediği miktarı veren fonksiyondur:
+$$q_i^d(p) = a_i - b_i\,p, \qquad a_i > 0,\; b_i > 0 \tag{1.1}$$
 :::
 
-Örneğimizde toplam fayda şöyle olsun:
+Fonksiyonda dört harf var. Hiçbirini anlamadan geçmeyelim.
 
-$$TF = 100Q - \frac{1}{2}Q^2$$
+- **$p$, fiyat.** Hanenin seçmediği, karşısında bulduğu sayıdır. Birimi TL/kWh.
+- **$q_i^d$, miktar.** Hanenin seçtiği sayıdır. Birimi kWh/ay. Üstteki $d$ harfi talebi (*demand*) gösterir.
+- **$a_i$, bedava olsaydı.** $p = 0$ koyarsak $q_i^d = a_i$ kalır. Elektrik bedava olsaydı bu hane ayda $a_i$ kWh kullanırdı. Sonsuz kullanmazdı, çünkü evde fişe takılacak şey sınırlıdır.
+- **$b_i$, fiyata duyarlılık.** Fiyat 1 TL artınca hane $b_i$ kWh daha az alır. Öndeki eksi işareti "fiyat artınca miktar azalır" demektir.
 
-Türevini alalım:
+::: {.sezgi}
+**Neden aşağı eğimli?** Elektrik pahalanınca buzdolabının fişini çekmezsiniz. Önce boş odanın ışığını kapatır, sonra kurutma makinesini daha az çalıştırırsınız. Yani en az işinize yarayan kullanımdan vazgeçersiniz. Fiyat her arttığında bir sonraki "o kadar da gerekli olmayan" kullanım listeden düşer. Talep eğrisi bu listenin grafiğidir.
+:::
 
-$$MF = 100 - Q$$ {#eq-mf}
+### Örnek: üç kişilik aile
 
-Bunu okuyalım. İlk birim yaklaşık 100 TL eder. Kırkıncı birim $100 - 40 = 60$ TL eder. İhtiyacın en acil olanı önce karşılandığı için her yeni birim bir öncekinden daha az değerlidir.
+Üç kişilik ailenin talebi şöyle olsun:
 
-Alıcı, bir birimi ancak ona verdiği değer fiyattan yüksekse alır. Fiyat $P$ ise $MF = P$ olana kadar almaya devam eder. Bu yüzden **talep eğrisi, marjinal fayda eğrisidir**.
+$$q_3^d = 300 - 30p \tag{1.2}$$
 
-## Arz: bir birim daha kaça mal olur?
+Birimleriyle okuyalım. 300'ün birimi kWh'tir: elektrik bedava olsa aile ayda 300 kWh kullanır. 30'un birimi "TL/kWh başına kWh"tir: fiyat 1 TL artınca aile 30 kWh kısar.
 
-$TM(Q)$, $Q$ birim üretmenin toplam maliyeti olsun.
+Fiyat 4 TL ise:
+
+$$q_3^d = 300 - 30 \times 4$$
+
+$$q_3^d = 300 - 120$$
+
+$$q_3^d = 180 \text{ kWh}$$
+
+Aylık fatura, fiyat ile miktarın çarpımıdır:
+
+$$4\,\frac{\text{TL}}{\text{kWh}} \times 180\,\text{kWh} = 720\,\text{TL}$$
+
+kWh'ler sadeleşti, geriye TL kaldı. Birimler işi bizim yerimize kontrol eder: sonucu TL çıkmayan bir fatura hesabı yanlıştır.
+
+Aile elektrikten hangi fiyatta tamamen vazgeçer? Miktarı sıfıra eşitleyelim:
+
+$$0 = 300 - 30\bar p$$
+
+$$30\bar p = 300$$
+
+$$\bar p = 10\ \text{TL/kWh}$$
 
 ::: {.tanim}
-**Tanım: Marjinal maliyet ($MM$).** Bir birim daha üretmenin toplam maliyete eklediği miktardır: $MM = dTM/dQ$.
+**Tanım 1.2 (Vazgeçme fiyatı).** Talebin sıfıra indiği fiyattır: $\bar p_i = a_i / b_i$.
 :::
 
-$$TM = 20Q + \frac{1}{2}Q^2$$
+### Beş hane
 
-$$MM = 20 + Q$$ {#eq-mm}
+Kasabada beş tür hane var. Hepsi 10 TL'de vazgeçiyor, ama büyük evin kısacak daha çok şeyi olduğu için fiyata verdiği tepki de daha büyük.
 
-Satıcı, fiyat son birimin maliyetini karşıladığı sürece üretir. Yani $P = MM$ olana kadar. Rekabetçi bir piyasada **arz eğrisi, marjinal maliyet eğrisidir**.
+| $i$ | Hane | Talep (kWh/ay) | $p = 4$ iken $q_i^d$ | Fatura (TL) |
+|:-:|:--|:--|--:|--:|
+| 1 | Öğrenci evi | $q_1^d = 150 - 15p$ | 90 | 360 |
+| 2 | Emekli çift | $q_2^d = 250 - 25p$ | 150 | 600 |
+| 3 | Üç kişilik aile | $q_3^d = 300 - 30p$ | 180 | 720 |
+| 4 | Dört kişilik aile | $q_4^d = 350 - 35p$ | 210 | 840 |
+| 5 | Klimalı büyük ev | $q_5^d = 450 - 45p$ | 270 | 1080 |
 
-## Denge
-
-Dengede alıcıların istediği miktar, satıcıların sunduğu miktara eşittir. Bu noktada $MF = MM$ olur:
-
-$$100 - Q = 20 + Q$$
-
-$$80 = 2Q$$
-
-$$Q = 40$$
-
-Fiyatı bulmak için $Q = 40$ değerini @eq-mf içine koyalım:
-
-$$P = 100 - 40 = 60$$
-
-::: {.sonuc}
-**Genel çözüm.** Talep $P = a - bQ$, arz $P = c + dQ$ ise
-$$Q = \frac{a - c}{b + d}$$
-Örneğimizde $a = 100$, $c = 20$, $b = d = 1$.
-:::
-
-## Refahı ölçmek
-
-::: {.tanim}
-**Tüketici rantı ($TR$).** Alıcıların mala verdiği değer ile ödedikleri fiyat arasındaki farkın toplamı.
-
-**Üretici rantı ($ÜR$).** Satıcıların eline geçen fiyat ile marjinal maliyet arasındaki farkın toplamı.
-
-**Toplam refah ($W$).** İkisinin toplamı: $W = TR + ÜR$.
-:::
-
-Dengede ikisi de tabanı 40, yüksekliği 40 olan birer üçgendir:
-
-$$TR = \frac{1}{2} \times 40 \times (100 - 60) = 800$$
-
-$$ÜR = \frac{1}{2} \times 40 \times (60 - 20) = 800$$
-
-$$W = 800 + 800 = 1600$$
-
-Daha yüksek bir $W$ mümkün mü? Kırk birimden azında $MF > MM$ olur: bir birim daha üretmek maliyetinden fazla değer yaratır. Kırk birimden fazlasında $MM > MF$ olur: son birim ettiğinden pahalıya mal olur. En iyisi tam 40 birimdir.
-
-## Fiyatı düşürürsek ne olur?
-
-Baştaki soruya dönelim. Devlet fiyatı 40 TL'de sabitlesin.
+: Tablo 1.1. Beş hane türünün talebi.
 
 ::: {.sekil}
 ```{=html}
-<div class="lab" id="g"></div>
+<div id="g-talep"></div>
 ```
-**Şekil 1.1.** Fiyatı değiştirin. Kırmızı alan, yapılmayan alışverişler yüzünden kaybedilen refahtır.
+**Şekil 1.1.** Yuvarlak tutamağı yukarı aşağı sürükleyin. Taralı alan faturadır. "Kendin kur" ile $a$ ve $b$ değerlerini kendiniz seçin: hangisi eğriyi kaydırıyor, hangisi yatırıyor?
 :::
 
-Alıcılar $100 - 40 = 60$ birim ister. Satıcılar yalnızca $40 - 20 = 20$ birim sunar. Piyasada 20 birim vardır, 40 birim kıtlık oluşur.
-
-Refah kaybı, 20 ile 40 arasındaki üretilmeyen birimlerdir. Üçgenin yüksekliği $Q = 20$ noktasında $MF - MM = 80 - 40 = 40$ TL'dir:
-
-$$\text{Kayıp} = \frac{1}{2} \times (40 - 20) \times 40 = 400$$
-
-Çimento bulabilen alıcı kazanır. Bulamayan alıcı ve satıcı kaybeder. Kaybedilen, kazanılandan 400 TL fazladır. Üstelik bu en iyimser hesaptır: 20 birimin ona en çok değer verenlere gittiğini varsaydık.
+::: {.not}
+**Fiyat neden dikey eksende?** Fonksiyonda miktarı fiyat belirliyor. Matematikte belirleyen değişken yatay eksene konur. İktisatçılar ise Alfred Marshall'dan beri fiyatı dikey eksene koyar. Bu bir hata değil, alışkanlıktır. Üstelik işimize yarayacak: [1.7](#sec-ters)'de fonksiyonu tersine çevirdiğimizde eksenler yerli yerine oturacak.
+:::
 
 ::: {.hata}
-**Sık yapılan hata.** "Denge etkindir" demek "denge adildir" demek değildir. Etkinlik pastanın büyüklüğüyle ilgilidir, nasıl bölündüğüyle değil.
+**Sık yapılan hata: eğri üzerinde hareket ile eğrinin kayması.** Fiyat değişirse hane *aynı eğri üzerinde* başka bir noktaya geçer. Fiyat dışında bir şey değişirse, örneğin aile klima alırsa, *eğrinin kendisi* kayar: aynı fiyatta artık daha çok elektrik ister.
 :::
 
-## Bu sonuç neye dayanıyor?
+## Bireysel arz {#sec-arz}
 
-Piyasanın en iyi miktarı bulması dört koşula bağlıdır:
+### Fonksiyon
 
-1. Alıcılar ve satıcılar fiyatı tek başına belirleyemez (rekabet).
-2. Herkes ne alıp sattığını bilir (bilgi).
-3. Malı kullanan bedelini öder, ödemeyen kullanamaz.
-4. Üretimin bütün maliyeti fiyatın içindedir.
+Şimdi karşı tarafa geçelim. Kasabaya elektrik satan $m$ santral olsun. Onları $j = 1, 2, \dots, m$ ile numaralandıralım.
 
-Çimento fabrikası nehri kirletiyorsa dördüncü koşul bozulur. Temiz hava söz konusuysa üçüncü koşul bozulur. Bu dersin geri kalanı, bu iki koşulun bozulduğu durumlarla ilgilidir.
+::: {.tanim}
+**Tanım 1.3 (Bireysel arz).** Diğer her şey aynı kalırken, $j$ numaralı firmanın her fiyatta satmak istediği miktarı veren fonksiyondur:
+$$q_j^s(p) = c_j + d_j\,p, \qquad c_j < 0,\; d_j > 0 \tag{1.3}$$
+Fonksiyon, $q_j^s$ negatif çıkmadığı sürece geçerlidir. Negatif çıkıyorsa firma üretmez: $q_j^s = 0$.
+:::
 
-## Özet
+- **$q_j^s$, miktar.** Üstteki $s$ harfi arzı (*supply*) gösterir.
+- **$d_j$, fiyata duyarlılık.** Fiyat 1 TL artınca santral $d_j$ birim daha fazla satar. İşareti artıdır: satıcı için yüksek fiyat iyi haberdir.
+- **$c_j$, neden negatif?** Santral eksi miktarda elektrik üretemez. $c_j$ tek başına bir üretim miktarı değildir. İşi, eğrinin sıfırdan değil, daha yukarıdaki bir fiyattan başlamasını sağlamaktır.
 
-- Talep eğrisi marjinal faydayı, arz eğrisi marjinal maliyeti gösterir.
-- Denge $MF = MM$ noktasındadır ve toplam refahı en yüksek yapar.
-- Dengeden uzaklaşmanın bedeli bir üçgenin alanıdır.
-- Bu sonuç, maliyetin ve faydanın tamamı fiyata yansıdığında geçerlidir.
+O başlangıç fiyatını bulalım:
 
-## Sorular
+$$0 = c_j + d_j\,\underline{p}$$
 
-**1.** Çimentoya talep artıyor ve $P = 120 - Q$ oluyor. Arz değişmiyor. Yeni denge miktarı ve fiyatı nedir?
+$$\underline{p}_j = -\frac{c_j}{d_j} \tag{1.4}$$
+
+$c_j$ negatif olduğu için $\underline{p}_j$ pozitiftir. Buna **başlama fiyatı** diyelim. Fiyat bunun altındaysa santral hiç çalışmaz.
+
+::: {.sezgi}
+**Neden yukarı eğimli?** Bir santral önce en verimli türbinini çalıştırır. Daha çok üretmek için eskisini de devreye sokar, sonra fazla mesai öder. Her ek kWh bir öncekinden pahalıya gelir. O pahalı kWh'leri ancak fiyat yeterince yüksekse üretir. Arz eğrisi "hangi fiyat hangi kWh'i uyandırır?" sorusunun cevabıdır.
+:::
+
+### Örnek: üçüncü santral
+
+Üçüncü santralin arzı, miktar bin kWh olarak:
+
+$$q_3^s = -60 + 60p \tag{1.5}$$
+
+Başlama fiyatı $60/60 = 1$ TL'dir. Fiyat 4 TL ise:
+
+$$q_3^s = -60 + 60 \times 4$$
+
+$$q_3^s = -60 + 240$$
+
+$$q_3^s = 180 \text{ bin kWh}$$
+
+Beş santralin hepsi 1 TL'de çalışmaya başlıyor. Farkları büyüklüklerinde.
+
+| $j$ | Arz (bin kWh/ay) | $p = 4$ iken $q_j^s$ | Gelir (bin TL) |
+|:-:|:--|--:|--:|
+| 1 | $q_1^s = -20 + 20p$ | 60 | 240 |
+| 2 | $q_2^s = -40 + 40p$ | 120 | 480 |
+| 3 | $q_3^s = -60 + 60p$ | 180 | 720 |
+| 4 | $q_4^s = -80 + 80p$ | 240 | 960 |
+| 5 | $q_5^s = -100 + 100p$ | 300 | 1200 |
+
+: Tablo 1.2. Beş santralin arzı.
+
+::: {.sekil}
+```{=html}
+<div id="g-arz"></div>
+```
+**Şekil 1.2.** Fiyatı 1 TL'nin altına indirin. Santralin eğrisi neden dikey eksene yapışıyor?
+:::
+
+## Bireylerden piyasaya {#sec-toplam}
+
+### Neyi topluyoruz?
+
+Kasabanın toplam talebini bulmak için şu soruyu sorarız: *herkes aynı fiyatı görüyorsa, hepsi birlikte ne kadar ister?* Fiyat herkes için ortaktır, miktar kişiye özeldir. Bu yüzden fiyatı sabit tutar, miktarları toplarız. Grafikte miktar yatay eksende olduğu için buna **yatay toplama** denir.
+
+::: {.tanim}
+**Tanım 1.4 (Piyasa talebi ve piyasa arzı).** Her $P$ fiyatında bireysel miktarların toplamıdır:
+$$Q^d(P) = \sum_{i=1}^{n} q_i^d(P), \qquad Q^s(P) = \sum_{j=1}^{m} q_j^s(P) \tag{1.6}$$
+:::
+
+$\sum$ işareti "hepsini topla" demektir. $Q$ ve $P$ artık **büyük harf**, çünkü bütün piyasadan söz ediyoruz.
+
+::: {.onerme}
+**Önerme 1.1.** Bütün haneler pozitif miktarda alıyorsa piyasa talebi de doğrusaldır. Sabiti bireysel sabitlerin, eğimi bireysel eğimlerin toplamıdır:
+$$Q^d = A - BP, \qquad A = \sum_{i=1}^n a_i,\quad B = \sum_{i=1}^n b_i \tag{1.7}$$
+:::
+
+::: {.ispat}
+*İspat.* Bireysel talepleri alt alta toplayalım:
+$$Q^d = (a_1 - b_1P) + (a_2 - b_2P) + \dots + (a_n - b_nP)$$
+Sabitleri bir araya, $P$'li terimleri bir araya getirelim:
+$$Q^d = (a_1 + a_2 + \dots + a_n) - (b_1 + b_2 + \dots + b_n)\,P$$
+Birinci parantez $A$, ikincisi $B$'dir. Aynı $P$ her terimde olduğu için ortak paranteze alabildik. Fiyat kişiden kişiye değişseydi bu adımı atamazdık.
+:::
+
+### Kasabanın talebi
+
+Her hane türünden bin tane olsun. Beş bin haneli bir kasaba. Bin tane öğrenci evi $1000 \times (150 - 15P)$ kWh, yani $150 - 15P$ **bin** kWh ister. Birimi "bin kWh" yaparsak denklemler hiç değişmez:
+
+$$A = 150 + 250 + 300 + 350 + 450 = 1500$$
+
+$$B = 15 + 25 + 30 + 35 + 45 = 150$$
+
+$$\boxed{Q^d = 1500 - 150P} \tag{1.8}$$
+
+Arz için aynısını yapalım. Bu kez sabitlerin toplamına $C$, eğimlerin toplamına $D$ diyoruz:
+
+$$C = -20 - 40 - 60 - 80 - 100 = -300$$
+
+$$D = 20 + 40 + 60 + 80 + 100 = 300$$
+
+$$\boxed{Q^s = -300 + 300P} \tag{1.9}$$
+
+::: {.sekil}
+```{=html}
+<div id="g-toplama"></div>
+```
+**Şekil 1.3.** Fiyat çizgisini sürükleyin. Üstteki beş renkli çubuk, alttaki büyük grafikte uç uca ekleniyor. Piyasa eğrisi, bu çubukların bittiği noktaların izidir.
+:::
+
+::: {.sezgi}
+**Piyasa eğrisi neden daha yatık?** Fiyat 1 TL artınca bir öğrenci evi 15 kWh kısar. Ama aynı zammı beş bin hane birden görür ve kasaba 150 bin kWh kısar. Kimse tek başına çok tepki vermedi. Tepki verenlerin sayısı çoktu.
+:::
+
+### Herkes aynı fiyatta vazgeçmiyorsa
+
+Önerme 1.1'deki "bütün haneler pozitif miktarda alıyorsa" koşulu önemlidir. İki hane düşünelim:
+
+$$q_1 = 150 - 15p \quad (\bar p_1 = 10), \qquad q_2 = 240 - 40p \quad (\bar p_2 = 6)$$
+
+Fiyat 8 TL olsun. Formülleri düşünmeden toplarsak:
+
+$$Q = 390 - 55 \times 8 = -50$$
+
+Eksi elli kWh. Hata nerede? İkinci hane 6 TL'de vazgeçmişti. 8 TL'de onun talebi $240 - 320 = -80$ değil, sıfırdır. Doğru toplam yalnızca birinci hanedir: $150 - 120 = 30$ kWh.
+
+Doğru piyasa talebi iki parçalıdır:
+
+$$Q^d(P) = \begin{cases} 150 - 15P, & 6 \le P < 10 \\ 390 - 55P, & 0 \le P < 6 \end{cases} \tag{1.10}$$
+
+Fiyat 6 TL'nin altına inince piyasaya yeni bir alıcı girer ve eğri orada **kırılır**. Gerçek piyasalarda binlerce alıcı farklı fiyatlarda girer. Kırıklar o kadar sıklaşır ki eğri gözümüze düzgün görünür.
+
+## Denge {#sec-denge}
+
+Artık elimizde iki eğri var. Alıcılar ucuz ister, satıcılar pahalı. Hangi fiyat ikisini de tutar?
+
+::: {.tanim}
+**Tanım 1.5 (Piyasa dengesi).** İstenen miktarın sunulan miktara eşit olduğu $(Q^*, P^*)$ çiftidir:
+$$Q^d(P^*) = Q^s(P^*) = Q^* \tag{1.11}$$
+:::
+
+Kasabamız için:
+
+$$1500 - 150P = -300 + 300P$$
+
+$P$'li terimleri sağa, sayıları sola toplayalım:
+
+$$1500 + 300 = 300P + 150P$$
+
+$$1800 = 450P$$
+
+$$P^* = 4\ \text{TL/kWh}$$
+
+Miktarı bulmak için $P^* = 4$ değerini (1.8)'e koyalım:
+
+$$Q^* = 1500 - 150 \times 4 = 900 \text{ bin kWh}$$
+
+Kontrol için (1.9)'a da koyalım: $-300 + 300 \times 4 = 900$. İki taraf aynı sayıyı veriyor.
+
+::: {.onerme}
+**Önerme 1.2.** $Q^d = A - BP$ ve $Q^s = C + DP$ ise, $A > C$ ve $AD + BC > 0$ iken pozitif ve tek bir denge vardır:
+$$P^* = \frac{A - C}{B + D}, \qquad Q^* = \frac{AD + BC}{B + D} \tag{1.12}$$
+:::
+
+::: {.ispat}
+*İspat.* Denge koşulunu yazalım: $A - BP = C + DP$. Buradan $A - C = (B + D)P$ ve $P^* = (A - C)/(B + D)$ çıkar. Talepte yerine koyalım:
+$$Q^* = A - B\,\frac{A - C}{B + D} = \frac{A(B + D) - B(A - C)}{B + D} = \frac{AD + BC}{B + D}$$
+Talep azalan, arz artan bir doğru olduğu için en fazla bir kez kesişirler.
+:::
+
+::: {.sezgi}
+**Formül ne diyor?** Payda, iki tarafın fiyata toplam duyarlılığıdır. Herkes fiyata çok tepki veriyorsa küçük bir fiyat hareketi dengeyi kurmaya yeter. Pay ise fiyat sıfırken istenen ile sunulan arasındaki açıktır. Denge fiyatı şu sorunun cevabıdır: *bu açığı kapatmak için fiyat kaç TL yükselmeli?*
+:::
+
+### Fiyatı kim buluyor?
+
+Kimse. Fiyat 2,5 TL olsaydı haneler 1125 bin kWh ister, santraller 450 bin kWh satardı. Elektriksiz kalanlar biraz fazlasını önerirdi ve fiyat yükselirdi. Fiyat 6 TL olsaydı santraller elde kalan elektriği satabilmek için indirim yapardı.
+
+::: {.sekil}
+```{=html}
+<div id="g-denge"></div>
+```
+**Şekil 1.4.** Fiyatı istediğiniz yere çekin, sonra "Fiyatı serbest bırak" düğmesine basın. Nereden başlarsanız başlayın aynı noktaya varırsınız.
+:::
+
+::: {.sezgi}
+**Denge ne demek?** "Herkes mutlu" demek değildir. "Kimsenin davranışını değiştirmek için sebebi yok" demektir. 4 TL'yi pahalı bulan bir öğrenci hâlâ olabilir. Ama 4 TL'den almak isteyen herkes alıyor, satmak isteyen herkes satıyordur.
+:::
+
+## Kim ne kazanıyor? {#sec-rant}
+
+### Bir hanenin rantı
+
+Üç kişilik aile 180 kWh alıyor ve 720 TL ödüyor. Bu alışverişten kazançlı mı? Ödediğini biliyoruz. Bilmemiz gereken, *en çok ne kadar ödemeye razı olduğu*.
+
+Bunu talep fonksiyonu zaten söylüyor. Aile fiyat 9 TL iken $300 - 270 = 30$ kWh alıyordu. Demek ki ilk 30 kWh'in her biri onun için en az 9 TL ediyor. Fiyat 8 TL olunca 60 kWh alıyor. Demek ki ikinci 30 kWh'in her biri en az 8 TL ediyor.
+
+| 30 kWh'lik dilim | Örnek kullanım | kWh başına en az değeri | Ödenen | Kazanç |
+|:--|:--|--:|--:|--:|
+| 1. | Buzdolabı | 9 TL | 4 TL | $5 \times 30 = 150$ |
+| 2. | Lamba, telefon | 8 TL | 4 TL | $4 \times 30 = 120$ |
+| 3. | Çamaşır makinesi | 7 TL | 4 TL | $3 \times 30 = 90$ |
+| 4. | Televizyon, bilgisayar | 6 TL | 4 TL | $2 \times 30 = 60$ |
+| 5. | Fırın, ütü | 5 TL | 4 TL | $1 \times 30 = 30$ |
+| 6. | Kurutma makinesi | 4 TL | 4 TL | $0$ |
+| | | | **Toplam** | **450 TL** |
+
+: Tablo 1.3. Üç kişilik ailenin kazancı, dilim dilim. Kullanımlar temsilidir.
+
+450 TL gerçeğin biraz altındadır, çünkü her dilimin değerini *son* kWh'ine göre yazdık. Dilimleri inceltirsek hesap keskinleşir. Dilim sonsuz inceldiğinde basamaklar kaybolur ve geriye bir üçgen kalır.
+
+::: {.sekil}
+```{=html}
+<div id="g-rant"></div>
+```
+**Şekil 1.5.** Dilim genişliğini 60 kWh'ten 1 kWh'e indirin. Dilimlerin toplamı üçgenin alanına yaklaşır. Türev ve integral hesabının bütün fikri bu şekildedir.
+:::
+
+::: {.tanim}
+**Tanım 1.6 (Tüketici rantı).** Hanenin aldığı birimler için ödemeye razı olduğu en yüksek tutar ile gerçekten ödediği tutar arasındaki farktır. Doğrusal talepte, talep eğrisinin altında ve fiyatın üstünde kalan üçgenin alanıdır:
+$$tr_i = \frac{1}{2}\, q_i\,(\bar p_i - p) \tag{1.13}$$
+:::
+
+Üç kişilik aile için:
+
+$$tr_3 = \frac{1}{2} \times 180 \times (10 - 4)$$
+
+$$tr_3 = \frac{1}{2} \times 180 \times 6 = 540 \text{ TL}$$
+
+::: {.sezgi}
+**Bir alan nasıl para olur?** Üçgenin tabanı kWh, yüksekliği TL/kWh. Çarpınca kWh sadeleşir, TL kalır. 540 TL ailenin cebine giren para değildir. "Bu elektriği benden almamak için bana en az kaç lira vermeniz gerekirdi?" sorusunun cevabıdır.
+:::
+
+::: {.not}
+**İntegralle.** İntegral, sonsuz ince dilimlerin toplamıdır. Fiyat ekseni boyunca toplarsak:
+$$tr_3 = \int_{4}^{10} (300 - 30p)\,dp = \Big[300p - 15p^2\Big]_4^{10} = 1500 - 960 = 540$$
+Bu dersteki bütün alanlar üçgen ya da yamuk. İntegral bilmeyen okur da her sonucu taban çarpı yükseklik ile bulabilir.
+:::
+
+### Bir santralin rantı
+
+Satıcının kazancı aynı fikrin öbür yüzüdür. Üçüncü santral ilk kWh'ini 1 TL'ye satmaya razıydı ama 4 TL aldı.
+
+::: {.tanim}
+**Tanım 1.7 (Üretici rantı).** Firmanın eline geçen tutar ile sattığı birimler için razı olduğu en düşük tutar arasındaki farktır:
+$$\textit{ür}_j = \frac{1}{2}\, q_j\,(p - \underline{p}_j) \tag{1.14}$$
+:::
+
+$$\textit{ür}_3 = \frac{1}{2} \times 180 \times (4 - 1) = 270 \text{ bin TL}$$
+
+::: {.hata}
+**Sık yapılan hata: üretici rantı kâr değildir.** Santralin inşaatı için ödenen kredi, tek kWh üretilmese de ödenir. Üretici rantı bu **sabit maliyeti** düşmez. Kâr, üretici rantından sabit maliyet çıkarılarak bulunur.
+:::
+
+### Toplam rantlar
+
+Bireysel rantları toplayabiliriz, çünkü hepsinin birimi TL'dir.
+
+| | 1 | 2 | 3 | 4 | 5 | Toplam (bin TL) |
+|:--|--:|--:|--:|--:|--:|--:|
+| Tüketici rantı (bin hane) | 270 | 450 | 540 | 630 | 810 | **2700** |
+| Üretici rantı | 90 | 180 | 270 | 360 | 450 | **1350** |
+
+: Tablo 1.4. Dengede rantlar. Bir hanenin 540 TL'si, bin hane için 540 bin TL eder.
+
+Aynı sayılara piyasa eğrilerinden tek adımda ulaşırız:
+
+$$TR = \frac{1}{2} \times 900 \times (10 - 4) = 2700$$
+
+$$\textit{ÜR} = \frac{1}{2} \times 900 \times (4 - 1) = 1350$$
+
+::: {.tanim}
+**Tanım 1.8 (Toplam refah).** İki rantın toplamıdır:
+$$W = TR + \textit{ÜR} \tag{1.15}$$
+:::
+
+$$W = 2700 + 1350 = 4050 \text{ bin TL}$$
+
+Bu kasabada elektrik piyasası olduğu için her ay 4 milyon 50 bin TL'lik değer ortaya çıkıyor. Üçte ikisi hanelere, üçte biri santrallere gidiyor.
+
+::: {.sezgi}
+**Pay neden eşit değil?** Fiyata daha az duyarlı olan taraf daha çok rant alır. Hanelerin duyarlılığı 150, santrallerin 300. Haneler elektriksiz yapamadığı için onu yüksek fiyatlardan da almaya razıydı. Razı olduğu fiyat ile ödediği fiyat arasındaki fark bu yüzden büyüktür. Oran tam olarak tersine döner: 300'e 150, yani 2'ye 1.
+:::
+
+## Fonksiyonu tersine çevirmek {#sec-ters}
+
+### İki soru, tek eğri
+
+Buraya kadar hep şunu sorduk: *fiyat bu ise kaç birim?* Rantı hesaplarken fark etmeden soruyu ters çevirdik: *bu birim kaç lira eder?* Bu ikinci soruya cevap veren fonksiyona **ters fonksiyon** denir.
+
+Üç kişilik ailenin talebinden başlayalım ve $p$'yi yalnız bırakalım:
+
+$$q = 300 - 30p$$
+
+$$30p = 300 - q$$
+
+$$p = 10 - \frac{q}{30} \tag{1.16}$$
+
+::: {.sekil}
+```{=html}
+<div id="g-ters"></div>
+```
+**Şekil 1.6.** "Ekseni çevir" düğmesine basın. Doğru aynı doğru, nokta aynı nokta. Değişen yalnızca sorudur.
+:::
+
+Eski katsayı $b = 30$ şimdi $1/30$ oldu. İkisini birimleriyle okuyalım:
+
+- $q = 300 - 30p$: fiyat **1 TL artınca** aile **30 kWh** azaltır.
+- $p = 10 - q/30$: aile **1 kWh daha alınca**, son kWh'in değeri **1/30 TL**, yani yaklaşık 3 kuruş düşer.
+
+### Marjinal fayda
+
+$tf_i(q)$, hanenin $q$ kWh'ten elde ettiği toplam faydayı TL olarak göstersin.
+
+::: {.tanim}
+**Tanım 1.9 (Marjinal fayda).** Bir birim daha tüketmenin toplam faydaya eklediği miktardır. Toplam faydanın türevidir:
+$$mf_i(q) = \frac{d\,tf_i(q)}{dq} \tag{1.17}$$
+:::
+
+"Marjinal" sözcüğü "sondaki, kenardaki" demektir. Bütün elektriğin değil, *bir sonraki* kWh'in ne ettiğini sorar.
+
+::: {.onerme}
+**Önerme 1.3.** Faydası $tf_i(q)$, marjinal faydası azalan bir hane, $p$ fiyatında $mf_i(q) = p$ olana kadar alır. Bu yüzden ters talep eğrisi, marjinal fayda eğrisidir.
+:::
+
+::: {.ispat}
+*İspat.* Hanenin net kazancı, fayda eksi ödemedir:
+$$g(q) = tf_i(q) - p\,q$$
+Hane bu kazancı en yüksek yapan $q$'yu seçer. En yüksek noktada eğim sıfırdır. Türevini alıp sıfıra eşitleyelim:
+$$g'(q) = tf_i'(q) - p = 0 \quad\Rightarrow\quad mf_i(q) = p$$
+Bunun en düşük değil, en yüksek nokta olduğunu ikinci türev söyler: marjinal fayda azaldığı için $g''(q) = mf_i'(q) < 0$. Her $p$ için bu koşulu sağlayan $q$, tam olarak hanenin o fiyattaki talebidir.
+:::
+
+::: {.sezgi}
+**Türevsiz söyleyelim.** Bir sonraki kWh size 7 TL'lik iş görecek, fiyatı 4 TL. Alın, 3 TL kazandınız. Bir sonraki 6 TL'lik iş görecek. Yine alın. Ta ki sıradaki kWh tam 4 TL edene kadar. Ondan sonrası zarardır. Fiyata bakan herkes, farkında olmadan, marjinal faydasını fiyata eşitler.
+:::
+
+Bu sonuç bize görünmeyen bir şeyi gösterir. Ailenin mutluluğunu ölçemeyiz ama kaç kWh aldığını sayaçtan okuyabiliriz. 180 kWh aldıysa, 180'inci kWh onun için 4 TL ediyordur.
+
+::: {.not}
+**Varsayım.** Burada faydayı TL ile ölçtük ve hanenin gelirinin kararı değiştirmediğini kabul ettik. Elektrik bütçenin küçük bir kısmıysa bu makuldür. Geliri çok düşük bir hanede fatura arttıkça bütün bütçe sıkışır ve bu ölçü bozulur.
+:::
+
+### Marjinal maliyet
+
+$tm_j(q)$, firmanın $q$ birim üretmesinin toplam değişken maliyeti olsun.
+
+::: {.tanim}
+**Tanım 1.10 (Marjinal maliyet).** Bir birim daha üretmenin toplam maliyete eklediği miktardır:
+$$mm_j(q) = \frac{d\,tm_j(q)}{dq} \tag{1.18}$$
+:::
+
+::: {.onerme}
+**Önerme 1.4.** Fiyatı tek başına değiştiremeyen, marjinal maliyeti artan bir firma, üretmeye değiyorsa, $mm_j(q) = p$ olana kadar üretir. Bu yüzden ters arz eğrisi, marjinal maliyet eğrisidir.
+:::
+
+::: {.ispat}
+*İspat.* Firmanın gelirinden değişken maliyetini çıkaralım: $\pi(q) = p\,q - tm_j(q)$. Türevini sıfıra eşitleyelim:
+$$\pi'(q) = p - mm_j(q) = 0 \quad\Rightarrow\quad mm_j(q) = p$$
+Marjinal maliyet arttığı için $\pi''(q) = -mm_j'(q) < 0$. Yani bu nokta en yüksek noktadır.
+:::
+
+Üçüncü santral için $q = -60 + 60p$ fonksiyonunu çevirelim:
+
+$$60p = 60 + q$$
+
+$$p = 1 + \frac{q}{60} \tag{1.19}$$
+
+İlk kWh 1 TL'ye mal oluyor. 180'inci bin kWh'te marjinal maliyet $1 + 180/60 = 4$ TL'ye, yani fiyata ulaşıyor. Santral tam orada duruyor.
+
+::: {.sezgi}
+**Santral neden bir kWh fazla üretmiyor?** Çünkü o kWh ona 4 TL'den biraz pahalıya mal olur ve 4 TL'ye satılır. Neden bir kWh eksik üretmiyor? Çünkü o kWh 4 TL'den ucuza mal olur ve masada para bırakır.
+:::
+
+### Piyasanın ters fonksiyonları
+
+(1.8) ve (1.9)'u çevirelim. Talepten:
+
+$$150P = 1500 - Q \quad\Rightarrow\quad \boxed{P = 10 - \frac{Q}{150} = MF(Q)} \tag{1.20}$$
+
+Arzdan:
+
+$$300P = 300 + Q \quad\Rightarrow\quad \boxed{P = 1 + \frac{Q}{300} = MM(Q)} \tag{1.21}$$
+
+$MF(900) = 10 - 6 = 4$ ve $MM(900) = 1 + 3 = 4$. Denge artık yeni bir anlam kazandı: **son kWh'in birine ettiği değer, başka birine çıkardığı maliyete eşittir.** Bu iki kişi birbirini hiç görmedi.
+
+## Toplamlar, yeniden {#sec-toplamlar}
+
+Rantı fiyattan yola çıkarak bulmuştuk. Şimdi aynı yere miktardan gidelim. Marjinal fayda her kWh'in tek tek değeriyse, hepsini toplayınca toplam faydayı buluruz.
+
+::: {.tanim}
+**Tanım 1.11 (Toplam fayda ve toplam maliyet).** Marjinal eğrilerin altında, 0'dan $Q$'ya kadar kalan alanlardır:
+$$TF(Q) = \int_0^Q MF(x)\,dx, \qquad TM(Q) = \int_0^Q MM(x)\,dx \tag{1.22}$$
+:::
+
+$x$, 0'dan $Q$'ya kadar yürüyen bir sayaçtır: birinci kWh, ikinci kWh, ... Bu alanlar birer yamuktur. Yamuğun alanı, iki paralel kenarın ortalaması çarpı tabandır. $Q = 900$ için:
+
+$$TF = \frac{10 + 4}{2} \times 900 = 6300 \text{ bin TL}$$
+
+$$TM = \frac{1 + 4}{2} \times 900 = 2250 \text{ bin TL}$$
+
+Farkları:
+
+$$W = TF - TM = 6300 - 2250 = 4050 \text{ bin TL}$$
+
+Tablo 1.4'te bulduğumuz sayının aynısı. Rastlantı değil.
+
+::: {.onerme}
+**Önerme 1.5.** Alıcıların ödediği satıcıların eline geçiyorsa, refahın iki tanımı aynıdır:
+$$TR + \textit{ÜR} = TF - TM \tag{1.23}$$
+:::
+
+::: {.ispat}
+*İspat.* Alıcılar $TF$ kadar fayda elde eder ve $PQ$ öder: $TR = TF - PQ$. Satıcılar $PQ$ alır ve $TM$ harcar: $\textit{ÜR} = PQ - TM$. Toplayalım:
+$$TR + \textit{ÜR} = (TF - PQ) + (PQ - TM) = TF - TM$$
+$PQ$ bir eksiyle, bir artıyla girdi ve yok oldu.
+:::
+
+::: {.sezgi}
+**Fiyat refahın içinde neden yok?** Kasaba 900 bin kWh için $4 \times 900 = 3600$ bin TL ödedi. Bu para yok olmadı, hanelerden santrallere geçti. El değiştiren para toplumu ne zengin eder ne yoksul. Toplumu zengin eden, elektriğin işe yaramasıdır. Yoksul eden, onu üretirken harcanan yakıt ve emektir. Bu fikri aklınızda tutun: vergileri ve sübvansiyonları tartışırken tekrar lazım olacak.
+:::
+
+## En iyi miktar hangisi? {#sec-eniyi}
+
+### Sonuç ve ispatı
+
+Kasabayı yöneten iyi niyetli bir planlamacı olsaydı, kaç kWh üretilmesini isterdi? $W$'yi $Q$'nun fonksiyonu olarak yazalım. Yamuk alanlarından:
+
+$$TF(Q) = 10Q - \frac{Q^2}{300}, \qquad TM(Q) = Q + \frac{Q^2}{600}$$
+
+$$W(Q) = \left(10Q - \frac{Q^2}{300}\right) - \left(Q + \frac{Q^2}{600}\right)$$
+
+$$W(Q) = 9Q - \frac{Q^2}{200} \tag{1.24}$$
+
+::: {.onerme}
+**Önerme 1.6 (Denge etkindir).** Bütün faydalar alıcılara, bütün maliyetler satıcılara aitse, refahı en yüksek yapan miktar piyasanın denge miktarıdır.
+:::
+
+::: {.ispat}
+*İspat (türevle).* En yüksek noktada $W'(Q) = MF(Q) - MM(Q) = 0$, yani $MF = MM$ olmalıdır. Bu, denge koşulunun ta kendisidir. $MF$ azaldığı, $MM$ arttığı için $W'' < 0$ ve nokta bir tepedir. Kasabada:
+$$W'(Q) = 9 - \frac{Q}{100} = 0 \quad\Rightarrow\quad Q = 900$$
+
+*İspat (türevsiz).* (1.24)'ü tam kareye tamamlayalım:
+$$W(Q) = 4050 - \frac{(Q - 900)^2}{200} \tag{1.25}$$
+Bir sayının karesi negatif olamaz. Öyleyse $W$ hiçbir zaman 4050'yi geçemez ve 4050'ye yalnızca $Q = 900$ iken ulaşır.
+:::
+
+::: {.sekil}
+```{=html}
+<div id="g-refah"></div>
+```
+**Şekil 1.7.** Miktarı sürükleyin. Solda yeşil alan refah, kırmızı alan kayıptır. Sağda aynı refah bir tepe olarak görünür. Tepeye yakınken kayıp küçük, uzaklaştıkça hızla büyüyor.
+:::
+
+(1.25) bize kaybın formülünü de verdi: $(Q - 900)^2/200$. Dengeden 100 birim sapmanın bedeli 50 bin TL, 200 birim sapmanın bedeli 200 bin TL'dir. Sapma iki katına çıkınca kayıp **dört** katına çıkar.
+
+::: {.sezgi}
+**Neden dört kat?** Kayıp bir üçgendir. Dengeden uzaklaştıkça hem yapılmayan alışverişlerin *sayısı* hem de her birinin *değeri* büyür. İkisi de iki katına çıkınca çarpımları dört katına çıkar.
+:::
+
+### Baştaki soruya dönelim: elektriği ucuzlatsak?
+
+Devlet fiyata 3 TL **tavan** koysun. Ucuzladı, daha fazlası istenir:
+
+$$Q^d = 1500 - 150 \times 3 = 1050$$
+
+Ama santraller daha azını satar:
+
+$$Q^s = -300 + 300 \times 3 = 600$$
+
+Kasabada yalnızca 600 bin kWh vardır. 450 bin kWh'lik **kıtlık** oluşur. Elektriğin onu en çok isteyenlere gittiğini, yani en iyi durumu varsayalım:
+
+$$TR = TF(600) - 3 \times 600 = 4800 - 1800 = 3000$$
+
+$$\textit{ÜR} = \frac{1}{2} \times 600 \times (3 - 1) = 600$$
+
+| bin TL | Serbest fiyat | 3 TL tavan | Fark |
+|:--|--:|--:|--:|
+| Tüketici rantı | 2700 | 3000 | +300 |
+| Üretici rantı | 1350 | 600 | −750 |
+| **Toplam refah** | **4050** | **3600** | **−450** |
+
+: Tablo 1.5. Tavan fiyatın en iyimser hesabı.
+
+Haneler 300 kazandı, santraller 750 kaybetti. Aradaki 450 bin TL kimseye gitmedi. Üretilmeyen 300 bin kWh ile birlikte yok oldu. (1.25) de aynısını söyler: $(600 - 900)^2/200 = 450$.
+
+Demek ki ilk cevabımız yarı doğruydu. Elektrik *bulabilen* haneler kazanır. Üstelik bu iyimser hesaptır. Elektrik en çok isteyene değil de rastgele dağılırsa ne olduğunu Soru 6'da göreceksiniz.
+
+::: {.hata}
+**Sık yapılan hata: etkin, adil demek değildir.** Denge pastayı en büyük yapar, pastanın nasıl bölündüğüne bakmaz. 4 TL'yi ödeyemediği için üşüyen bir emekli varken de piyasa etkin olabilir. "Ödemeye razı olmak" ile "ihtiyaç duymak" aynı şey değildir, çünkü ödemek için para gerekir. Adaleti önemsiyorsak onu ayrıca tartışmalıyız. Bu dersin ilerleyen bölümlerinde ikisi sık sık çatışacak.
+:::
+
+## Yatay mı, dikey mi? {#sec-yatay}
+
+[1.4](#sec-toplam)'te hanelerin eğrilerini yatay topladık. Neden dikey toplamadık? Bu sorunun cevabı, çevre iktisadının en önemli ayrımlarından biridir.
+
+### Yanlış toplamayla başlayalım
+
+Beş hanenin marjinal faydalarını üst üste koyup toplasak ne buluruz? Örneğin hepsinin 90'ıncı kWh'ine bakalım ve beş değeri toplayalım. Bu toplam "aynı kWh'i beş hane birden kullanırsa toplam kaç TL eder?" sorusuna cevap verir. Ama benim buzdolabımın harcadığı kWh'i siz kullanamazsınız. Soru anlamsız olduğu için cevap da anlamsızdır.
+
+Şimdi elektriği evden sokağa çıkaralım.
+
+### Sokak lambası
+
+Bu beş hane aynı sokakta otursun. Sokağın lambası gecede $G$ saat yansın. Lamba 8 saat yanıyorsa *herkes için* 8 saat yanıyordur. Ben "bana 5 saat yeter" diyemem. Ama her hane aydınlık sokağa farklı değer verir. $i$ numaralı hanenin, gecede bir saat daha ışık için ayda ödemeye razı olduğu tutar şöyle olsun:
+
+$$v_i(G) = i \times (12 - G) \tag{1.26}$$
+
+Öğrenci evi için $v_1 = 12 - G$, büyük ev için $v_5 = 5(12 - G)$. $G = 12$ olunca bütün gece aydınlıktır, fazlası kimseye bir şey katmaz.
+
+Lamba 8 saat yanarken bir saat daha yakmanın *sokağa* değeri nedir? O saatten beş hane birden yararlanır. Öyleyse beşinin değerini toplarız:
+
+$$V(8) = 4 + 8 + 12 + 16 + 20 = 60 \text{ TL/ay}$$
+
+Genel olarak:
+
+$$V(G) = (1 + 2 + 3 + 4 + 5)(12 - G) = 180 - 15G \tag{1.27}$$
+
+Burada miktarı sabit tuttuk, değerleri topladık. Değer dikey eksende olduğu için buna **dikey toplama** denir.
+
+::: {.sekil}
+```{=html}
+<div id="g-yatay"></div>
+```
+**Şekil 1.8.** Aynı beş hane, iki farklı mal. Solda ortak fiyatı, sağda ortak miktarı sürükleyin. Renkli çubuklar solda yan yana, sağda üst üste diziliyor. En sağdaki kalın çizgi beş hanenin toplamıdır.
+:::
+
+::: {.sonuc}
+**Kural: herkes için aynı olanı sabit tut, farklı olanı topla.**
+
+| | Evdeki elektrik (özel mal) | Sokak lambası (kamusal mal) |
+|:--|:--|:--|
+| Herkes için **aynı** olan | Fiyat $P$ | Miktar $G$ |
+| Kişiden kişiye **değişen** | Miktar $q_i$ | Değer $v_i$ |
+| Toplanan | $Q(P) = \sum_i q_i(P)$ | $V(G) = \sum_i v_i(G)$ |
+| Yön | Yatay | Dikey |
+| Kullanılan fonksiyon | Talep: $q(p)$ | Ters talep: $p(q)$ |
+:::
+
+::: {.sezgi}
+**Neden?** Ekmeği böleriz, müziği birlikte dinleriz. Bir ekmek ya sizin ya benim karnımı doyurur, bu yüzden "toplam kaç ekmek lazım?" diye sorarız. Bir şarkıyı ikimiz birden dinleriz, bu yüzden "bu şarkı ikimize birlikte ne kadar eder?" diye sorarız.
+:::
+
+Lambayı bir saat fazla yakmanın sokağa maliyeti ayda 60 TL ise en iyi süre $180 - 15G = 60$, yani $G^* = 8$ saattir. Ama dikkat edin: en çok değer veren büyük ev bile sekizinci saat için yalnızca 20 TL verir. 60 TL'yi **tek başına** kimse ödemez. Lambayı piyasaya bırakırsak sokak karanlık kalır. Temiz hava da bu lambaya benzer. İkinci bölümün konusu bu.
+
+## Gerçek piyasa: yağmur yağınca elektrik neden ucuzladı? {#sec-gercek}
+
+Türkiye'de santraller elektriği toptan olarak EPİAŞ'ın işlettiği **Gün Öncesi Piyasası**'nda satar. Her katılımcı ertesi günün her saati için "şu fiyata şu kadar satarım" ya da "şu fiyata şu kadar alırım" diye teklif verir. Yazılım bu teklifleri toplar ve iki eğrinin kesiştiği fiyatı bulur [3]. Bu fiyata **piyasa takas fiyatı** (PTF) denir. Yani [1.4](#sec-toplam) ve [1.5](#sec-denge)'te kâğıt üzerinde yaptığımız işi EPİAŞ her gün, her saat için yapar.
+
+Son dönemde bu fiyat çok ilginç bir şey yaptı:
+
+| Ay | Ortalama PTF (TL/MWh) | TL/kWh |
+|:--|--:|--:|
+| Mayıs 2025 | 2458 | 2,46 |
+| Mayıs 2026 | 591 | 0,59 |
+| Temmuz 2026 | 2700 | 2,70 |
+
+: Tablo 1.6. Toptan elektrik fiyatı [4, 5]. 1 MWh = 1000 kWh. Evinizin faturasında bunun üstüne dağıtım bedeli ve vergiler eklenir.
+
+Fiyat bir yılda %76 düştü, iki ay sonra eski yerine döndü. Üstelik Mayıs 2026'da tam 214 saat boyunca fiyat **sıfır** oldu [4]. Ne oldu?
+
+Yağmur yağdı. 2026'nın ilk beş ayında hidroelektrik üretimi bir önceki yıla göre %60 arttı ve o aylar için rekor kırdı [6]. Bunun fiyatı nasıl çökerttiğini görmek için santralleri marjinal maliyetlerine göre dizmek yeter.
+
+::: {.sekil}
+```{=html}
+<div id="g-santral"></div>
+```
+**Şekil 1.9.** Santraller ucuzdan pahalıya dizili. "Kurak yıl" ve "Yağışlı bahar" düğmelerini deneyin. Maliyetler ve miktarlar temsilidir, sıralama fikri gerçektir.
+:::
+
+Suyun, rüzgârın ve güneşin yakıtı bedavadır. Kurulduktan sonra bir kWh daha üretmenin maliyeti sıfıra yakındır. Bu yüzden ilk onlar çalışır. Kömür yakıt ister, gaz genellikle daha pahalı yakıt ister. Talebi karşılamak için sıra kime kadar geliyorsa **fiyatı o son santral belirler** ve bütün santraller o fiyatı alır.
+
+Şekildeki kurak yılda sıra gaza kadar gelir, fiyat 3,4 TL olur. Yağışlı baharda barajlar neredeyse herkese yeter. Ne gaza ne kömüre sıra gelir ve fiyat çöker. Temmuzda sular çekilince pahalı santraller geri döner, fiyat da geri döner.
+
+::: {.sezgi}
+**Bu eğri bizim arz eğrimizle aynı mı?** Evet. Arz eğrisi marjinal maliyet eğrisiydi. Burada düzgün bir doğru yerine basamaklar var, çünkü santral sayısı az ve türleri farklı. Basamakları çoğaltırsanız (1.21)'deki doğruya benzer bir şey elde edersiniz. Şekil 1.5'teki dilimler gibi.
+:::
+
+::: {.hata}
+**Dikkat: tek sebep yağmur değil.** Mayıs 2026'da toplam elektrik üretimi de bir önceki yıla göre %6,5 düştü [7]. Arz eğrisi yalnızca sağa kaysaydı miktar *artardı*. Demek ki bir şey daha olmuş. Ne olduğunu Soru 9'da siz bulacaksınız.
+:::
+
+## Piyasa ne zaman yanılır? {#sec-yanilir}
+
+Önerme 1.6 güçlü bir sonuçtur. Ama bir "ise" ile başlıyordu. Piyasanın doğru miktarı bulması dört koşula bağlıdır:
+
+1. **Rekabet.** Hiçbir alıcı ya da satıcı fiyatı tek başına değiştiremez.
+2. **Bilgi.** Herkes ne alıp ne sattığını bilir.
+3. **Fayda alıcınındır.** Malı kullanan öder, ödemeyen kullanamaz.
+4. **Maliyet satıcınındır.** Üretimin bütün maliyeti satıcının cebinden çıkar.
+
+Şekil 1.9'daki kömür santraline bir daha bakın. Marjinal maliyetini 2 TL yazdık. Bu 2 TL kömürün, işçiliğin ve bakımın bedelidir. Bacadan çıkan dumanın aşağı mahallede yaşayanlara verdiği zarar bu sayının **içinde değildir**. Atmosfere eklenen karbon da değildir. Santral onları ödemez, bu yüzden hesabına da katmaz.
+
+Demek ki gördüğümüz arz eğrisi olması gerekenden aşağıdadır ve piyasa olması gerekenden **fazla** kömür yakar. Dördüncü koşul bozulmuştur. Sokak lambasında ise üçüncü koşul bozulmuştu. Bu dersin geri kalanı şu iki koşulun bozulduğu yerleri ve bozulunca ne yapılabileceğini anlatır.
+
+## Özet {#sec-ozet}
+
+| Sembol | Adı | Ne sorar? | Birimi |
+|:--|:--|:--|:--|
+| $q_i^d(p)$ | Bireysel talep | Bu fiyatta kaç birim alırım? | kWh |
+| $q_j^s(p)$ | Bireysel arz | Bu fiyatta kaç birim satarım? | kWh |
+| $Q(P)$ | Piyasa miktarı | Hepimiz birlikte kaç birim? | bin kWh |
+| $MF$ | Marjinal fayda, ters talep | Bir sonraki birim kaç lira eder? | TL/kWh |
+| $MM$ | Marjinal maliyet, ters arz | Bir sonraki birim kaça mal olur? | TL/kWh |
+| $TR$ | Tüketici rantı | Razı olduğumdan ne kadar az ödedim? | TL |
+| $\textit{ÜR}$ | Üretici rantı | Razı olduğumdan ne kadar çok aldım? | TL |
+| $W$ | Toplam refah | Pastanın büyüklüğü ne? | TL |
+
+- Özel malda fiyat ortaktır, miktarları **yatay** toplarız. Kamusal malda miktar ortaktır, değerleri **dikey** toplarız.
+- Denge, $MF = MM$ olan yerdir. Son birimin değeri maliyetine eşittir.
+- Refah iki yoldan hesaplanır: $TR + \textit{ÜR}$ ya da $TF - TM$. Fiyat yalnızca pastayı böler.
+- Dengeden sapmanın kaybı sapmanın karesiyle büyür.
+- Bu sonuçlar, bütün fayda ve maliyet fiyatın içindeyken geçerlidir.
+
+## Sorular {#sec-sorular}
+
+### Isınma
+
+**1. Zam ve fatura.** Öğrenci evinin talebi $q_1 = 150 - 15p$. Fiyat 3 TL'den 5 TL'ye çıkıyor. (a) Tüketim ve fatura nasıl değişir? (b) Fiyat %67 arttı. Fatura neden %67 artmadı?
 
 ::: {.callout-note collapse="true" icon="false" appearance="simple"}
 ## Çözüm
 
-$120 - Q = 20 + Q$
+**(a)** Fiyat 3 TL iken $q = 150 - 45 = 105$ kWh, fatura $3 \times 105 = 315$ TL.
 
-$2Q = 100$, yani $Q = 50$.
+Fiyat 5 TL iken $q = 150 - 75 = 75$ kWh, fatura $5 \times 75 = 375$ TL.
 
-$P = 120 - 50 = 70$ TL.
+**(b)** Fatura yalnızca 60 TL, yani yaklaşık %19 arttı. Çünkü öğrenciler tüketimi 30 kWh kıstı. Zam faturayı yükseltti, tasarruf bu artışın büyük kısmını geri aldı. Faturaya bakıp "zam pek etkilemedi" demek yanlış olur: öğrenciler daha soğuk ve daha karanlık bir evde oturuyor. Bu kayıp faturada görünmez, tüketici rantında görünür.
 :::
 
-**2.** Başlangıçtaki piyasada devlet fiyatın 70 TL'nin altına inmesini yasaklıyor. Kaç birim satılır ve refah kaybı ne kadardır?
+**2. Birim avcısı.** $a$ ve $b$ bir hanenin talep katsayıları, $\bar p$ vazgeçme fiyatı. Aşağıdakilerden hangileri anlamlıdır? Anlamlı olanların birimini yazın. (a) $a + p$, (b) $b\,p$, (c) $a / b$, (d) $\frac{1}{2}\,b\,(\bar p - p)^2$.
 
 ::: {.callout-note collapse="true" icon="false" appearance="simple"}
 ## Çözüm
 
-Alıcılar $100 - 70 = 30$ birim ister. Satıcılar 50 birim sunmak ister ama 30 birim satılır.
+$a$'nın birimi kWh, $p$'nin birimi TL/kWh. $b$'nin birimi kWh bölü TL/kWh.
 
-$Q = 30$ noktasında $MF - MM = 70 - 50 = 20$ TL.
+**(a)** Anlamsız. kWh ile TL/kWh toplanmaz.
 
-Kayıp $= \frac{1}{2} \times (40 - 30) \times 20 = 100$ TL.
+**(b)** Anlamlı, birimi kWh: fiyat yüzünden vazgeçilen miktar.
+
+**(c)** Anlamlı, birimi TL/kWh: vazgeçme fiyatı.
+
+**(d)** Anlamlı, birimi TL. $b(\bar p - p)$ kWh'tir ve $q$'ya eşittir. Bir kez daha TL/kWh ile çarpınca TL kalır. Bu ifade tüketici rantının kendisidir: (1.13)'te $q = b(\bar p - p)$ koyun.
 :::
 
-**3.** Bir arkadaşınız "40 birimden fazla üretmek de iyidir, çünkü insanlar 41. birimden de fayda sağlar" diyor. Nerede yanılıyor?
+**3. Büyüyen kasaba.** Kasabaya aynı özelliklerde beş bin hane daha taşınıyor. Santraller aynı. (a) Yeni denge nedir? (b) Nüfus iki katına çıktı. Tüketim neden iki katına çıkmadı? (c) Eski üç kişilik ailenin rantı ne oldu?
 
 ::: {.callout-note collapse="true" icon="false" appearance="simple"}
 ## Çözüm
 
-41. birimin faydası vardır ama yaklaşık 59 TL'dir. Maliyeti ise yaklaşık 61 TL'dir. Önemli olan faydanın sıfırdan büyük olması değil, maliyetten büyük olmasıdır.
+**(a)** Talep iki katına çıkar: $Q^d = 3000 - 300P$.
+
+$3000 - 300P = -300 + 300P$
+
+$3300 = 600P$, yani $P = 5{,}5$ TL.
+
+$Q = 3000 - 1650 = 1350$ bin kWh.
+
+**(b)** Tüketim %50 arttı. Daha fazlası için pahalı türbinlerin çalışması gerekti, fiyat yükseldi ve herkes biraz kıstı.
+
+**(c)** Aile artık $300 - 165 = 135$ kWh alıyor. Rantı $\frac{1}{2} \times 135 \times 4{,}5 = 303{,}75$ TL. Önceden 540 TL idi. Yeni komşular ona bir şey yapmadı, ama fiyat üzerinden 236 TL kaybettirdi.
 :::
 
-## Kaynaklar
+**4. Eksi elektrik.** Bir pansiyonun talebi $q_1 = 300 - 30p$, bir dondurmacının talebi $q_2 = 200 - 40p$. Bir arkadaşınız toplam talebi $Q = 500 - 70P$ yazıyor. Fiyat 7 TL ve 4 TL iken arkadaşınızın formülünü sınayın. Doğru piyasa talebini yazın.
 
-- Varian, H. R. *Intermediate Microeconomics*. Arz, talep ve refah bölümleri.
-- Pindyck, R. S. ve Rubinfeld, D. L. *Microeconomics*. Rekabetçi piyasaların analizi bölümü.
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+Dondurmacı $200/40 = 5$ TL'de vazgeçer.
+
+$P = 7$: formül $500 - 490 = 10$ verir. Doğrusu yalnızca pansiyonun talebidir: $300 - 210 = 90$ kWh. Formül dondurmacıya $-80$ kWh yazmıştır.
+
+$P = 4$: formül $500 - 280 = 220$ verir. Doğrusu $180 + 40 = 220$. Aynı.
+
+Formül yalnızca ikisi de alıcıyken geçerlidir:
+$$Q^d = \begin{cases} 300 - 30P, & 5 \le P < 10 \\ 500 - 70P, & 0 \le P < 5 \end{cases}$$
+
+Buradaki hata bölümdekinden daha sinsidir: sonuç eksi çıkmadığı için yanlış olduğu göze batmaz.
+:::
+
+### Uygulama
+
+**5. Yağmurlu bahar.** Kasabaya her fiyatta 450 bin kWh satan bir baraj ekleniyor. Barajın marjinal maliyeti sıfır. Eski santrallerin sahipleri "fiyat düştü, 750 bin TL kaybettik, bu baraj ekonomiye zarar" diyor. Haklılar mı?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+Yeni arz: $Q^s = 450 - 300 + 300P = 150 + 300P$.
+
+$1500 - 150P = 150 + 300P$, yani $1350 = 450P$ ve $P = 3$ TL, $Q = 1050$ bin kWh.
+
+- Tüketici rantı: $\frac{1}{2} \times 1050 \times 7 = 3675$. Artış 975.
+- Eski santraller 600 bin kWh satar: $\frac{1}{2} \times 600 \times 2 = 600$. Kayıp 750.
+- Baraj: $3 \times 450 = 1350$.
+
+Toplam refah $3675 + 600 + 1350 = 5625$ bin TL. Artış 1575.
+
+Kayıpları konusunda haklılar, sonuç konusunda haksızlar. 750 bin TL yok olmadı: fiyat düştüğü için büyük kısmı hanelere geçti, kalanı pahalı üretimin yerini bedava suyun almasıyla fazlasıyla karşılandı. Bir grubun zararı, toplumun zararı demek değildir. Barajın yapım maliyetini ve vadiye verdiği zararı bu hesaba katmadığımıza da dikkat edin.
+:::
+
+**6. Kura ile elektrik.** 3 TL'lik tavanda 1050 bin kWh isteniyor, 600 bin kWh var. Bölümde elektriğin ona en çok değer verenlere gittiğini varsaydık. Bunun yerine istenen her kWh'in karşılanıp karşılanmayacağı kurayla belirlensin. Tüketici rantı ne olur? Tavan fiyat hanelere hâlâ yarıyor mu?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+Herkes istediği 1050 bin kWh'i alabilseydi rant $\frac{1}{2} \times 1050 \times 7 = 3675$ olurdu.
+
+Her kWh'in karşılanma olasılığı $600/1050 = 4/7$. Kura değere bakmadığı için rantın da ortalama $4/7$'si elde edilir:
+
+$$TR = \frac{4}{7} \times 3675 = 2100$$
+
+Serbest fiyatta 2700 idi. Tavan fiyat haneleri korumak için konmuştu ve **hanelere** 600 bin TL kaybettirdi. Santraller de 750 kaybettiği için toplam kayıp 1350 bin TL. Kötü dağıtım, az üretimin kaybını üçe katladı.
+
+Şunu da düşünün: kuranın yerini kuyruk, tanıdık ya da kesinti saatleri alırsa sonuç değişir mi?
+:::
+
+**7. Bedava satan santral.** Mayıs 2026'da 214 saat boyunca toptan fiyat sıfırdı. (a) Bir baraj ya da rüzgâr santrali neden sıfır fiyata elektrik satar? (b) O saatlerde bir gaz santrali de satış yapıyor olabilir mi?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** Kural $mm = p$. Rüzgârın bir kWh daha için maliyeti neredeyse sıfırdır. Fiyat sıfırken satmakla satmamak arasında fark yoktur. Barajı dolu bir santral için durum daha da nettir: suyu satmazsa boşa akıtacaktır. Kredisi mi var? O sabit maliyettir. Satsa da ödeyecek, satmasa da. Bu yüzden karara girmez.
+
+**(b)** Olabilir. Gaz santralinin yakıtı bedava değildir, her kWh'te zarar eder. Ama santrali kapatıp akşam yeniden çalıştırmak da para ister. Birkaç saat zarar etmek, kapatıp açmaktan ucuzsa çalışmaya devam eder. Bazı santraller de desteklenen bir fiyattan ya da önceden yaptığı bir sözleşmeyle satar ve o saatin fiyatından etkilenmez. Modelimizde bunlar yoktu. Bir model neyi dışarıda bıraktığını bildiğiniz sürece işe yarar.
+:::
+
+**8. Altıncı komşu.** Sokağa altıncı bir hane taşınıyor: $v_6 = 5(12 - G)$. Lambanın bir saati ayda 60 TL. (a) Yeni en iyi süre nedir? (b) Masraf altı haneye eşit bölünüyor, saat başına 10 TL. Son saat için kim itiraz eder? (c) İtiraz edenler varsa sonuç neden hâlâ etkin?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** $V(G) = (15 + 5)(12 - G) = 20(12 - G)$. $20(12 - G) = 60$, yani $12 - G = 3$ ve $G^* = 9$ saat.
+
+Ev elektriğinde yeni komşu fiyatı yükseltip size zarar vermişti (Soru 3). Burada yeni komşu size bir saat fazladan ışık getirdi. Kamusal mal kalabalıkla ucuzlar.
+
+**(b)** $G = 9$ iken değerler: 3, 6, 9, 12, 15, 15 TL. İlk üç hane 10 TL'den az değer veriyor. Yarısı itiraz eder.
+
+**(c)** Değerlerin toplamı $3 + 6 + 9 + 12 + 15 + 15 = 60$ TL, maliyete eşit. Miktar doğru, faturanın bölünüşü tartışmalı. Etkinlik ile paylaşım yine ayrı sorular. İlk üç hane oylamada çoğunluğu bulursa ne olur? İkinci bölümde buraya döneceğiz.
+:::
+
+### Düşünme
+
+**9. Kayıp ipucu.** Mayıs 2026'da toptan fiyat bir yıl öncesine göre %76, toplam üretim ise %6,5 düştü. (a) Yalnızca yağmur yağsaydı miktar hangi yöne giderdi? (b) İki gözlemi birlikte açıklamak için hangi eğri, hangi yöne kaymış olmalı? (c) Bunun gerçek hayattaki sebebi ne olabilir?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** Arz sağa kayar: fiyat düşer, miktar **artar**.
+
+**(b)** Miktar azaldığına göre talep de **sola** kaymış olmalı. Her iki kayma da fiyatı düşürür, bu yüzden düşüş bu kadar sert oldu. Miktarda ise zıt yönde çalışırlar ve burada talep ağır bastı.
+
+**(c)** Sektör raporu, Mayıs ayındaki düşüşü bayram tatilinde sanayinin çalışmamasına bağlıyor [7]. Kurban Bayramı 2025'te hazirana, 2026'da mayıs sonuna denk geldi.
+
+Asıl ders şu: yalnızca fiyata bakarak hangi eğrinin kaydığını söyleyemezsiniz. Fiyat ve miktar birlikte gerekir.
+:::
+
+**10. Kaybın formülü.** $MF = \bar P - Q/B$ ve $MM = \underline{P} + Q/D$ olsun. (a) Dengeden $\Delta$ kadar sapmanın refah kaybının
+$$K = \frac{\Delta^2}{2}\left(\frac{1}{B} + \frac{1}{D}\right)$$
+olduğunu gösterin. (b) Kasabanın sayılarıyla doğrulayın. (c) Aynı yanlış miktar kararı hangi piyasada daha pahalıya patlar: fiyata duyarlı bir piyasada mı, duyarsız bir piyasada mı?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** $Q^* - \Delta$ noktasında marjinal fayda dengedekinden $\Delta/B$ yüksek, marjinal maliyet $\Delta/D$ düşüktür. Aralarındaki açıklık $\Delta/B + \Delta/D$. Kayıp, tabanı $\Delta$, yüksekliği bu açıklık olan üçgendir:
+$$K = \frac{1}{2}\,\Delta\left(\frac{\Delta}{B} + \frac{\Delta}{D}\right) = \frac{\Delta^2}{2}\left(\frac{1}{B} + \frac{1}{D}\right)$$
+
+**(b)** $B = 150$, $D = 300$, $\Delta = 300$:
+$$K = \frac{90000}{2}\left(\frac{1}{150} + \frac{1}{300}\right) = 45000 \times \frac{1}{100} = 450$$
+
+**(c)** $B$ ve $D$ küçükse, yani taraflar fiyata duyarsızsa kayıp büyüktür. Duyarsızlık, birimlerin değerinin hızla değiştiği anlamına gelir. Yanlış miktar o zaman çok değerli birimleri dışarıda bırakır. Miktarı mı fiyatı mı düzenlemeli sorusunda bu formül tekrar karşımıza çıkacak.
+:::
+
+**11. $n$ özdeş komşu.** Her birinin talebi $q = a - bp$ olan $n$ özdeş kişi olsun. (a) Mal özelse piyasa ters talebinin eğimi nedir? (b) Mal kamusalsa toplam değer eğrisinin eğimi nedir? (c) $n$ büyüdükçe iki eğri nasıl değişir? Bunu bir cümleyle açıklayın.
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+Bir kişinin ters talebi: $p = \dfrac{a}{b} - \dfrac{q}{b}$, eğimi $-\dfrac{1}{b}$.
+
+**(a)** Yatay toplam: $Q = na - nbP$. Tersi $P = \dfrac{a}{b} - \dfrac{Q}{nb}$. Eğim $-\dfrac{1}{nb}$.
+
+**(b)** Dikey toplam: $V = n\left(\dfrac{a}{b} - \dfrac{G}{b}\right)$. Eğim $-\dfrac{n}{b}$.
+
+**(c)** Özel malda eğri yatıklaşır, dikey kesişim $a/b$'de kalır. Kamusal malda eğri dikleşir, yatay kesişim $a$'da kalır. İki eğimin oranı $n^2$'dir. Bir cümleyle: kalabalık, özel malda daha çok *miktar* ister, kamusal malda aynı miktara daha çok *değer* verir.
+:::
+
+**12. Havuz ve soba.** Bir site havuzunu ısıtmak için kWh başına 8 TL vermeye razı. Yaşlı bir kadın elektrik sobası için ancak 5 TL verebiliyor. Piyasada yalnızca bir kWh kalmış. (a) Piyasa kWh'i kime verir? Bu etkin midir? (b) "Etkin olan havuzdur, demek ki havuz daha önemlidir" cümlesinde hangi adım yanlıştır? (c) Fiyatı düşürmeden kadının ısınmasını sağlayacak bir yol önerin ve [1.9](#sec-eniyi)'daki tavan fiyatla karşılaştırın.
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** Havuza. Faydayı ödemeye razı olunan parayla ölçersek etkindir: 8 > 5.
+
+**(b)** "Ödemeye razı olduğu para" ile "ihtiyacı" aynı sayılmış. 8 TL ile 5 TL arasındaki fark ihtiyacın değil, büyük ölçüde gelirin farkıdır. Aynı kadının geliri iki katına çıksaydı belki 15 TL verirdi. Etkinlik *mevcut gelir dağılımına göre* tanımlıdır. O dağılımın adil olup olmadığını söylemez.
+
+**(c)** Kadına doğrudan para yardımı yapılabilir. Yardım, faturadan bağımsız bir tutar olursa fiyat 4 TL'de kalır, santraller üretmeye devam eder ve kıtlık oluşmaz. Kadın parayı isterse ısınmaya harcar. Tavan fiyat ise herkese, havuza bile, ucuz elektrik verir ve üretimi azaltır. Karşı görüşü de tartın: yardım için kimin yoksul olduğunu bilmek ve vergi toplamak gerekir. Bunlar da bedava değildir.
+:::
+
+## Kaynaklar {.unnumbered}
+
+1. [Elektrik birim fiyatları 2026](https://gazelektrik.com/enerji-piyasalari/elektrik-fiyatlari), EPDK'nın 4 Nisan 2026 tarifesi, vergiler dahil. Erişim: Aralık 2026.
+2. Enerji ve Tabii Kaynaklar Bakanlığı açıklaması, aktaran [Dünya gazetesi](https://www.dunya.com/foto-galeri/ekonomi/elektrik-faturasi-bir-anda-ikiye-katlandiysa-dikkat-galeri-840618).
+3. EPİAŞ (2025). [Gün Öncesi Elektrik Piyasası Fiyatı Belirleme Yöntemi](https://www.epias.com.tr/wp-content/uploads/2025/02/Gun-Oncesi-Elektrik-Piyasasi-Fiyati-Belirleme-Yontemi_14.02.2025.pdf).
+4. TSKB (2026). [Aylık Enerji Bülteni, Mayıs 2026](https://www.tskb.com.tr/uploads/file/enerji-bulteni-mayis-20260605.pdf) ve [Temmuz 2026](https://www.tskb.com.tr/uploads/file/enerji-bulteni-temmuz-20260807.pdf).
+5. Mayıs 2025 ortalaması: [Sepaş Enerji piyasa raporu, Nisan 2026](https://www.sepas.com.tr/uploads/file/4ba13b196e527f181be9d9db055d0cd0-1779454159035.pdf).
+6. Ember (2026). [Yenilenebilir enerji, Türkiye'de devlet desteğinde 750 milyon dolar tasarruf sağladı](https://ember-energy.org/tr/analizler/yenilenebilir-enerji-turkiyede-devlet-desteginde-750-milyon-dolar-tasarruf-sagladi/).
+7. Fintables (2026). [Sektörel Görünüm: Haziran 2026 Enerji Bülteni](https://fintables.com/arastirma/bultenler/sektorel-gorunum/sektorel-gorunum-haziran-2026-enerji-bulteni).
 
 ```{=html}
-<script src="../../js/ders.js"></script><script>Ders.piyasa("g")</script>
+<script src="../../js/grafik.js"></script><script src="../../js/piyasa.js"></script>
+<script>addEventListener("load",function(){["talep","arz","toplama","denge","rant","ters","refah","yatay","santral"].forEach(function(k){Piyasa[k]("g-"+k)})})</script>
 ```

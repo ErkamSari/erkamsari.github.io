@@ -7,7 +7,7 @@ page-navigation: false
 Kirlilik neden kendiliğinden azalmaz? Devlet ne yapabilir, hangi araç ne zaman işe yarar? Sekiz bölüm bu iki soruyu adım adım cevaplar. Aynı fabrika ve aynı sayılar bölümden bölüme bizimle gelir.
 
 ::: {.chapters}
-1. [Piyasa dengesi](piyasa-dengesi.qmd) [Piyasa ne zaman işini iyi yapar?]{.d}
+1. [Piyasalar](piyasa-dengesi.qmd) [Fiyat nereden çıkar, ne zaman doğru miktarı bulur?]{.d}
 2. [Kamusal mallar](kamusal-mallar.qmd) [Herkes yararlanıyorsa kim ödeyecek?]{.d}
 3. [Dışsallıklar](dissalliklar.qmd) [Fiyatın içinde olmayan zarar]{.d}
 4. [Coase pazarlığı](coase-pazarligi.qmd) [Taraflar kendi aralarında anlaşabilir mi?]{.d}

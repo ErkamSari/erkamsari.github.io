@@ -29,10 +29,6 @@ function lab(id,o){
 }
 var MF=[0,100,50,50,I,'MF'],MOM=[0,20,50,70,B,'MÖM'];
 var D={};
-D.piyasa=function(id){lab(id,{alt:'Arz ve talep, seçilen fiyatta işlem miktarı ve refah kaybı',sl:[['p','Fiyat (TL)',20,100,40]],f:function(s){
-  var qd=100-s.p,qs=s.p-20,q=Math.min(qd,qs),k=(40-q)*(40-q);
-  return {p:{xm:56,ym:104,ty:[20,100],polys:[[[[q,100-q],[40,60],[q,20+q]],R]],lines:[[0,100,50,50,I,'Talep'],[0,20,50,70,B,'Arz'],[0,s.p,50,s.p,S,'','6 5']],v:[[q,Math.max(100-q,20+q),'Q = '+n(q)]],dots:[[40,60,Y]]},
-  s:s.p===60?'Denge. Alıcıların istediği 40 birim, satıcıların sunduğu 40 birime eşit. Refah kaybı yok.':(s.p<60?'Fiyat düşük: '+n(qd)+' birim isteniyor, '+n(qs)+' birim sunuluyor. '+n(qd-qs)+' birim kıtlık var. ':'Fiyat yüksek: '+n(qs)+' birim sunuluyor, '+n(qd)+' birim isteniyor. '+n(qs-qd)+' birim satılamıyor. ')+'Refah kaybı en az '+n(k)+' TL.'}}})};
 D.kamusal=function(id){lab(id,{alt:'İki kişinin marjinal faydaları, dikey toplamları ve marjinal maliyet',sl:[['g','Ağaç sayısı, G',0,45,20]],f:function(s){
   var g=s.g,a=Math.max(60-g,0),b=Math.max(40-g,0),t=a+b,L=Math.abs(g<=40?(30-g)*(30-g):0);
   var opt=[[g,t],[30,40],[g,40]];

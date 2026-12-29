@@ -8,7 +8,7 @@ description: "Fiyatın içinde olmayan zarar"
 **Bu bölümün sonunda** özel maliyet ile sosyal maliyeti ayırabilecek, etkin üretim miktarını bulabilecek ve dışsallığın yol açtığı refah kaybını hesaplayabileceksiniz.
 :::
 
-Birinci bölümdeki çimento fabrikası nehrin kıyısında. Üretirken nehre atık bırakıyor. Aşağıda balıkçılar var.
+Bir çimento fabrikası nehrin kıyısında. Üretirken nehre atık bırakıyor. Aşağıda balıkçılar var.
 
 İlk tepki şudur: kirlilik kötüdür, öyleyse fabrika kapatılsın. Bu cevap doğru mu? Kapatırsak nehir temizlenir, ama çimento da kalmaz. Doğru miktar sıfır mı, 40 mı, yoksa arada bir yer mi?
 
@@ -34,7 +34,7 @@ $$MSM = 20 + Q + 30 = 50 + Q$$ {#eq-msm}
 
 ## Piyasa kaç birim üretir?
 
-Fabrika yalnızca kendi maliyetine bakar. Denge birinci bölümdekiyle aynıdır:
+Çimentonun marjinal faydası $MF = 100 - Q$ olsun. Fabrika yalnızca kendi maliyetine bakar. Denge, birinci bölümdeki kuralla bulunur, yani $MF = MÖM$:
 
 $$100 - Q = 20 + Q$$
 

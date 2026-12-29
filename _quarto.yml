@@ -11,6 +11,7 @@ project:
     - fonts
     - covers
     - js
+    - lib
 website:
   title: "Erkam Sarı"
   description: "Public economics, political economy and the environment. Papers told briefly, and lecture notes with graphs you can move."
@@ -43,7 +44,7 @@ website:
         - section: "Çevre ve İklim Maliyesi I"
           href: dersler/iklim-1/index.qmd
           contents:
-            - text: "1  Piyasa dengesi"
+            - text: "1  Piyasalar"
               href: dersler/iklim-1/piyasa-dengesi.qmd
             - text: "2  Kamusal mallar"
               href: dersler/iklim-1/kamusal-mallar.qmd

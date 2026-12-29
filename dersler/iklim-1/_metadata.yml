@@ -7,3 +7,9 @@ page-navigation: true
 number-sections: false
 crossref:
   eq-prefix: Denklem
+body-classes: kitap
+format:
+  html:
+    html-math-method:
+      method: katex
+      url: /lib/katex/

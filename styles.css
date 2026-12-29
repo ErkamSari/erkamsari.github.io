@@ -133,3 +133,55 @@ nav.navbar{padding-left:0!important;padding-right:0!important}
 #quarto-sidebar .sidebar-item-section>.sidebar-item-container .menu-text{font-size:18px;font-weight:750}
 #quarto-sidebar .sidebar-item-toggle{display:none}
 section:has(.raf)>h2{margin-top:36px}
+
+/* kitap: ders bölümleri LaTeX görünümünde */
+@font-face{font-family:LM;src:url(fonts/lm-regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:LM;font-style:italic;src:url(fonts/lm-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:LM;font-weight:700;src:url(fonts/lm-bold.woff2) format("woff2");font-display:swap}
+@font-face{font-family:LM;font-weight:700;font-style:italic;src:url(fonts/lm-bold-italic.woff2) format("woff2");font-display:swap}
+.kitap main{font:400 20px/1.56 LM,"Latin Modern Roman",Georgia,serif;color:#1a1a1a}
+.kitap main>*,.kitap main section>*{max-width:780px}
+.kitap main p{margin:0 0 .95em;hyphens:auto}
+.kitap main h1.title{font:700 clamp(34px,4.2vw,46px)/1.12 LM,serif!important;letter-spacing:0;margin:6px 0 12px!important}
+.kitap .quarto-title{display:flex;flex-direction:column}.kitap .quarto-title .subtitle{order:-1;font:400 21px/1.3 LM,serif;color:#1a1a1a;margin:26px 0 0}
+.kitap #title-block-header .description{font-style:italic;font-size:21px;color:#4a4a4a}
+.kitap #title-block-header{border-bottom:1px solid #1a1a1a;padding-bottom:14px;margin-bottom:34px}
+.kitap main h2{font:700 29px/1.25 LM,serif;letter-spacing:0;margin:2.1em 0 .7em}
+.kitap main h3{font:700 22px/1.3 LM,serif;margin:1.7em 0 .55em}
+.kitap main .header-section-number{margin-right:.55em;color:inherit}
+.kitap .katex{font-size:1.06em}.kitap .katex-display{margin:1.15em 0;overflow-x:auto;overflow-y:hidden;padding:3px 0}
+.kitap .katex-display>.katex{font-size:1.1em}
+.kitap .tanim,.kitap .onerme,.kitap .sonuc,.kitap .sezgi,.kitap .not,.kitap .hata,.kitap .ispat,.kitap .hedef{font-size:1em;margin:1.7em 0;padding:0}
+.kitap .tanim,.kitap .onerme,.kitap .sonuc{background:none;border:1px solid #1a1a1a;padding:16px 22px 14px}
+.kitap .tanim>p,.kitap .onerme>p{font-style:italic}.kitap .tanim>p>strong:first-child,.kitap .onerme>p>strong:first-child{font-style:normal}
+.kitap .sonuc{border-width:2px 0;padding:14px 0 10px}
+.kitap .sezgi,.kitap .not,.kitap .hata{background:#f3f1ea;padding:15px 22px 13px;font-size:.95em}
+.kitap .hata{background:#f8ebe6}.kitap .not{background:none;padding:0 0 0 22px;color:#444}
+.kitap .hedef{border:0;border-bottom:0;font-style:italic}
+.kitap .ispat{padding-left:22px;position:relative}.kitap .ispat::after{content:"";float:right;width:10px;height:10px;border:1.3px solid #1a1a1a;margin:-1.7em 0 0}
+.kitap .tanim>:last-child,.kitap .onerme>:last-child,.kitap .sezgi>:last-child,.kitap .not>:last-child,.kitap .hata>:last-child,.kitap .sonuc>:last-child,.kitap .ispat>:last-child{margin-bottom:.1em}
+.kitap main table:not(.cg){font:400 18px/1.4 LM,serif;width:100%;margin:1.5em 0;border-top:2px solid #1a1a1a;border-bottom:2px solid #1a1a1a;caption-side:bottom}
+.kitap main table:not(.cg) th{border-bottom:1px solid #1a1a1a!important;font-weight:700}.kitap main table:not(.cg) td{border:0!important;padding:6px 10px}.kitap main table:not(.cg) th{padding:7px 10px}
+.kitap main table caption{color:#4a4a4a;font-size:17px;padding-top:10px;text-align:center}
+.kitap main table .katex{font-size:1em}
+.kitap main a{color:#1f4e8c}
+.kitap .callout{border:0!important;border-left:0!important;margin:-.2em 0 1.8em}.kitap .callout .callout-header{font:italic 400 19px LM,serif;padding:2px 0;color:#1f4e8c;background:none!important}.kitap .callout .callout-body{font-size:.96em;padding:8px 0 0 22px!important;border-left:1px solid #b9b5a8}
+.kitap .sekil{max-width:none!important;margin:2.4em 0}.kitap .sekil>p{font:400 17.5px/1.45 LM,serif;color:#333;text-align:center;max-width:680px;margin:14px auto 0}.kitap .sekil>p strong{color:#1a1a1a}
+.kitap .sekil .lab svg{background:#fff}.kitap .page-navigation a{font-family:LM,serif}
+.grafik{font-family:LM,serif;border-top:1px solid #1a1a1a;border-bottom:1px solid #1a1a1a;padding:16px 0 14px}
+.grafik svg{display:block;width:100%;height:auto;font-family:LM,serif;user-select:none;-webkit-user-select:none;overflow:visible}
+.grafik .halo{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.grafik .kumanda{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:center;margin-bottom:10px}
+.grafik .grup{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}.grafik .grup[hidden]{display:none}
+.grafik button{font:400 17px/1.2 LM,serif;color:#1a1a1a;background:#fff;border:1px solid #b9b5a8;padding:7px 12px 8px;cursor:pointer}
+.grafik button:hover{border-color:#1a1a1a}.grafik button[aria-pressed=true]{background:#1a1a1a;border-color:#1a1a1a;color:#fff}
+.grafik button:focus-visible,.grafik input:focus-visible{outline:3px solid #2f5d8a;outline-offset:2px}
+.grafik label{font-size:18px;min-width:9em}.grafik output{font-weight:700}.grafik input[type=range]{width:220px;accent-color:#1a1a1a;height:28px}
+.grafik .okuma{font-size:19px;line-height:1.5;text-align:center;min-height:3.1em;padding:10px 8px 0}
+.grafik .okuma>div{display:flex;flex-wrap:wrap;gap:2px 30px;justify-content:center}
+.grafik .anahtar{list-style:none;display:flex;flex-wrap:wrap;gap:2px 18px;justify-content:center;padding:0;margin:0 0 4px;font-size:16.5px}.grafik .anahtar i{display:inline-block;width:12px;height:12px;margin-right:6px}
+.tut{cursor:grab;touch-action:none;outline:none}.tut:active{cursor:grabbing}.tut .top{fill:#fff;stroke:#1a1a1a;stroke-width:2.2}.tut path{fill:none;stroke:#1a1a1a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tut:hover .top,.tut:focus-visible .top{fill:#ffe9a6}.tut:focus-visible .top{stroke-width:3.4}
+@media(max-width:760px){.kitap main{font-size:18.5px}.kitap main h2{font-size:25px}.kitap .tanim,.kitap .onerme{padding:13px 15px 11px}.kitap .sezgi,.kitap .hata{padding:13px 15px 11px}.kitap .not,.kitap .ispat{padding-left:12px}.kitap .katex-display>.katex{font-size:1.02em}.kitap main table:not(.cg){font-size:16.5px;display:block;overflow-x:auto}.kitap main table:not(.cg) td,.kitap main table:not(.cg) th{padding:5px 8px}.grafik button{font-size:16px;padding:8px 10px}.grafik .okuma{font-size:17px}.kitap .sekil>p{font-size:16.5px}}
+.bolum1 .header-section-number::before{content:"1."}
+@media(max-width:760px){.kitap .katex-display>.katex>.katex-html>.tag{position:static;display:inline-block;padding-left:1.1em}.kitap .katex-display>.katex{display:inline-block;min-width:100%}}
