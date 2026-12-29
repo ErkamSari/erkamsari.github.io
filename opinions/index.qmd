@@ -1,0 +1,6 @@
+---
+title: "Opinions"
+description: "Short pieces on economics and research."
+---
+
+The first one isn’t up yet.

@@ -1,0 +1,172 @@
+---
+title: "Pigou vergisi"
+subtitle: "Bölüm 6"
+description: "Doğru vergi kaç lira?"
+---
+
+::: {.hedef}
+**Bu bölümün sonunda** optimal vergi oranını bulabilecek, verginin kime ne kadara mal olduğunu hesaplayabilecek ve verginin neden en ucuz azaltımı kendiliğinden sağladığını gösterebileceksiniz.
+:::
+
+Kirliliği vergiyle azaltacağız. Vergi kaç lira olsun? "Ne kadar yüksek olursa o kadar iyi" diyebilirsiniz, çünkü yüksek vergi daha az kirlilik demektir.
+
+Bu cevap yanlış. Yüksek vergi, düşük vergi kadar zararlı olabilir.
+
+## Eksik fiyatı yerine koymak
+
+Üçüncü bölümden biliyoruz: fabrika $MÖM = 20 + Q$ maliyetine bakar ve 40 birim üretir. Balıkçının birim başına $D = 30$ TL zararını görmez. Etkin miktar 25 birimdir.
+
+::: {.tanim}
+**Pigou vergisi.** Bir faaliyetin başkalarına verdiği marjinal zarar kadar, o faaliyetten alınan birim vergi.
+:::
+
+Birim başına $t$ TL vergi koyalım. Fabrikanın her birim için ödediği artık $20 + Q + t$ olur. Yeni denge:
+
+$$100 - Q = 20 + Q + t$$
+
+$$2Q = 80 - t$$
+
+$$Q = \frac{80 - t}{2}$$ {#eq-qt}
+
+Etkin miktar da aynı biçimdeydi:
+
+$$Q^* = \frac{80 - D}{2}$$
+
+İkisinin eşit olması için tek bir vergi vardır.
+
+::: {.sonuc}
+**Pigou kuralı.** Optimal vergi marjinal zarara eşittir:
+$$t^* = D$$
+Zarar üretimle değişiyorsa vergi, **etkin miktardaki** marjinal zarara eşitlenir.
+:::
+
+Örneğimizde $t^* = 30$ TL ve $Q = (80 - 30)/2 = 25$.
+
+::: {.sekil}
+```{=html}
+<div class="lab" id="g"></div>
+```
+**Şekil 6.1.** Vergiyi değiştirin. Kırmızı alan refah kaybı, sarı alan vergi hasılatıdır. Vergi zararı geçince kayıp geri gelir.
+:::
+
+## Yanlış verginin bedeli
+
+Vergi $D$'den farklıysa üretim $Q^*$'dan sapar:
+
+$$Q - Q^* = \frac{80 - t}{2} - \frac{80 - D}{2} = \frac{D - t}{2}$$
+
+Kayıp, tabanı bu sapma, yüksekliği $D - t$ olan üçgendir:
+
+$$\text{Kayıp} = \frac{1}{2} \times \frac{D - t}{2} \times (D - t) = \frac{(D - t)^2}{4}$$ {#eq-vkayip}
+
+Kare iki şey söyler. Küçük hataların bedeli küçüktür: $t = 25$ iken kayıp yalnızca 6,25 TL. Ve fazlanın bedeli eksiğinkiyle aynıdır: $t = 60$ iken kayıp 225 TL, yani hiç vergi olmamasıyla aynı.
+
+## Vergiyi kim öder?
+
+Vergiyi fabrika yatırır. Ama fiyat da değişir. $t = 30$ iken:
+
+- Alıcının ödediği fiyat: $100 - 25 = 75$ TL. Önce 60 TL'ydi, 15 TL arttı.
+- Satıcının eline geçen: $75 - 30 = 45$ TL. Önce 60 TL'ydi, 15 TL azaldı.
+
+Yük yarı yarıya bölündü, çünkü bu örnekte talep ve arz eğrilerinin eğimleri eşit. Genel kural: fiyata daha az tepki verebilen taraf daha çok öder.
+
+## Refah hesabı
+
+| | Vergisiz ($Q = 40$) | $t = 30$ ($Q = 25$) |
+|:--|--:|--:|
+| Tüketici rantı | 800 | 312,5 |
+| Üretici rantı | 800 | 312,5 |
+| Vergi hasılatı | 0 | 750 |
+| Balıkçının zararı | −1200 | −750 |
+| **Toplam** | **400** | **625** |
+
+Alıcı ve fabrika kaybediyor. Devlet ve balıkçı kazanıyor. Toplam 225 TL artıyor: üçüncü bölümde bulduğumuz refah kaybı tam olarak bu kadardı.
+
+::: {.hata}
+**Sık yapılan hata.** Vergi hasılatı kayıp değildir. Alıcıdan ve satıcıdan devlete geçen paradır. Kaybolan, yalnızca üretilmeyen birimlerin değeridir.
+:::
+
+Hasılatın balıkçıya verilmesi de şart değildir. Etkin miktar için gereken, fabrikanın doğru fiyatı görmesidir. Paranın nereye gideceği ayrı bir karardır.
+
+## İki fabrika, tek vergi
+
+Beşinci bölümdeki soruya dönelim. Devlet, fabrikaların maliyetini bilmeden en ucuz paylaşımı nasıl bulur?
+
+Bu kez vergiyi ton emisyon başına koyalım: $\tau = 80$ TL. ($\tau$, "tau" okunur. Birim ürün vergisi $t$ ile karışmasın diye ayrı harf kullanıyoruz.)
+
+Fabrika bir ton azaltırsa 80 TL vergiden kurtulur. Azaltmanın maliyeti bundan düşükse azaltır. Yani $MAM = \tau$ olana kadar:
+
+$$2a_A = 80 \Rightarrow a_A = 40$$
+
+$$4a_B = 80 \Rightarrow a_B = 20$$
+
+Toplam 60 ton. Bu, beşinci bölümde türevle bulduğumuz en ucuz paylaşımın aynısı. Devlet kimseye maliyetini sormadı. Herkes aynı fiyatı gördüğü için marjinal maliyetler kendiliğinden eşitlendi.
+
+Bir üstünlüğü daha var: azaltmayı bırakmanın hiçbir noktası bedava değildir. Kalan her ton için vergi ödendiğinden, daha ucuz bir yöntem bulmak hep kazandırır.
+
+## Zorluklar
+
+1. **Zararı ölçmek.** $D$ kaç lira? Sağlığın, bir türün, elli yıl sonraki bir selin fiyatını bulmak gerekir.
+2. **Miktar garantisi yoktur.** Devlet fiyatı belirler, emisyonun ne kadar düşeceği fabrikaların maliyetine bağlıdır.
+3. **Gelir dağılımı.** Enerji vergisi, gelirinin büyük kısmını enerjiye harcayan yoksul haneleri oransal olarak daha çok etkileyebilir. Hasılatın nasıl kullanıldığı bu yüzden önemlidir.
+4. **Sınır ötesi kaçış.** Bir ülke vergi koyar, diğeri koymazsa üretim taşınabilir.
+
+## Özet
+
+- Optimal vergi, etkin miktardaki marjinal zarara eşittir.
+- Verginin fazlası da eksiği gibi refah kaybettirir.
+- Yük, alıcı ile satıcı arasında bölünür.
+- Tek bir emisyon vergisi, azaltımı en ucuz biçimde paylaştırır.
+
+## Sorular
+
+**1.** Zarar $D = 20$ TL. Optimal vergiyi, miktarı, alıcının ödediği fiyatı ve hasılatı bulun.
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+$t^* = 20$
+
+$Q = (80 - 20)/2 = 30$
+
+Alıcının ödediği: $100 - 30 = 70$ TL
+
+Hasılat: $20 \times 30 = 600$ TL
+:::
+
+**2.** Gerçek zarar 20 TL iken devlet yanlışlıkla 30 TL vergi koyarsa refah kaybı ne olur? Hiç vergi koymamaktan daha mı kötü?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+Kayıp $= (20 - 30)^2 / 4 = 25$ TL. Vergi olmasaydı kayıp $20^2 / 4 = 100$ TL olurdu. Yanlış vergi bu örnekte vergisizlikten iyidir.
+:::
+
+**3.** Emisyon vergisi 40 TL olursa iki fabrika toplam kaç ton azaltır? Devlet ne kadar toplar?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+$2a_A = 40$, $a_A = 20$. $4a_B = 40$, $a_B = 10$. Toplam azaltım 30 ton.
+
+Kalan emisyon $120 - 30 = 90$ ton. Hasılat $40 \times 90 = 3600$ TL.
+:::
+
+**4.** Zarar üretimle artıyor: $D = \frac{1}{2}Q$. Optimal vergi kaç TL?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+Üçüncü bölümün ikinci sorusundan $Q^* = 32$. Vergi etkin miktardaki zarara eşitlenir: $t^* = \frac{1}{2} \times 32 = 16$ TL.
+
+Kontrol: $Q = (80 - 16)/2 = 32$. Bugünkü miktardaki zarara ($\frac{1}{2} \times 40 = 20$) eşitleseydik vergi fazla olurdu.
+:::
+
+## Kaynaklar
+
+- Pigou, A. C. (1920). *The Economics of Welfare*. Macmillan.
+- Baumol, W. J. (1972). On taxation and the control of externalities. *American Economic Review*, 62(3), 307–322.
+
+```{=html}
+<script src="../../js/ders.js"></script><script>Ders.vergi("g")</script>
+```

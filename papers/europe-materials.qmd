@@ -1,0 +1,59 @@
+---
+title: "Europe uses less material at home. Count its imports and it uses far more"
+description: "Between 2000 and 2017 the two standard ways of measuring material use moved in opposite directions."
+date: 2021-03-01
+rank: 1
+kind: "Paper, 2021"
+cover: "covers/materials.svg"
+image: ../covers/materials.png
+---
+
+::: {.by}
+With Etem Karakaya and Sedat Alataş. *Resources Policy*, 2021
+:::
+
+How much stuff does Europe use? It depends on what you count.
+
+You can count the material used inside the economy. That is **domestic material consumption**. Or you can count everything dug up anywhere in the world to make what Europeans finally buy. That is the **material footprint**.
+
+We followed both for 27 EU countries.
+
+```{=html}
+<div class="lab" id="lines"></div>
+```
+
+By the first measure, Europe looks like it is learning to live with less: 435 million tonnes less in 2018 than in 2000. By the second, it used 2,150 million tonnes more in 2017 than in 2000.
+
+## What pushes it up
+
+We split each change into four parts: population, income, the share of industry in the economy, and how much material industry uses for each unit it produces.
+
+```{=html}
+<div class="lab" id="drivers"></div>
+```
+
+Income is the biggest push in both, with population a distant second. The shrinking share of industry pulls both down.
+
+The two measures part ways on the last bar. At home, industry got by with much less material per unit. In the footprint, that saving disappears and turns into an increase. The likely reason is that part of the heavy work moved abroad.
+
+## Why it matters
+
+If you judge Europe by what it uses at home, you may be rewarding it for moving the problem somewhere else. Climate policy has to look at what is consumed too. That is the case for tools such as a carbon border adjustment or a charge on carbon-intensive materials.
+
+```{=html}
+<script src="../js/europe.js"></script><script src="../js/graphs.js"></script><script>lines("lines");drivers("drivers")</script>
+```
+
+::: {.cite}
+**The paper.** Karakaya, E., Sarı, E. and Alataş, S. (2021). What drives material use in the EU? Evidence from club convergence and decomposition analysis on domestic material consumption and material footprint. *Resources Policy*, 70, 101904. [Read it at the journal](https://doi.org/10.1016/j.resourpol.2020.101904)
+:::
+
+::: {.more}
+**Next**
+
+[![](../covers/finance.svg)](financial-inclusion.qmd)
+[Access to finance is growing in Turkey. The gap between provinces isn’t closing](financial-inclusion.qmd)
+
+[![](../covers/spending.svg)](public-spending.qmd)
+[Of nine kinds of public spending in Turkey, only two are evening out](public-spending.qmd)
+:::

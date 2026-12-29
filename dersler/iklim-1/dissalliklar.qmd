@@ -1,0 +1,159 @@
+---
+title: "Dışsallıklar"
+subtitle: "Bölüm 3"
+description: "Fiyatın içinde olmayan zarar"
+---
+
+::: {.hedef}
+**Bu bölümün sonunda** özel maliyet ile sosyal maliyeti ayırabilecek, etkin üretim miktarını bulabilecek ve dışsallığın yol açtığı refah kaybını hesaplayabileceksiniz.
+:::
+
+Birinci bölümdeki çimento fabrikası nehrin kıyısında. Üretirken nehre atık bırakıyor. Aşağıda balıkçılar var.
+
+İlk tepki şudur: kirlilik kötüdür, öyleyse fabrika kapatılsın. Bu cevap doğru mu? Kapatırsak nehir temizlenir, ama çimento da kalmaz. Doğru miktar sıfır mı, 40 mı, yoksa arada bir yer mi?
+
+## Kimsenin ödemediği maliyet
+
+::: {.tanim}
+**Dışsallık.** Bir kişinin veya firmanın kararının, başkasını fiyata yansımadan etkilemesi. Zarar veriyorsa **negatif**, yarar sağlıyorsa **pozitif** dışsallıktır.
+:::
+
+"Fiyata yansımadan" kısmı önemlidir. Komşunuz evi pahalıya alırsa sizi etkiler ama bu piyasanın içindedir. Fabrikanın balıkçıya verdiği zarar ise hiçbir faturada görünmez.
+
+$D$, bir birim çimentonun balıkçılara verdiği zarar olsun. Buna **marjinal zarar** diyoruz. Örneğimizde her birim için sabit: $D = 30$ TL.
+
+Üç maliyeti ayıralım:
+
+- **Marjinal özel maliyet ($MÖM$):** fabrikanın kendi cebinden ödediği. $MÖM = 20 + Q$.
+- **Marjinal zarar ($D$):** başkalarının üstlendiği. $D = 30$.
+- **Marjinal sosyal maliyet ($MSM$):** ikisinin toplamı.
+
+$$MSM = MÖM + D$$
+
+$$MSM = 20 + Q + 30 = 50 + Q$$ {#eq-msm}
+
+## Piyasa kaç birim üretir?
+
+Fabrika yalnızca kendi maliyetine bakar. Denge birinci bölümdekiyle aynıdır:
+
+$$100 - Q = 20 + Q$$
+
+$$Q_p = 40$$
+
+$Q_p$ piyasanın seçtiği miktardır.
+
+## Toplum kaç birim istemeli?
+
+Kural değişmiyor: son birimin faydası maliyetine eşit olmalı. Ama bu kez maliyetin **tamamına** bakıyoruz, yani $MF = MSM$:
+
+$$100 - Q = 50 + Q$$
+
+$$2Q = 50$$
+
+$$Q^* = 25$$
+
+Cevap ne 40 ne sıfır. İlk 25 birim, verdiği zarar hesaba katıldığında bile ettiği değere fazlasıyla değer. Sonraki 15 birim değmez.
+
+::: {.sonuc}
+**Optimal kirlilik sıfır değildir.** Bir miktar kirliliği, yanında gelen üretim daha değerli olduğu için kabul ederiz. Asıl soru "kirlilik var mı?" değil, "son birim zararına değiyor mu?" sorusudur.
+:::
+
+## Kaybı ölçelim
+
+Fazladan üretilen her birimde toplumun kaybı $MSM - MF$ kadardır. $Q = 40$ noktasında:
+
+$$MSM - MF = (50 + 40) - (100 - 40) = 90 - 60 = 30$$
+
+Bu fark $Q = 25$ noktasında sıfıra iner. Aradaki alan bir üçgendir:
+
+$$\text{Kayıp} = \frac{1}{2} \times (40 - 25) \times 30 = 225$$
+
+::: {.sekil}
+```{=html}
+<div class="lab" id="g"></div>
+```
+**Şekil 3.1.** Birim zararı değiştirin. Sıfırın altına inerseniz dışsallık pozitif olur ve piyasa az üretir.
+:::
+
+Grafiği oynatınca kaybın zarardan daha hızlı büyüdüğünü görürsünüz. Nedenini cebirle gösterelim. Herhangi bir $D$ için:
+
+$$100 - Q = 20 + Q + D$$
+
+$$Q^* = \frac{80 - D}{2}$$
+
+$$Q_p - Q^* = 40 - \frac{80 - D}{2} = \frac{D}{2}$$
+
+$$\text{Kayıp} = \frac{1}{2} \times \frac{D}{2} \times D = \frac{D^2}{4}$$ {#eq-kayip}
+
+Zarar iki katına çıkarsa kayıp dört katına çıkar.
+
+## Pozitif dışsallık
+
+Arıcının arıları komşu bahçedeki ağaçları tozlaştırır. Arıcı bunun için para almaz. Bir birim bal başkalarına $E = 20$ TL yarar sağlasın. Bu kez faydanın bir kısmı eksik sayılır. Özel fayda $80 - Q$ ise sosyal fayda $100 - Q$ olur. Maliyet $20 + Q$ olsun.
+
+Piyasa: $80 - Q = 20 + Q$, yani $Q_p = 30$.
+
+Toplum: $100 - Q = 20 + Q$, yani $Q^* = 40$.
+
+Negatif dışsallıkta piyasa çok, pozitif dışsallıkta az üretir.
+
+::: {.hata}
+**Sık yapılan hata.** Refah kaybı, toplam zarar değildir. $Q = 40$ iken toplam zarar $30 \times 40 = 1200$ TL'dir. Refah kaybı ise 225 TL'dir. Çünkü zararın bir kısmı, ondan daha değerli bir üretimin karşılığıdır.
+:::
+
+## Kim düzeltecek?
+
+Sorunun kaynağı bellidir: zararın fiyatı yok. Çözümler bu boşluğu farklı yollarla doldurur.
+
+- Taraflar pazarlık edebilir ([Bölüm 4](coase-pazarligi.qmd)).
+- Devlet sınır koyabilir ([Bölüm 5](komuta-ve-kontrol.qmd)).
+- Devlet zararı fiyatlandırabilir ([Bölüm 6](pigou-vergisi.qmd) ve [Bölüm 7](pigou-subvansiyonu.qmd)).
+- Devlet miktarı belirleyip fiyatı piyasaya bırakabilir ([Bölüm 8](emisyon-ticareti.qmd)).
+
+## Özet
+
+- Dışsallık, fiyata yansımayan etkidir.
+- Etkin miktar $MF = MSM$ noktasındadır.
+- Negatif dışsallıkta piyasa fazla, pozitif dışsallıkta az üretir.
+- Doğrusal örnekte refah kaybı zararın karesiyle büyür.
+
+## Sorular
+
+**1.** Birim zarar $D = 20$ TL olsun. $Q^*$ ve refah kaybını bulun.
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+$100 - Q = 40 + Q$, yani $Q^* = 30$.
+
+Kayıp $= \frac{1}{2} \times (40 - 30) \times 20 = 100$ TL. @eq-kayip ile de aynı sonuç çıkar: $20^2 / 4 = 100$.
+:::
+
+**2.** Zarar sabit değil, üretimle artıyor: $D = \frac{1}{2}Q$. $Q^*$ ve refah kaybı nedir?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+$MSM = 20 + Q + \frac{1}{2}Q = 20 + 1{,}5Q$
+
+$100 - Q = 20 + 1{,}5Q$, $80 = 2{,}5Q$, yani $Q^* = 32$.
+
+$Q = 40$ noktasında $MSM = 80$, $MF = 60$, fark 20 TL. Kayıp $= \frac{1}{2} \times 8 \times 20 = 80$ TL.
+:::
+
+**3.** Fabrika kapatılırsa ($Q = 0$) toplum ne kaybeder? Hiç müdahale edilmemesinden daha mı iyi, daha mı kötü?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+$Q = 0$ noktasında $MF - MSM = 100 - 50 = 50$ TL. Kayıp $= \frac{1}{2} \times 25 \times 50 = 625$ TL. Müdahale edilmezse kayıp 225 TL'dir. Bu örnekte fabrikayı kapatmak, hiçbir şey yapmamaktan daha kötüdür.
+:::
+
+## Kaynaklar
+
+- Pigou, A. C. (1920). *The Economics of Welfare*. Macmillan.
+- Baumol, W. J. ve Oates, W. E. (1988). *The Theory of Environmental Policy* (2. baskı). Cambridge University Press.
+
+```{=html}
+<script src="../../js/ders.js"></script><script>Ders.dissal("g")</script>
+```

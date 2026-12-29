@@ -1,0 +1,164 @@
+---
+title: "Komuta ve kontrol"
+subtitle: "Bölüm 5"
+description: "Herkese aynı kural neden pahalıdır?"
+---
+
+::: {.hedef}
+**Bu bölümün sonunda** azaltım maliyetini okuyabilecek, eşit kesintinin neden pahalı olduğunu gösterebilecek ve standartların ne zaman doğru araç olduğunu tartışabileceksiniz.
+:::
+
+Bölgede iki fabrika var. Toplam emisyonu yarıya indirmek istiyoruz. En adil ve en basit yol belli: ikisi de yarıya insin.
+
+Adil görünüyor. Ama aynı temizliğe gereğinden fazla para ödüyor olabiliriz.
+
+## Üretimden emisyona
+
+Şimdiye kadar kirliliği azaltmanın tek yolu az üretmekti. Gerçekte fabrika filtre takabilir, yakıt değiştirebilir, kazanını yenileyebilir. Bu yüzden artık üretimi değil, doğrudan **emisyonu** izleyeceğiz.
+
+::: {.tanim}
+**Azaltım ($a$).** Hiç önlem alınmadığında çıkacak emisyondan yapılan indirim, ton olarak.
+
+**Marjinal azaltım maliyeti ($MAM$).** Bir ton daha azaltmanın maliyeti.
+:::
+
+İki fabrikamız $A$ ve $B$. Önlem alınmazsa her biri 60 ton salar, toplam 120 ton. Azaltım maliyetleri:
+
+$$M_A = a_A^2 \qquad MAM_A = 2a_A$$ {#eq-mama}
+
+$$M_B = 2a_B^2 \qquad MAM_B = 4a_B$$ {#eq-mamb}
+
+$M$ toplam azaltım maliyeti, $MAM$ onun türevidir. İkisinde de ilk tonlar ucuz, sonrakiler pahalıdır: önce kolay işler yapılır. $B$ eski bir fabrikadır, aynı azaltım ona iki kat pahalıya gelir.
+
+## Komuta ve kontrol nedir?
+
+::: {.tanim}
+**Komuta ve kontrol.** Devletin ne yapılacağını doğrudan emretmesi ve uymayana ceza vermesi.
+:::
+
+Başlıca türleri:
+
+- **Emisyon standardı:** "En çok 30 ton salabilirsin."
+- **Teknoloji standardı:** "Şu filtreyi takacaksın."
+- **Çevre kalitesi standardı:** "Nehirdeki madde şu düzeyi aşmayacak."
+
+## Eşit kesintinin faturası
+
+Devlet 60 ton azaltım istiyor ve herkese eşit paylaştırıyor: $a_A = a_B = 30$.
+
+$$M_A = 30^2 = 900$$
+
+$$M_B = 2 \times 30^2 = 1800$$
+
+$$M_A + M_B = 2700$$
+
+Son tonların maliyetine bakalım:
+
+$$MAM_A = 2 \times 30 = 60$$
+
+$$MAM_B = 4 \times 30 = 120$$
+
+$B$ son tonu 120 TL'ye azaltıyor. $A$ bir ton daha azaltsa yaklaşık 60 TL öder. $B$ bir ton az, $A$ bir ton çok azaltırsa hava aynı kalır, toplum yaklaşık 60 TL kazanır. Demek ki eşit paylaşım en ucuz yol değildir.
+
+## En ucuz paylaşım
+
+Toplam azaltım 60 ton olacak: $a_B = 60 - a_A$. Bunu toplam maliyete koyalım:
+
+$$M = a_A^2 + 2(60 - a_A)^2$$
+
+En düşük maliyet için $a_A$'ya göre türev alıp sıfıra eşitleyelim:
+
+$$2a_A - 4(60 - a_A) = 0$$
+
+$$6a_A = 240$$
+
+$$a_A = 40, \qquad a_B = 20$$
+
+Türevin ilk satırına dikkat edin. $2a_A$ tam olarak $MAM_A$, $4(60 - a_A)$ ise $MAM_B$'dir. Yani koşul şudur:
+
+::: {.sonuc}
+**Eş-marjinal ilke.** Belli bir azaltımın en ucuz yolu, bütün kirleticilerin marjinal azaltım maliyetinin eşit olduğu paylaşımdır:
+$$MAM_A = MAM_B$$
+:::
+
+Örneğimizde ikisi de 80 TL'dir. Maliyet:
+
+$$M = 40^2 + 2 \times 20^2 = 1600 + 800 = 2400$$
+
+Eşit kesintiden 300 TL ucuz, temizlik aynı.
+
+::: {.sekil}
+```{=html}
+<div class="lab" id="g"></div>
+```
+**Şekil 5.1.** 60 tonluk azaltımı iki fabrika arasında paylaştırın. Taralı alanlar her fabrikanın toplam maliyetidir.
+:::
+
+## Devlet neden doğrudan 40 ve 20 demiyor?
+
+Diyebilir, ama bunun için her fabrikanın maliyet eğrisini bilmesi gerekir. Fabrikaya sorarsa "benim için çok pahalı" cevabını alır, çünkü yüksek maliyet söylemek daha az yük demektir. Yüzlerce fabrika olduğunda bu bilgi toplanamaz.
+
+Standartların iki zayıf yanı daha vardır:
+
+**Sınırın altına inmenin ödülü yoktur.** Sınırı 30 ton olan fabrika 29 tona inmek için bir şey yapmaz.
+
+**Teknoloji standardı yeniliği dondurabilir.** Belli bir filtre zorunluysa daha iyisini aramanın anlamı kalmaz.
+
+## Ne zaman yine de doğru araçtır?
+
+- **Zarar çok yüksek ve aniyse.** Zehirli bir atıkta "parasını öde, sal" denmez. Yasaklanır.
+- **Yer önemliyse.** Bir okulun yanındaki tek baca için ortalama değil, o bacanın kendisi önemlidir.
+- **Ölçmek zorsa.** Milyonlarca aracın egzozunu tek tek ölçmek yerine üreticiye standart koymak daha kolaydır.
+- **Kirleticiler birbirine benziyorsa.** Maliyetler yakınsa eşit kesintinin fazladan faturası küçüktür.
+
+::: {.hata}
+**Sık yapılan hata.** "Komuta ve kontrol işe yaramaz." İşe yarar: emisyon gerçekten düşer. Eleştiri etkisiz olduğu değil, aynı sonucu gereğinden pahalıya almasıdır.
+:::
+
+## Özet
+
+- Azaltımın maliyeti fabrikadan fabrikaya değişir.
+- Eşit kesinti, maliyetler farklıysa pahalıdır.
+- En ucuz paylaşımda marjinal azaltım maliyetleri eşittir.
+- Devletin bu paylaşımı emirle bulması için sahip olmadığı bilgiye ihtiyacı vardır.
+
+## Sorular
+
+**1.** $MAM_A = a_A$ ve $MAM_B = 3a_B$ olsun. Toplam 40 ton azaltılacak. En ucuz paylaşımı bulun.
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+Koşul: $a_A = 3a_B$ ve $a_A + a_B = 40$.
+
+$4a_B = 40$, yani $a_B = 10$, $a_A = 30$. Marjinal maliyet ikisinde de 30 TL.
+:::
+
+**2.** Bir önceki soruda eşit kesintinin (20'şer ton) fazladan maliyeti ne kadardır? Toplam maliyetler $\frac{1}{2}a_A^2$ ve $\frac{3}{2}a_B^2$.
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+Eşit: $\frac{1}{2} \times 400 + \frac{3}{2} \times 400 = 200 + 600 = 800$ TL.
+
+En ucuz: $\frac{1}{2} \times 900 + \frac{3}{2} \times 100 = 450 + 150 = 600$ TL.
+
+Fark 200 TL.
+:::
+
+**3.** İki fabrikanın maliyet eğrisi aynı olsaydı eşit kesinti hakkında ne derdik?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+Eşit kesinti aynı zamanda en ucuz paylaşım olurdu, çünkü eşit azaltımda marjinal maliyetler de eşit olurdu. Sorun eşitlikte değil, farklı fabrikalara aynı davranmaktadır.
+:::
+
+## Kaynaklar
+
+- Baumol, W. J. ve Oates, W. E. (1988). *The Theory of Environmental Policy* (2. baskı). Cambridge University Press.
+- Kolstad, C. D. *Environmental Economics*. Oxford University Press. Düzenleme araçları bölümleri.
+
+```{=html}
+<script src="../../js/ders.js"></script><script>Ders.standart("g")</script>
+```

@@ -1,0 +1,57 @@
+---
+title: "Of nine kinds of public spending in Turkey, only two are evening out"
+description: "Does the state spend the same on you wherever you live? Pick a province and a type of spending."
+date: 2021-11-01
+rank: 3
+kind: "Paper, 2021"
+cover: "covers/spending.svg"
+image: ../covers/spending.png
+---
+
+::: {.by}
+With Sedat Alataş. *Social Indicators Research*, 2021
+:::
+
+Does the state spend the same on a person in Bursa as on a person in Bayburt? If not, is the difference at least shrinking?
+
+We followed public spending per person in all 81 provinces from 2004 to 2018, in total and in nine categories.
+
+Only two categories are heading to one common level: social protection and environmental protection. The other seven, and the total, split into groups of provinces going to different levels. Group 1 gets the most per person.
+
+```{=html}
+<div class="lab" id="map"></div>
+```
+
+## The east gets more, but look at what for
+
+In total spending, eastern provinces are mostly in the groups that get more per person, and western ones in the groups that get less. That is not simply help for poorer regions. Defence, together with economic affairs, does the most to split the country, and defence spending is concentrated in the east and along the land borders.
+
+Now switch the map to health. Much of the southeast drops to the lowest group.
+
+## What the two that work have in common
+
+Social protection is paid by rules: if your household income is below a set line, you qualify, wherever you live. That may be why it evens out. Environmental protection evens out too, but the amounts are tiny.
+
+## Why it matters
+
+Education, health and economic affairs decide how a province grows. Those are the ones we would put first, and the way social protection is shared out, by objective criteria, is a good place to start.
+
+*Environmental protection covers 67 provinces, so it isn't on the map.*
+
+```{=html}
+<script src="../js/turkey.js"></script><script src="../js/graphs.js"></script><script>turkey("map",["TPE","EDU","HEA","DEF","POS","EA","GPS","RCR","SP"])</script>
+```
+
+::: {.cite}
+**The paper.** Alataş, S. and Sarı, E. (2021). An empirical investigation on regional disparities in public expenditures: Province level evidence from Turkey. *Social Indicators Research*, 158(1), 217–240. [Read it at the journal](https://doi.org/10.1007/s11205-021-02691-x)
+:::
+
+::: {.more}
+**Next**
+
+[![](../covers/energy.svg)](energy-and-materials.qmd)
+[Being good with energy doesn’t always make a country good with materials](energy-and-materials.qmd)
+
+[![](../covers/materials.svg)](europe-materials.qmd)
+[Europe uses less material at home. Count its imports and it uses far more](europe-materials.qmd)
+:::

@@ -1,0 +1,36 @@
+---
+title: "Erkam Sarı"
+pagetitle: "CV"
+description: "Assistant Professor of Public Finance, Aydın Adnan Menderes University"
+---
+
+I work in public economics, with interests in political economy and in environmental and climate economics.
+
+## Position
+
+- **2026–** Assistant Professor of Public Finance, Aydın Adnan Menderes University
+
+## Education
+
+- **2017–2023** PhD in Public Finance, Aydın Adnan Menderes University
+- **2014–2017** MA in Public Finance, Aydın Adnan Menderes University
+- **2007–2013** BA in Public Finance, Hacettepe University
+
+## Publications
+
+- Financial inclusion in Turkey: unpacking the provincial inequality and its determinants. With S. Takmaz and S. Alataş. *Applied Economics Letters*, 31(7), 2024. [In short](papers/financial-inclusion.qmd)
+- An empirical investigation on regional disparities in public expenditures: Province level evidence from Turkey. With S. Alataş. *Social Indicators Research*, 158(1), 2021. [In short](papers/public-spending.qmd)
+- The potential of material productivity alongside energy productivity in climate mitigation: Evidence from convergence tests in the EU28. With S. Alataş and E. Karakaya. *Resources, Conservation and Recycling*, 167, 2021. [In short](papers/energy-and-materials.qmd)
+- What drives material use in the EU? Evidence from club convergence and decomposition analysis on domestic material consumption and material footprint. With E. Karakaya and S. Alataş. *Resources Policy*, 70, 2021. [In short](papers/europe-materials.qmd)
+
+More, including work in Turkish, on [ORCID](https://orcid.org/0000-0001-5157-3173).
+
+## Award
+
+- Best Paper, ICE-TEA 2021, Turkish Economic Association conference
+
+## Teaching
+
+- Environmental and Climate Public Finance I and II (undergraduate). [Lecture notes, in Turkish](dersler/index.qmd)
+- Public Finance Seminars (undergraduate)
+- Econometrics (master’s)

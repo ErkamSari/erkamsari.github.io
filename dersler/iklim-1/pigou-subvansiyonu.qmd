@@ -1,0 +1,142 @@
+---
+title: "Pigou sübvansiyonu"
+subtitle: "Bölüm 7"
+description: "Kirletmeyene para vermek vergiyle aynı mı?"
+---
+
+::: {.hedef}
+**Bu bölümün sonunda** azaltım sübvansiyonunun fabrikanın kararını nasıl değiştirdiğini gösterebilecek, vergiyle aynı ve farklı yanlarını ayırabilecek ve uzun dönemde neden farklı sonuç verdiklerini açıklayabileceksiniz.
+:::
+
+Vergi kimsenin hoşuna gitmez. Kirletenden para almak yerine, kirletmeyene para versek? Fabrika memnun, balıkçı memnun, nehir temiz.
+
+Kısa dönemde bu fikir tam olarak çalışır. Uzun dönemde ise kirliliği artırabilir.
+
+## Fabrikanın hesabı
+
+Devlet, azaltılan her ton için $s$ TL ödesin. $a$ ton azaltan fabrikanın kazancı, aldığı ödemeden azaltım maliyetinin çıkarılmasıyla bulunur. $A$ fabrikası için:
+
+$$K_A = s \cdot a_A - a_A^2$$
+
+Türev alıp sıfıra eşitleyelim:
+
+$$s - 2a_A = 0$$
+
+$$2a_A = s$$
+
+Sol taraf $MAM_A$'dır. Fabrika, bir ton daha azaltmanın maliyeti ödemeye eşit olana kadar azaltır. Vergide de koşul $MAM = \tau$ idi.
+
+::: {.sonuc}
+**Eşdeğerlik.** Ton başına $s = \tau$ ise, var olan bir fabrika sübvansiyonda da vergide de aynı miktarı azaltır.
+:::
+
+Neden? Vergide bir ton salmak 80 TL ödemek demektir. Sübvansiyonda bir ton salmak, alabileceği 80 TL'den vazgeçmek demektir. İkinci durum da bir maliyettir: **fırsat maliyeti**.
+
+## Sayılarla
+
+$s = 80$ TL olsun. $a_A = 40$, $a_B = 20$: yine en ucuz paylaşım.
+
+| | A | B | Devlet |
+|:--|--:|--:|--:|
+| Azaltım (ton) | 40 | 20 | |
+| Azaltım maliyeti | 1600 | 800 | |
+| Alınan sübvansiyon | 3200 | 1600 | −4800 |
+| **Sübvansiyonla kazanç** | **1600** | **800** | **−4800** |
+| **80 TL vergiyle kazanç** | **−3200** | **−4000** | **+4800** |
+
+Vergi satırını kontrol edelim. $A$ kalan 20 ton için $80 \times 20 = 1600$ TL vergi öder, 1600 TL azaltım maliyetiyle birlikte 3200 TL eder. $B$ kalan 40 ton için 3200 TL vergi ve 800 TL azaltım maliyeti öder, toplam 4000 TL.
+
+Hava iki durumda da aynı. Paranın yönü tamamen ters.
+
+::: {.sekil}
+```{=html}
+<div class="lab" id="g"></div>
+```
+**Şekil 7.1.** Aracı ve tutarı değiştirin. Azaltım aynı kalır, kazananlar değişir.
+:::
+
+## Uzun dönem: kim piyasada kalır?
+
+Şimdi dönemlik 1000 TL zarar eden, maliyet yapısı $A$ ile aynı olan eski bir $C$ fabrikası düşünelim.
+
+- **Araç yoksa** $C$ kapanır. Emisyonu sıfır olur.
+- **Vergi varsa** $C$'nin zararı 4200 TL'ye çıkar. Kapanır. Emisyonu sıfır olur.
+- **Sübvansiyon varsa** $C$ 40 ton azaltır ve net 1600 TL kazanır: $-1000 + 1600 = 600$ TL. Artık kârlıdır. **Açık kalır ve 20 ton salar.**
+
+Sübvansiyon her fabrikayı daha temiz, ama fabrika sayısını daha fazla yapar. Fabrika sayısındaki artış yeterince büyükse toplam emisyon yükselir.
+
+::: {.sonuc}
+**Kısa ve uzun dönem.** Vergi ile sübvansiyon marjinal kararı aynı biçimde etkiler. Ortalama kârı zıt yönde etkiler: vergi sektörü küçültür, sübvansiyon büyütür.
+:::
+
+## Diğer sorunlar
+
+**Başlangıç noktası oyunu.** Azaltım "neye göre" ölçülecek? $A$ geçmiş emisyonunu 60 yerine 80 ton gösterirse, hiçbir şey yapmadan 20 ton azaltmış sayılır ve fazladan $80 \times 20 = 1600$ TL alır.
+
+**Zaten yapılacak olana ödeme.** Fabrika kazanını nasılsa yenileyecekse, ödenen para yeni bir azaltım satın almaz.
+
+**Finansman.** 4800 TL bir yerden toplanacak. Başka vergilerle toplanıyorsa o vergilerin de refah kaybı vardır.
+
+**Kim ödüyor?** Vergide kirleten öder. Sübvansiyonda vergi mükellefi öder.
+
+## Sübvansiyon ne zaman doğru araçtır?
+
+Pozitif dışsallık varsa. Üçüncü bölümdeki arıcıyı hatırlayın: piyasa 30 birim üretiyordu, etkin miktar 40 birimdi, her birim başkalarına $E = 20$ TL yarar sağlıyordu. Birim başına $s = E = 20$ TL ödersek arıcının maliyeti $20 + Q - 20 = Q$ olur:
+
+$$80 - Q = Q$$
+
+$$Q = 40$$
+
+Etkin miktara ulaştık. Yeni bir temiz teknoloji geliştirmek de böyledir: bulan firma kazanır, ama başkaları da ondan öğrenir. Bu yüzden iktisatçılar genellikle kirliliğe vergi, temiz teknoloji araştırmasına destek önerir. İki sorun vardır ve her birinin kendi aracı olmalıdır.
+
+::: {.hata}
+**Sık yapılan hata.** "Sübvansiyon fabrikayı kirletmeye teşvik eder." Tek bir fabrika için yanlıştır, fabrika azaltır. Doğru olan şudur: sübvansiyon, kapanacak fabrikaların açık kalmasına yol açar.
+:::
+
+## Özet
+
+- $s = \tau$ ise var olan fabrikalar aynı miktarı azaltır.
+- Vergide devlet kazanır, sübvansiyonda fabrika.
+- Uzun dönemde sübvansiyon sektörü büyütür ve toplam emisyonu artırabilir.
+- Pozitif dışsallıkta sübvansiyon doğru araçtır.
+
+## Sorular
+
+**1.** $s = 40$ TL için her fabrikanın azaltımını, kazancını ve devletin ödemesini bulun.
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+$a_A = 20$, $a_B = 10$.
+
+$K_A = 40 \times 20 - 20^2 = 400$ TL.
+
+$K_B = 40 \times 10 - 2 \times 10^2 = 200$ TL.
+
+Devlet $40 \times 30 = 1200$ TL öder.
+:::
+
+**2.** $C$ fabrikası dönemlik 2000 TL zarar etseydi $s = 80$ onu açık tutar mıydı?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+Net kazancı $-2000 + 1600 = -400$ TL olurdu. Kapanırdı. Sübvansiyon yalnızca zararı 1600 TL'den az olan fabrikaları açık tutar.
+:::
+
+**3.** Devlet eski araçları hurdaya çıkarana ödeme yapıyor. Bu bölümdeki hangi sorunlar ortaya çıkabilir?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+Zaten hurdaya gidecek araçlara ödeme yapılır. Ödemeyi almak için eski araç tutmak kârlı hale gelebilir. Yeni araç ucuzladığı için toplam araç sayısı artabilir. Finansman da başka vergilerden gelir.
+:::
+
+## Kaynaklar
+
+- Baumol, W. J. ve Oates, W. E. (1988). *The Theory of Environmental Policy* (2. baskı). Cambridge University Press. Vergi ve sübvansiyonun karşılaştırıldığı bölüm.
+- Kolstad, C. D. *Environmental Economics*. Oxford University Press.
+
+```{=html}
+<script src="../../js/ders.js"></script><script>Ders.subvansiyon("g")</script>
+```

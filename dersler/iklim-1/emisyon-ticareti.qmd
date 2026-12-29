@@ -1,0 +1,170 @@
+---
+title: "Emisyon ticareti"
+subtitle: "Bölüm 8"
+description: "Miktarı devlet, fiyatı piyasa belirler"
+---
+
+::: {.hedef}
+**Bu bölümün sonunda** izin fiyatının nasıl oluştuğunu hesaplayabilecek, ticaretin iki tarafa da neden kazandırdığını gösterebilecek ve emisyon ticaretini vergiyle karşılaştırabileceksiniz.
+:::
+
+Kirletme hakkını alıp satmak kulağa kötü geliyor. Parası olan kirletsin mi?
+
+Önce şuna dikkat edelim: toplam miktar sabitse, birinin sattığı izni bir başkası satın alır, ama havaya giden toplam değişmez. O halde ticaret neyi değiştirir? Temizliğin faturasını.
+
+## Sistem nasıl kurulur?
+
+::: {.tanim}
+**Emisyon ticaret sistemi (ETS).** Devlet toplam emisyona bir **üst sınır** koyar, bu sınır kadar **izin** çıkarır ve izinlerin alınıp satılmasına izin verir. Her izin bir ton salma hakkıdır.
+:::
+
+Dört adım vardır:
+
+1. Üst sınır belirlenir.
+2. İzinler dağıtılır: bedava ya da açık artırmayla.
+3. Firmalar aralarında ticaret yapar.
+4. Dönem sonunda her firma saldığı ton kadar izin teslim eder. Edemeyen ceza öder.
+
+Vergide devlet fiyatı seçer, miktar piyasadan çıkar. Burada devlet miktarı seçer, fiyat piyasadan çıkar.
+
+## Fiyat nasıl oluşur?
+
+Aynı iki fabrika. Önlem alınmazsa toplam 120 ton. Üst sınır 60 izin, her fabrikaya 30 izin bedava dağıtılıyor. Toplam 60 ton azaltım gerekiyor.
+
+$p$ iznin fiyatı olsun. Fabrika bir ton azaltırsa bir izin satabilir ya da bir izin almaktan kurtulur. İki durumda da kazancı $p$ olur. Öyleyse $MAM = p$ olana kadar azaltır:
+
+$$2a_A = p \Rightarrow a_A = \frac{p}{2}$$
+
+$$4a_B = p \Rightarrow a_B = \frac{p}{4}$$
+
+Toplam azaltım 60 olmalı:
+
+$$\frac{p}{2} + \frac{p}{4} = 60$$
+
+$$\frac{3p}{4} = 60$$
+
+$$p = 80$$ {#eq-p}
+
+$a_A = 40$ ve $a_B = 20$. Üçüncü kez aynı paylaşıma vardık. Beşinci bölümde türevle, altıncı bölümde vergiyle, burada piyasayla.
+
+## Ticaret kime ne kazandırır?
+
+$A$ 40 ton azaltır, 20 ton salar. 30 izni vardır, 10 tanesini satar. $B$ 20 ton azaltır, 40 ton salar. 30 izni vardır, 10 izin alır.
+
+| | A | B | Toplam |
+|:--|--:|--:|--:|
+| **Ticaretsiz** (30'ar ton) maliyet | 900 | 1800 | 2700 |
+| Ticaretle azaltım maliyeti | 1600 | 800 | 2400 |
+| İzin alışverişi | −800 | +800 | 0 |
+| **Ticaretle** net maliyet | 800 | 1600 | 2400 |
+| **Kazanç** | **100** | **200** | **300** |
+
+İkisi de kazandı. $A$ ucuza azalttığı tonları 80 TL'ye sattı. $B$ kendisine 80 TL'den pahalıya gelecek tonları 80 TL'ye satın aldı. Toplam emisyon 60 ton, değişmedi.
+
+::: {.sekil}
+```{=html}
+<div class="lab" id="g"></div>
+```
+**Şekil 8.1.** Üst sınırı daraltın. İzin fiyatı yükselir, ticaretin kazancı büyür.
+:::
+
+## İzinleri kim, nasıl alır?
+
+Yukarıda izinler bedava dağıtıldı. Açık artırmayla satılsaydı devlet $80 \times 60 = 4800$ TL toplardı. Fabrikalar yine 40 ve 20 ton azaltırdı, çünkü kararları $MAM = p$ koşuluna bağlıdır ve bu koşulda dağıtım biçimi yer almaz.
+
+::: {.sonuc}
+**Dağıtım ve etkinlik.** Rekabetçi ve masrafsız bir izin piyasasında başlangıç dağıtımı, kimin ne kadar azaltacağını etkilemez. Kimin zenginleşeceğini etkiler.
+:::
+
+Bu, dördüncü bölümdeki Coase sonucunun kardeşidir. 4800 TL'nin altıncı bölümdeki 80 TL'lik verginin hasılatıyla aynı olduğuna da dikkat edin.
+
+Bedava dağıtım sanayinin desteğini almak için sık kullanılır. Bedeli, devletin gelirden vazgeçmesidir. Bedava izin alan fabrika da ürününün fiyatını artırabilir: elindeki izni kullanmak, onu satmaktan vazgeçmektir.
+
+## Vergi mi, izin mi?
+
+Her şey biliniyorsa fark yoktur: 80 TL vergi de 60 izin de aynı sonucu verir. Fark, belirsizlikte ortaya çıkar.
+
+Bir kriz olsun ve $B$ fabrikasının önlemsiz emisyonu 60'tan 30 tona insin. Toplam önlemsiz emisyon 90 ton olur.
+
+- **80 TL vergiyle:** fabrikalar yine 40 ve 20 ton azaltır. Emisyon $90 - 60 = 30$ tona iner. Fiyat sabit, miktar oynadı.
+- **60 izinle:** yalnızca 30 ton azaltım gerekir. $\frac{3p}{4} = 30$, yani $p = 40$ TL. Miktar sabit, fiyat yarıya indi.
+
+::: {.tanim}
+**Weitzman ölçütü.** Maliyetler belirsizse ve marjinal zarar emisyonla hızla artıyorsa miktarı sabitlemek (izin), yavaş artıyorsa fiyatı sabitlemek (vergi) daha az refah kaybettirir.
+:::
+
+Eşik aşılınca felaket getiren bir kirleticide miktarı garanti etmek istersiniz. Zararı yıllar içinde biriken bir kirleticide ise tek bir yılın miktarı daha az önemlidir.
+
+Uygulamada araçlar karıştırılır: izin fiyatına taban ve tavan konur, kullanılmayan izin sonraki yıla devredilebilir.
+
+## Uygulamada nelere dikkat etmeli?
+
+- **Sınır bol tutulursa** izin fiyatı düşer, sistem kâğıt üzerinde kalır.
+- **Ölçüm ve denetim** yoksa izin anlamını yitirir.
+- **Piyasa gücü:** birkaç büyük firma izinleri toplayıp fiyatı etkileyebilir.
+- **Yerel yoğunlaşma:** toplam sabit kalırken kirlilik bir mahallede toplanabilir. İklim için salımın nerede yapıldığı önemli değildir. Partikül madde için çok önemlidir.
+
+Avrupa Birliği'nin emisyon ticaret sistemi 2005'te başladı ve bu araçların en bilinen örneğidir.
+
+## Dört araç yan yana
+
+| Araç | Devlet neyi seçer? | En ucuz paylaşım? | Miktar kesin mi? | Kim öder? |
+|:--|:--|:--|:--|:--|
+| Standart | Her fabrikanın sınırı | Hayır, genellikle | Evet | Kirleten |
+| Vergi | Fiyat | Evet | Hayır | Kirleten |
+| Sübvansiyon | Fiyat | Evet, kısa dönemde | Hayır | Vergi mükellefi |
+| İzin | Toplam miktar | Evet | Evet | Dağıtıma bağlı |
+
+## Özet
+
+- ETS'de devlet miktarı, piyasa fiyatı belirler.
+- İzin fiyatı, marjinal azaltım maliyetlerini eşitler.
+- Ticaret emisyonu değil, maliyeti azaltır.
+- Dağıtım biçimi geliri etkiler, azaltımın paylaşımını etkilemez.
+- Belirsizlik varsa vergi ile izin aynı değildir.
+
+## Sorular
+
+**1.** Üst sınır 90 izin olsun ve izinler eşit dağıtılsın. Fiyatı, azaltımları ve ticareti bulun.
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+30 ton azaltım gerekir: $\frac{3p}{4} = 30$, $p = 40$ TL. $a_A = 20$, $a_B = 10$.
+
+Her fabrikanın 45 izni var. $A$ 40 ton salar, 5 izin satar. $B$ 50 ton salar, 5 izin alır.
+:::
+
+**2.** Bir önceki soruda izinler açık artırmayla satılırsa devletin geliri ne olur? Altıncı bölümün üçüncü sorusuyla karşılaştırın.
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+$40 \times 90 = 3600$ TL. 40 TL'lik emisyon vergisinin hasılatıyla aynıdır. Belirsizlik yoksa iki araç eşdeğerdir.
+:::
+
+**3.** Bir çevre grubu 10 izin satın alıp kullanmıyor. Emisyona ve fiyata ne olur? Aynı grup vergi sisteminde ne yapabilirdi?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+Kullanılabilir izin 50'ye iner, 70 ton azaltım gerekir: $\frac{3p}{4} = 70$, $p \approx 93{,}3$ TL. Emisyon 10 ton düşer. Vergi sisteminde satın alınacak bir izin yoktur, grup fabrikalara azaltım için doğrudan ödeme yapmak zorunda kalırdı.
+:::
+
+**4.** "Zengin fabrika izin alıp istediği kadar kirletiyor, demek ki sistem işe yaramıyor." Cevabınız?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+İzni alan fabrika daha çok salar, ama satan fabrika aynı miktarda az salar. Toplam sınır değişmez. Eleştiri, kirliliğin nerede olduğunun önemli olduğu durumlarda haklıdır: yerel bir kirleticide izinlerin tek bir yerde toplanması o bölgeye zarar verir.
+:::
+
+## Kaynaklar
+
+- Dales, J. H. (1968). *Pollution, Property and Prices*. University of Toronto Press.
+- Montgomery, W. D. (1972). Markets in licenses and efficient pollution control programs. *Journal of Economic Theory*, 5(3), 395–418.
+- Weitzman, M. L. (1974). Prices vs. quantities. *Review of Economic Studies*, 41(4), 477–491.
+
+```{=html}
+<script src="../../js/ders.js"></script><script>Ders.ets("g")</script>
+```

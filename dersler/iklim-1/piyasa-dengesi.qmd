@@ -1,0 +1,171 @@
+---
+title: "Piyasa dengesi"
+subtitle: "Bölüm 1"
+description: "Piyasa ne zaman işini iyi yapar?"
+---
+
+::: {.hedef}
+**Bu bölümün sonunda** talep ve arz eğrilerini fayda ve maliyet olarak okuyabilecek, dengeyi hesaplayabilecek, refahı üçgenlerle ölçebileceksiniz.
+:::
+
+Çimento pahalı. Devlet fiyatı düşürse herkes için daha iyi olmaz mı?
+
+İlk cevap genellikle "evet"tir, çünkü ucuz mal alıcının işine gelir. Ama ucuz fiyata kim satacak? Bu bölümde bu cevabın neden eksik olduğunu göreceğiz. Bunun için önce iki eğriyi doğru okumayı öğrenmemiz gerekiyor.
+
+## Talep: bir birim daha ne kadar eder?
+
+$Q$, üretilen ve tüketilen çimento miktarı olsun. $TF(Q)$, alıcıların $Q$ birimden elde ettiği toplam fayda olsun. TL ile ölçüyoruz.
+
+::: {.tanim}
+**Tanım: Marjinal fayda ($MF$).** Bir birim daha tüketmenin toplam faydaya eklediği miktardır. Toplam faydanın türevidir: $MF = dTF/dQ$.
+:::
+
+Örneğimizde toplam fayda şöyle olsun:
+
+$$TF = 100Q - \frac{1}{2}Q^2$$
+
+Türevini alalım:
+
+$$MF = 100 - Q$$ {#eq-mf}
+
+Bunu okuyalım. İlk birim yaklaşık 100 TL eder. Kırkıncı birim $100 - 40 = 60$ TL eder. İhtiyacın en acil olanı önce karşılandığı için her yeni birim bir öncekinden daha az değerlidir.
+
+Alıcı, bir birimi ancak ona verdiği değer fiyattan yüksekse alır. Fiyat $P$ ise $MF = P$ olana kadar almaya devam eder. Bu yüzden **talep eğrisi, marjinal fayda eğrisidir**.
+
+## Arz: bir birim daha kaça mal olur?
+
+$TM(Q)$, $Q$ birim üretmenin toplam maliyeti olsun.
+
+::: {.tanim}
+**Tanım: Marjinal maliyet ($MM$).** Bir birim daha üretmenin toplam maliyete eklediği miktardır: $MM = dTM/dQ$.
+:::
+
+$$TM = 20Q + \frac{1}{2}Q^2$$
+
+$$MM = 20 + Q$$ {#eq-mm}
+
+Satıcı, fiyat son birimin maliyetini karşıladığı sürece üretir. Yani $P = MM$ olana kadar. Rekabetçi bir piyasada **arz eğrisi, marjinal maliyet eğrisidir**.
+
+## Denge
+
+Dengede alıcıların istediği miktar, satıcıların sunduğu miktara eşittir. Bu noktada $MF = MM$ olur:
+
+$$100 - Q = 20 + Q$$
+
+$$80 = 2Q$$
+
+$$Q = 40$$
+
+Fiyatı bulmak için $Q = 40$ değerini @eq-mf içine koyalım:
+
+$$P = 100 - 40 = 60$$
+
+::: {.sonuc}
+**Genel çözüm.** Talep $P = a - bQ$, arz $P = c + dQ$ ise
+$$Q = \frac{a - c}{b + d}$$
+Örneğimizde $a = 100$, $c = 20$, $b = d = 1$.
+:::
+
+## Refahı ölçmek
+
+::: {.tanim}
+**Tüketici rantı ($TR$).** Alıcıların mala verdiği değer ile ödedikleri fiyat arasındaki farkın toplamı.
+
+**Üretici rantı ($ÜR$).** Satıcıların eline geçen fiyat ile marjinal maliyet arasındaki farkın toplamı.
+
+**Toplam refah ($W$).** İkisinin toplamı: $W = TR + ÜR$.
+:::
+
+Dengede ikisi de tabanı 40, yüksekliği 40 olan birer üçgendir:
+
+$$TR = \frac{1}{2} \times 40 \times (100 - 60) = 800$$
+
+$$ÜR = \frac{1}{2} \times 40 \times (60 - 20) = 800$$
+
+$$W = 800 + 800 = 1600$$
+
+Daha yüksek bir $W$ mümkün mü? Kırk birimden azında $MF > MM$ olur: bir birim daha üretmek maliyetinden fazla değer yaratır. Kırk birimden fazlasında $MM > MF$ olur: son birim ettiğinden pahalıya mal olur. En iyisi tam 40 birimdir.
+
+## Fiyatı düşürürsek ne olur?
+
+Baştaki soruya dönelim. Devlet fiyatı 40 TL'de sabitlesin.
+
+::: {.sekil}
+```{=html}
+<div class="lab" id="g"></div>
+```
+**Şekil 1.1.** Fiyatı değiştirin. Kırmızı alan, yapılmayan alışverişler yüzünden kaybedilen refahtır.
+:::
+
+Alıcılar $100 - 40 = 60$ birim ister. Satıcılar yalnızca $40 - 20 = 20$ birim sunar. Piyasada 20 birim vardır, 40 birim kıtlık oluşur.
+
+Refah kaybı, 20 ile 40 arasındaki üretilmeyen birimlerdir. Üçgenin yüksekliği $Q = 20$ noktasında $MF - MM = 80 - 40 = 40$ TL'dir:
+
+$$\text{Kayıp} = \frac{1}{2} \times (40 - 20) \times 40 = 400$$
+
+Çimento bulabilen alıcı kazanır. Bulamayan alıcı ve satıcı kaybeder. Kaybedilen, kazanılandan 400 TL fazladır. Üstelik bu en iyimser hesaptır: 20 birimin ona en çok değer verenlere gittiğini varsaydık.
+
+::: {.hata}
+**Sık yapılan hata.** "Denge etkindir" demek "denge adildir" demek değildir. Etkinlik pastanın büyüklüğüyle ilgilidir, nasıl bölündüğüyle değil.
+:::
+
+## Bu sonuç neye dayanıyor?
+
+Piyasanın en iyi miktarı bulması dört koşula bağlıdır:
+
+1. Alıcılar ve satıcılar fiyatı tek başına belirleyemez (rekabet).
+2. Herkes ne alıp sattığını bilir (bilgi).
+3. Malı kullanan bedelini öder, ödemeyen kullanamaz.
+4. Üretimin bütün maliyeti fiyatın içindedir.
+
+Çimento fabrikası nehri kirletiyorsa dördüncü koşul bozulur. Temiz hava söz konusuysa üçüncü koşul bozulur. Bu dersin geri kalanı, bu iki koşulun bozulduğu durumlarla ilgilidir.
+
+## Özet
+
+- Talep eğrisi marjinal faydayı, arz eğrisi marjinal maliyeti gösterir.
+- Denge $MF = MM$ noktasındadır ve toplam refahı en yüksek yapar.
+- Dengeden uzaklaşmanın bedeli bir üçgenin alanıdır.
+- Bu sonuç, maliyetin ve faydanın tamamı fiyata yansıdığında geçerlidir.
+
+## Sorular
+
+**1.** Çimentoya talep artıyor ve $P = 120 - Q$ oluyor. Arz değişmiyor. Yeni denge miktarı ve fiyatı nedir?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+$120 - Q = 20 + Q$
+
+$2Q = 100$, yani $Q = 50$.
+
+$P = 120 - 50 = 70$ TL.
+:::
+
+**2.** Başlangıçtaki piyasada devlet fiyatın 70 TL'nin altına inmesini yasaklıyor. Kaç birim satılır ve refah kaybı ne kadardır?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+Alıcılar $100 - 70 = 30$ birim ister. Satıcılar 50 birim sunmak ister ama 30 birim satılır.
+
+$Q = 30$ noktasında $MF - MM = 70 - 50 = 20$ TL.
+
+Kayıp $= \frac{1}{2} \times (40 - 30) \times 20 = 100$ TL.
+:::
+
+**3.** Bir arkadaşınız "40 birimden fazla üretmek de iyidir, çünkü insanlar 41. birimden de fayda sağlar" diyor. Nerede yanılıyor?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+41. birimin faydası vardır ama yaklaşık 59 TL'dir. Maliyeti ise yaklaşık 61 TL'dir. Önemli olan faydanın sıfırdan büyük olması değil, maliyetten büyük olmasıdır.
+:::
+
+## Kaynaklar
+
+- Varian, H. R. *Intermediate Microeconomics*. Arz, talep ve refah bölümleri.
+- Pindyck, R. S. ve Rubinfeld, D. L. *Microeconomics*. Rekabetçi piyasaların analizi bölümü.
+
+```{=html}
+<script src="../../js/ders.js"></script><script>Ders.piyasa("g")</script>
+```

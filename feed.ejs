@@ -1,0 +1,12 @@
+```{=html}
+<div class="feed list">
+<% items.slice().sort((a,b)=>Number(a.rank)-Number(b.rank)).forEach((item, i) => { %>
+<article class="story<%= i === 0 ? ' top' : '' %>" <%= metadataAttrs(item) %>>
+<a class="pic" href="<%- item.path %>" tabindex="-1" aria-hidden="true"><img src="<%- item.cover %>" alt=""></a>
+<div class="txt"><p class="kind"><%= item.kind %></p>
+<h2><a href="<%- item.path %>"><%= item.title %></a></h2>
+<p class="sum"><%= item.description %></p></div>
+</article>
+<% }) %>
+</div>
+```

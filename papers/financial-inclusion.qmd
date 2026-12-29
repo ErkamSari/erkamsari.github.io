@@ -1,0 +1,55 @@
+---
+title: "Access to finance is growing in Turkey. The gap between provinces isn’t closing"
+description: "We sorted all 81 provinces by where they are heading. Find yours on the map."
+date: 2024-04-01
+rank: 2
+kind: "Paper, 2024"
+cover: "covers/finance.svg"
+image: ../covers/finance.png
+---
+
+::: {.by}
+With Sefa Takmaz and Sedat Alataş. *Applied Economics Letters*, 2024
+:::
+
+Between 2004 and 2020, access to finance grew almost everywhere in Turkey. But growing is not the same as catching up.
+
+We built one score for each province from three things: savings per person, loans per person, and bank branches per 100,000 people. Then we asked whether the provinces are heading towards the same level.
+
+They are not. They split into four groups, and each group is heading to its own level. Group 1 has the highest scores among the four, group 4 the lowest.
+
+```{=html}
+<div class="lab" id="map"></div>
+```
+
+İstanbul and Ankara fit in no group because they have pulled away from everyone. Şırnak fits in none either, from the other end.
+
+The map mostly follows the old line between west and east. All of group 4 is in the east and southeast.
+
+## Who does better
+
+Provinces with more people and higher incomes have better access. So do provinces with more *unequal* incomes, which is the uncomfortable result: finance can deepen where the gains go mostly to those already doing well.
+
+Unemployment goes with lower access, once we compare provinces that are alike in the other respects. These are correlations and not proof of cause.
+
+## Why it matters
+
+Waiting for the gap to close by itself won't work. Mobile banking could help where a branch is too expensive to run, and jobs in the east matter as much as banks do.
+
+```{=html}
+<script src="../js/turkey.js"></script><script src="../js/graphs.js"></script><script>turkey("map",["FI"])</script>
+```
+
+::: {.cite}
+**The paper.** Takmaz, S., Sarı, E. and Alataş, S. (2024). Financial inclusion in Turkey: unpacking the provincial inequality and its determinants. *Applied Economics Letters*, 31(7), 661–669. [Read it at the journal](https://doi.org/10.1080/13504851.2022.2141442)
+:::
+
+::: {.more}
+**Next**
+
+[![](../covers/spending.svg)](public-spending.qmd)
+[Of nine kinds of public spending in Turkey, only two are evening out](public-spending.qmd)
+
+[![](../covers/energy.svg)](energy-and-materials.qmd)
+[Being good with energy doesn’t always make a country good with materials](energy-and-materials.qmd)
+:::

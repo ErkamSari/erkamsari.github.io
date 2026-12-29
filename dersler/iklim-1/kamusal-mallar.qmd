@@ -1,0 +1,157 @@
+---
+title: "Kamusal mallar"
+subtitle: "Bölüm 2"
+description: "Herkes yararlanıyorsa kim ödeyecek?"
+---
+
+::: {.hedef}
+**Bu bölümün sonunda** malları iki özelliğe göre sınıflandırabilecek, kamusal malın etkin miktarını bulabilecek ve piyasanın neden daha azını sağladığını gösterebileceksiniz.
+:::
+
+Mahalleye ağaç dikilecek. Herkes temiz hava ve gölge istiyor. Öyleyse herkes payına düşeni öder ve ağaçlar dikilir. Değil mi?
+
+Bir sorun var. Ağaçlar dikilince gölgeden ödemeyen de yararlanır. O zaman neden ödesin?
+
+## İki soru, dört mal
+
+::: {.tanim}
+**Rekabet.** Ben kullanınca size daha az mı kalıyor?
+
+**Dışlanabilirlik.** Ödemeyeni kullanmaktan alıkoyabilir miyiz?
+:::
+
+| | Dışlanabilir | Dışlanamaz |
+|:--|:--|:--|
+| **Rekabet var** | Özel mal: ekmek, çimento | Ortak kaynak: açık denizdeki balık, mera |
+| **Rekabet yok** | Kulüp malı: şifreli yayın, boş otoyol | Kamusal mal: temiz hava, iklim, taşkın koruması |
+
+Çevre sorunlarının çoğu sağ sütundadır. Temiz havayı solumam sizin havanızı azaltmaz. Kimseye "ödemedin, soluma" diyemem.
+
+::: {.hata}
+**Sık yapılan hata.** Kamusal mal, devletin sağladığı mal demek değildir. Devlet ekmek de üretebilir, ekmek yine özel maldır. Belirleyici olan malın iki özelliğidir.
+:::
+
+## Etkin miktar: Samuelson koşulu
+
+$G$, dikilen ağaç sayısı olsun. Mahallede iki kişi var. Marjinal faydaları:
+
+$$MF_A = 60 - G$$ {#eq-ayse}
+
+$$MF_B = 40 - G$$ {#eq-baris}
+
+$A$ Ayşe'yi, $B$ Barış'ı gösteriyor. Bir ağacın marjinal maliyeti sabit: $MM = 40$ TL.
+
+Özel malda bir birimi ya Ayşe tüketir ya Barış. Bu yüzden talepleri **yatay** toplarız: aynı fiyatta kim kaç birim istiyor? Kamusal malda ise aynı ağaçtan ikisi birden yararlanır. Bir ağacın topluma faydası ikisinin faydasının toplamıdır. Bu yüzden **dikey** toplarız:
+
+$$MF_A + MF_B = (60 - G) + (40 - G) = 100 - 2G$$
+
+Bir ağaç daha dikmeye, toplam faydası maliyetinden büyük olduğu sürece değer. Durulacak yer eşitliktir.
+
+::: {.sonuc}
+**Samuelson koşulu.** Kamusal malın etkin miktarında kişilerin marjinal faydalarının toplamı marjinal maliyete eşittir:
+$$\sum_i MF_i = MM$$
+:::
+
+Örneğimizde:
+
+$$100 - 2G = 40$$
+
+$$2G = 60$$
+
+$$G^* = 30$$
+
+Kontrol edelim. Otuzuncu ağaçta Ayşe'nin faydası $60 - 30 = 30$, Barış'ın faydası $40 - 30 = 10$ TL. Toplam 40 TL, tam bir ağacın maliyeti.
+
+## Herkes kendi hesabını yaparsa
+
+Şimdi kimse kimseyi zorlamasın. Ayşe yalnızca kendi faydasına bakar ve $MF_A = MM$ olana kadar ağaç diker:
+
+$$60 - G = 40$$
+
+$$G = 20$$
+
+Barış ne yapar? Mahallede zaten 20 ağaç var. Yirmi birinci ağacın ona faydası yaklaşık $40 - 20 = 20$ TL, maliyeti 40 TL. Dikmez. Ayşe'nin ağaçlarının gölgesinde oturur.
+
+::: {.tanim}
+**Bedavacılık (free riding).** Bir maldan yararlanıp maliyetine katılmamak. Kötü niyet gerektirmez: Barış kendi hesabına göre doğru olanı yapıyor.
+:::
+
+::: {.sekil}
+```{=html}
+<div class="lab" id="g"></div>
+```
+**Şekil 2.1.** Ağaç sayısını değiştirin. Gönüllü katkıyla 20 ağaç dikilir, etkin miktar 30 ağaçtır.
+:::
+
+Dikilmeyen 10 ağacın topluma maliyeti bir üçgendir. $G = 20$ noktasında toplam marjinal fayda $100 - 40 = 60$ TL, maliyet 40 TL:
+
+$$\text{Kayıp} = \frac{1}{2} \times (30 - 20) \times (60 - 40) = 100$$
+
+## Kalabalıklaştıkça kötüleşir
+
+Aynı durumda $n$ kişi olsun. Her birinin marjinal faydası $MF = 40 - G$ olsun, $MM = 40$ kalsın. Tek başına kimse ağaç dikmez, çünkü ilk ağacın bile kişiye faydası 40 TL'yi geçmez. Gönüllü miktar her $n$ için sıfırdır.
+
+Etkin miktar ise şöyle bulunur:
+
+$$n(40 - G) = 40$$
+
+$$40 - G = \frac{40}{n}$$
+
+$$G^* = 40 - \frac{40}{n}$$
+
+İki kişi için 20, on kişi için 36, yüz kişi için 39,6 ağaç. Topluluk büyüdükçe olması gereken artar, olan değişmez. İklim değişikliği bu yüzden zordur: yararlananların sayısı bütün dünyadır.
+
+## Çözümler ve sınırları
+
+**Devlet sağlar, vergiyle finanse eder.** En yaygın çözüm budur. Zorluğu $MF_A$ ve $MF_B$ değerlerini bilmektir. İnsanlara sorarsanız, ödemeyecekleri zaman abartır, ödeyecekleri zaman küçük söylerler.
+
+**Herkese kendi faydası kadar fiyat (Lindahl).** Ayşe ağaç başına 30, Barış 10 TL öder. Toplam 40 TL maliyeti karşılar ve ikisi de tam 30 ağaç ister. Kâğıt üzerinde kusursuzdur, ama yine insanların faydasını doğru söylemesine dayanır.
+
+**Topluluk kuralları.** Küçük ve birbirini tanıyan gruplar bazen devlet olmadan da çözüm bulur. Ostrom'un çalışmaları meralar, balıkçılık ve sulama kanallarında bunun örneklerini gösterir.
+
+## Özet
+
+- Kamusal malda rekabet ve dışlama yoktur.
+- Etkin miktar, marjinal faydaların dikey toplamının marjinal maliyete eşit olduğu yerdir.
+- Gönüllü katkı, bedavacılık yüzünden bunun altında kalır.
+- Açık, yararlanan kişi sayısıyla birlikte büyür.
+
+## Sorular
+
+**1.** Üç kişinin her birinin marjinal faydası $MF = 30 - G$, marjinal maliyet 30 TL. Gönüllü miktar ve etkin miktar nedir? Kayıp ne kadardır?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+Tek başına: $30 - G = 30$, yani $G = 0$.
+
+Etkin: $3(30 - G) = 30$, $30 - G = 10$, yani $G^* = 20$.
+
+$G = 0$ noktasında toplam marjinal fayda 90, maliyet 30, fark 60 TL. Kayıp $= \frac{1}{2} \times 20 \times 60 = 600$ TL.
+:::
+
+**2.** Şunları tabloya yerleştirin: deniz feneri, sıkışık bir köprü (ücretsiz), sinema, ozon tabakası.
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+Deniz feneri: kamusal mal. Sıkışık ücretsiz köprü: ortak kaynak, çünkü her araç diğerini yavaşlatır. Sinema: boş koltuk varken kulüp malı, salon doluyken özel mala yaklaşır. Ozon tabakası: kamusal mal.
+:::
+
+**3.** Ayşe'nin ve Barış'ın taleplerini yatay toplarsak hangi soruya cevap vermiş oluruz? Neden burada yanlış olur?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+"Bu fiyatta ikisi toplam kaç ağaç satın alır?" sorusuna. Bu, her ağacı yalnızca bir kişinin kullandığını varsayar. Oysa aynı ağaçtan ikisi birden yararlanır, bu yüzden aynı ağacın iki faydasını üst üste koymak gerekir.
+:::
+
+## Kaynaklar
+
+- Samuelson, P. A. (1954). The pure theory of public expenditure. *Review of Economics and Statistics*, 36(4), 387–389.
+- Hardin, G. (1968). The tragedy of the commons. *Science*, 162, 1243–1248.
+- Ostrom, E. (1990). *Governing the Commons*. Cambridge University Press.
+
+```{=html}
+<script src="../../js/ders.js"></script><script>Ders.kamusal("g")</script>
+```

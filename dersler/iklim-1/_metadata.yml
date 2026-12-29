@@ -1,0 +1,9 @@
+lang: tr
+sidebar: iklim1
+toc: true
+toc-title: "Bu bölümde"
+toc-depth: 2
+page-navigation: true
+number-sections: false
+crossref:
+  eq-prefix: Denklem

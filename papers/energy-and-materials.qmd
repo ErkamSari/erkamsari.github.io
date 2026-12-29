@@ -1,0 +1,51 @@
+---
+title: "Being good with energy doesn’t always make a country good with materials"
+description: "Europe has pushed hard on energy. How it uses materials got far less attention, and it shows."
+date: 2021-04-01
+rank: 4
+kind: "Paper, 2021"
+cover: "covers/energy.svg"
+image: ../covers/energy.png
+---
+
+::: {.by}
+With Sedat Alataş and Etem Karakaya. *Resources, Conservation and Recycling*, 2021
+:::
+
+Making things takes energy, and it takes material. Europe has had targets for the first for years. For the second it has had none.
+
+We compared how much each of the 28 EU countries produces from a unit of energy and from a kilogram of material, and sorted them into groups heading to the same level. Group 1 gets the most out of what it uses.
+
+```{=html}
+<div class="lab" id="grid"></div>
+```
+
+Often the two go together. Ireland is in the top group for both, and Bulgaria and Estonia are in the bottom group for both. But Czechia, Finland, Slovakia and Slovenia are in the second-best group for materials and only the fifth for energy.
+
+## Energy helps materials
+
+When a country gets better with energy, it tends to get better with materials too. We found much weaker signs of it working the other way. Technology, which we measured by internet use, helps both, and it helps materials more.
+
+One result is a warning. Countries using more renewable energy did worse on materials. Solar panels, wind turbines and batteries need a lot of metal.
+
+## Why it matters
+
+What Europe has achieved on materials so far seems to come from firms cutting costs and not from policy. That means policy still has room to work, and one rule for all 28 won't fit.
+
+```{=html}
+<script src="../js/europe.js"></script><script src="../js/graphs.js"></script><script>grid("grid")</script>
+```
+
+::: {.cite}
+**The paper.** Alataş, S., Karakaya, E. and Sarı, E. (2021). The potential of material productivity alongside energy productivity in climate mitigation: Evidence from convergence tests in the EU28. *Resources, Conservation and Recycling*, 167, 105322. [Read it at the journal](https://doi.org/10.1016/j.resconrec.2020.105322)
+:::
+
+::: {.more}
+**Next**
+
+[![](../covers/materials.svg)](europe-materials.qmd)
+[Europe uses less material at home. Count its imports and it uses far more](europe-materials.qmd)
+
+[![](../covers/finance.svg)](financial-inclusion.qmd)
+[Access to finance is growing in Turkey. The gap between provinces isn’t closing](financial-inclusion.qmd)
+:::

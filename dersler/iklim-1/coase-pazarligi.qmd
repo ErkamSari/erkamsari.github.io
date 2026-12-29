@@ -1,0 +1,142 @@
+---
+title: "Coase pazarlığı"
+subtitle: "Bölüm 4"
+description: "Taraflar kendi aralarında anlaşabilir mi?"
+---
+
+::: {.hedef}
+**Bu bölümün sonunda** pazarlığın etkin miktara nasıl ulaştığını gösterebilecek, hakkın kimde olduğunun neyi değiştirip neyi değiştirmediğini açıklayabilecek ve bunun gerçek hayatta neden zor olduğunu tartışabileceksiniz.
+:::
+
+Fabrika nehri kirletiyor, balıkçı zarar görüyor. "Kirleten haksızdır, devlet durdursun" deriz.
+
+Coase soruyu ters çevirdi. Fabrikanın üretmesi balıkçıya zarar verir, ama fabrikanın durdurulması da fabrikaya zarar verir. Zarar karşılıklıdır. Öyleyse taraflar oturup anlaşamaz mı?
+
+## Tarafların hesabı
+
+Sayılar önceki bölümle aynı. Fabrikanın bir birim daha üretmekten net kazancına **marjinal kazanç** ($MK$) diyelim. Marjinal fayda ile marjinal özel maliyetin farkıdır:
+
+$$MK = (100 - Q) - (20 + Q)$$
+
+$$MK = 80 - 2Q$$ {#eq-mk}
+
+Balıkçının marjinal zararı $D = 30$ TL. Etkin miktar bu ikisinin eşit olduğu yerdir:
+
+$$80 - 2Q = 30$$
+
+$$Q^* = 25$$
+
+Aynı sonucu üçüncü bölümde de bulmuştuk.
+
+::: {.not}
+Kolaylık için çimento piyasasının bütün kazancını fabrikaya yazıyoruz. Yani $MK$, alıcıların kazancını da içeriyor.
+:::
+
+## Hak fabrikadaysa
+
+Fabrika istediği kadar kirletebilsin. Pazarlık başlamadan $Q = 40$ olur.
+
+Balıkçı fabrikaya "bir birim az üret, sana para vereyim" der. Kırkıncı birimden vazgeçmek fabrikaya neredeyse hiçbir şey kaybettirmez: $MK = 80 - 80 = 0$. Balıkçı ise 30 TL kurtarır. Anlaşırlar.
+
+Otuzuncu birimde fabrikanın kaybı $80 - 60 = 20$ TL, balıkçının kazancı yine 30 TL. Anlaşırlar. Yirmi beşinci birimde fabrikanın kaybı 30 TL olur. Balıkçı daha fazlasını vermez, pazarlık burada durur.
+
+40'tan 25'e inmenin hesabı:
+
+- Balıkçının kurtardığı: $30 \times 15 = 450$ TL.
+- Fabrikanın kaybettiği: $\frac{1}{2} \times 15 \times 30 = 225$ TL.
+- Anlaşmanın kazancı: $450 - 225 = 225$ TL.
+
+Balıkçının ödeyeceği tutar 225 ile 450 TL arasında bir yerdedir. Tam yerini pazarlık gücü belirler.
+
+## Hak balıkçıdaysa
+
+Şimdi kimse balıkçının izni olmadan nehri kirletemesin. Başlangıç $Q = 0$ olur.
+
+Bu kez fabrika öder. İlk birim fabrikaya yaklaşık 80 TL kazandırır, balıkçıya 30 TL zarar verir. Anlaşırlar. $80 - 2Q = 30$ olana kadar devam ederler: yine $Q = 25$.
+
+- Fabrikanın kazancı: $80 \times 25 - 25^2 = 1375$ TL.
+- Balıkçının zararı: $30 \times 25 = 750$ TL.
+- Anlaşmanın kazancı: $1375 - 750 = 625$ TL.
+
+Fabrikanın ödeyeceği tutar 750 ile 1375 TL arasındadır.
+
+::: {.sekil}
+```{=html}
+<div class="lab" id="g"></div>
+```
+**Şekil 4.1.** Hakkı kimin elinde tuttuğunu seçin, sonra anlaşılan üretimi değiştirin. Yeşil alan anlaşmanın kazancı, kırmızı alan fazla ileri gitmenin kaybıdır.
+:::
+
+::: {.sonuc}
+**Coase teoremi.** Haklar açıkça tanımlanmışsa ve pazarlık masrafsızsa, taraflar etkin miktarda anlaşır. Hakkın kimde olduğu miktarı değiştirmez. Kimin kime ödeyeceğini değiştirir.
+:::
+
+Son cümleyi hafife almayın. Hak fabrikadayken balıkçı, hak balıkçıdayken fabrika öder. Etkinlik açısından fark yoktur, balıkçı açısından çok büyük fark vardır.
+
+## Pazarlık masraflıysa
+
+Avukat, ölçüm, toplantı, sözleşme: bunların hepsine **işlem maliyeti** denir. Anlaşmanın masrafı 300 TL olsun.
+
+- Hak fabrikadaysa anlaşmanın kazancı 225 TL. Masrafı karşılamaz. Anlaşma olmaz, $Q = 40$ kalır.
+- Hak balıkçıdaysa anlaşmanın kazancı 625 TL. Masrafı karşılar. Anlaşırlar, $Q = 25$ olur.
+
+Artık hakkın kimde olduğu miktarı da değiştiriyor. Coase'un asıl vurgusu da budur: işlem maliyeti sıfır olmadığı için hukukun hakkı kime verdiği önemlidir.
+
+::: {.hata}
+**Sık yapılan hata.** "Coase devlete gerek yok dedi." Teorem, pazarlığın masrafsız olduğu bir dünyayı anlatır. Gerçek dünyada masraf vardır ve Coase da makalesinin büyük kısmını buna ayırır.
+:::
+
+## Neden nadiren işe yarar?
+
+1. **Taraflar çoktur.** Bir fabrika ile bir balıkçı anlaşabilir. Milyonlarca sürücü ile milyonlarca şehirli anlaşamaz.
+2. **Bedavacılık geri gelir.** Yüz balıkçı varsa her biri ödemeyi diğerinden bekler. İkinci bölümdeki sorunun aynısıdır.
+3. **Bilgi gizlidir.** Fabrika kaybını, balıkçı zararını abartır.
+4. **Hak belirsizdir.** Atmosferin sahibi kim?
+5. **Taraflardan biri masada değildir.** İklim değişikliğinin zararının büyük kısmını henüz doğmamış insanlar görecek.
+
+Bu engeller yoksa pazarlık devletten iyi iş çıkarabilir, çünkü taraflar kendi kazanç ve zararını devletten iyi bilir. Engeller varsa sonraki bölümlerin araçlarına ihtiyaç duyarız.
+
+## Özet
+
+- Zarar karşılıklıdır: kirletmek de, kirletmeyi yasaklamak da birine maliyet yükler.
+- Masrafsız pazarlık, hak kimde olursa olsun $MK = D$ noktasına götürür.
+- Hakkın kimde olduğu gelir dağılımını belirler.
+- İşlem maliyeti, anlaşmanın kazancını aşarsa pazarlık gerçekleşmez.
+
+## Sorular
+
+**1.** Zarar $D = 50$ TL olsun. Etkin miktarı ve iki hak durumunda anlaşmanın kazancını bulun.
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+$80 - 2Q = 50$, yani $Q^* = 15$.
+
+**Hak fabrikada:** 40'tan 15'e inilir. Balıkçı $50 \times 25 = 1250$ TL kurtarır, fabrika $\frac{1}{2} \times 25 \times 50 = 625$ TL kaybeder. Kazanç 625 TL.
+
+**Hak balıkçıda:** 0'dan 15'e çıkılır. Fabrika $80 \times 15 - 15^2 = 975$ TL kazanır, balıkçı $50 \times 15 = 750$ TL zarar görür. Kazanç 225 TL.
+:::
+
+**2.** Bir önceki soruda işlem maliyeti 300 TL ise hangi durumda anlaşma olur? Üretim kaç olur?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+Hak fabrikadaysa $625 > 300$, anlaşırlar ve $Q = 15$ olur. Hak balıkçıdaysa $225 < 300$, anlaşma olmaz ve $Q = 0$ kalır. Metindeki örneğin tersi: zarar büyüyünce hakkın fabrikada olması etkin sonucu verdi.
+:::
+
+**3.** Bir şehirde hava kirliliğinden 500 bin kişi rahatsız. Neden fabrikayla pazarlık etmelerini beklemeyiz?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+İki neden birlikte çalışır. 500 bin kişiyi bir araya getirmenin masrafı çok yüksektir. Ayrıca temiz hava kamusal maldır: her kişi ödemeyi başkasından bekler. Toplam zarar büyük olsa bile kişi başına katkı gelmez.
+:::
+
+## Kaynaklar
+
+- Coase, R. H. (1960). The problem of social cost. *Journal of Law and Economics*, 3, 1–44.
+
+```{=html}
+<script src="../../js/ders.js"></script><script>Ders.coase("g")</script>
+```
