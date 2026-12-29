@@ -9,21 +9,22 @@ cover: "covers/dersler.svg"
 image: ../covers/dersler.png
 ---
 
-## Çevre ve İklim Maliyesi&nbsp;I
+::: {.dersler}
+## Lisans
 
-Kirlilik neden kendiliğinden azalmaz? Devlet ne yapabilir, hangi araç ne zaman işe yarar? Sekiz bölüm bu iki soruyu adım adım cevaplar. Aynı fabrika ve aynı sayılar bölümden bölüme bizimle gelir.
+### Mali Matematik&nbsp;I
 
-::: {.chapters}
-1. [Piyasa dengesi](iklim-1/piyasa-dengesi.qmd) [Piyasa ne zaman işini iyi yapar?]{.d}
-2. [Kamusal mallar](iklim-1/kamusal-mallar.qmd) [Herkes yararlanıyorsa kim ödeyecek?]{.d}
-3. [Dışsallıklar](iklim-1/dissalliklar.qmd) [Fiyatın içinde olmayan zarar]{.d}
-4. [Coase pazarlığı](iklim-1/coase-pazarligi.qmd) [Taraflar kendi aralarında anlaşabilir mi?]{.d}
-5. [Komuta ve kontrol](iklim-1/komuta-ve-kontrol.qmd) [Herkese aynı kural neden pahalıdır?]{.d}
-6. [Pigou vergisi](iklim-1/pigou-vergisi.qmd) [Doğru vergi kaç lira?]{.d}
-7. [Pigou sübvansiyonu](iklim-1/pigou-subvansiyonu.qmd) [Kirletmeyene para vermek vergiyle aynı mı?]{.d}
-8. [Emisyon ticareti](iklim-1/emisyon-ticareti.qmd) [Miktarı devlet, fiyatı piyasa belirler]{.d}
+### Mali Matematik&nbsp;II
+
+### [Çevre ve İklim Maliyesi&nbsp;I](iklim-1/piyasa-dengesi.qmd)
+
+### Çevre ve İklim Maliyesi&nbsp;II
+
+### Kamu Tercihi Teorisi
+
+## Yüksek Lisans
+
+### Ekonometri
+
+### Uygulamalı Ekonometri
 :::
-
-### Nasıl çalışmalı?
-
-Önce her bölümün başındaki soruya kendiniz cevap verin. Sonra grafiği oynatın, denklemleri kâğıda yazarak izleyin. En sonda soruları çözmeden çözümleri açmayın. Türev alabilmek ve üçgenin alanını hesaplayabilmek bütün bölümler için yeterli.
