@@ -30,6 +30,38 @@ D.hedef=function(id){Fig(id,{alt:'En ucuz yolun ve eşit kuralın marjinal maliy
     h+=a.line(45,0,45,180,MV,1.3,'4 5')+a.dot(45,180,MV,6)+a.line(52.03,0,52.03,208.1,TU,1.3,'4 5')+a.dot(52.03,208.1,TU,6)+a.line(e,0,e,Math.max(4*e,Math.min(480,5.48*(90-e))),K,1.6);return h},
   read:function(s){var e=s.e,A=90-e,z=2*e*e,b=TAM(A),q=2.74*A*A;return row(['Emisyon: <b>'+n1(e)+' ton</b>','Zarar: '+n(z,0)+' bin TL'])+row(['Eşit kuralla toplam maliyet: <b>'+n(z+q,0)+'</b>','En ucuz yolla: <b>'+n(z+b,0)+'</b> bin TL'])}})};
 
+D.omega=function(id){
+  function hedef(w){var lo=0,hi=90,i,m;for(i=0;i<50;i++){m=(lo+hi)/2;if(w*MAM(m)<4*(90-m))lo=m;else hi=m}return 90-(lo+hi)/2}
+  function top(E){return 2*E*E+TAM(90-E)}
+  Fig(id,{alt:'Düzenleyicinin firmaların maliyetine verdiği ağırlığa göre seçtiği hedef',state:{w:.25},size:function(m){return m?[400,450]:[820,540]},panels:one({xm:100,ym:480,xt:[0,30,45,60,90],yt:[100,200,300,400],xl:'emisyon, E (ton/yıl)',yl:'bin TL/ton'}),
+  controls:[{k:'w',label:'Maliyetin ağırlığı, ω:',min:0,max:2,step:.05,f:function(v){return n(v)}},{btn:'Yalnızca zararı görüyor',on:function(s,g){g.tween('w',0,700)}},{btn:'İkisine eşit bakıyor',on:function(s,g){g.tween('w',1,700)}},{btn:'Firmaları kayırıyor',on:function(s,g){g.tween('w',1.8,700)}}],
+  draw:function(s,A){var a=A.a,h=a.frame(),E=hedef(s.w),f=A.m?13:16,P=[],Q=[],x,g=function(x){return Math.min(480,MAM(90-x))},x0=Math.min(E,45),x1=Math.max(E,45),U=[],V=[];
+    for(x=0;x<=90;x+=.5){if(MAM(90-x)<=480)P.push([x,MAM(90-x)]);if(s.w*MAM(90-x)<=480)Q.push([x,s.w*MAM(90-x)])}
+    for(var i=0;i<=40;i++){x=x0+(x1-x0)*i/40;U.push([x,g(x)]);V.unshift([x,4*x])}
+    if(x1-x0>.3)h+=a.area(U.concat(V),KY,.35);
+    h+=a.line(0,0,100,400,KY,2.8)+a.path(P,MV,2.8);if(Math.abs(s.w-1)>.02)h+=a.path(Q,MV,2).replace('fill="none"','fill="none" stroke-dasharray="7 6"');
+    h+=a.at(100,400,'MZ',{a:'end',dy:-12,c:KY,b:1})+a.at(20,350,'MAM',{dx:10,dy:-4,c:MV,b:1});
+    h+=a.dot(45,180,S,5)+a.line(45,0,45,180,S,1.1,'3 5')+a.line(E,0,E,4*E,K,1.6)+a.dot(E,4*E,YS,7);
+    h+=a.at(Math.max(E,7),0,'hedef: '+n1(E),{a:'middle',dy:-10,b:1,s:f});return h},
+  read:function(s){var E=hedef(s.w),T=top(E),d=T-8100;return row(['Düzenleyicinin hedefi: <b>'+n1(E)+' ton</b>','Toplam maliyet: <b>'+n(T,0)+' bin TL</b>'])+row([d<1?'<b>Etkin hedef.</b>':(s.w<1?'Hedef fazla sıkı. ':'Hedef fazla gevşek. ')+'Kayıp: <b>'+n(d,0)+' bin TL</b>'+(T>16200?', hiçbir şey yapmamaktan bile pahalı.':'.')])}})};
+
+D.bolge=function(id){var B=[['Sahil',8,4,KY],['Kasaba',4,4,MV],['Yayla',4,8,'#a87708'],['Bozkır',1,4,YS]];
+  function yildiz(b){return 90*b[2]/(b[1]+b[2])}function kayip(b,e){var d=e-yildiz(b);return (b[1]+b[2])/2*d*d}
+  Fig(id,{alt:'Dört bölgenin kaybı, ulusal sınıra göre',state:{e:45,g:'d'},size:function(m){return m?[400,470]:[820,540]},panels:function(m,s,z){return one(s.g==='d'?{xm:95,ym:420,xt:[0,15,30,45,60,72,90],yt:[100,200,300,400],xl:'emisyon, E (ton/yıl)',yl:'bin TL/ton'}:{xm:95,ym:5200,xt:[0,15,30,45,60,72,90],yt:[1000,2000,3000,4000,5000],xl:'ulusal sınır (ton/yıl)',yl:'bölgenin kaybı, bin TL/yıl'})(m,s,z)},
+  controls:[{k:'g',label:'Görünüm',opts:[['d','Dört denge'],['k','Bölgelerin kaybı']]},{btn:'Kasabanın sayısı: 45',on:function(s,g){g.tween('e',45,500)}},{btn:'En az kayıplı tek sınır',on:function(s,g){g.tween('e',48.6486,500)}}],
+  handles:[{k:'e',axis:'x',label:'Ulusal sınır',step:.5,range:[5,90],pos:function(s,A){return [A.a.X(s.e),A.a.Y(0)]},get:function(p,A){return A.a.ix(p.x)},say:function(s){return n1(s.e)+' ton'}}],
+  draw:function(s,A){var a=A.a,h=a.frame(),f=A.m?13:16;
+    if(s.g==='d'){
+      h+=a.line(0,0,52,416,KY,2.4)+a.line(0,0,95,380,KY,2.4)+a.line(0,0,95,95,KY,2.4)+a.line(90,0,0,360,MV,2.4)+a.line(90,0,38,416,MV,2.4);
+      h+=a.at(52,416,'8E',{dx:6,dy:4,c:KY,b:1,s:f})+a.at(95,380,'4E',{a:'end',dy:-10,c:KY,b:1,s:f})+a.at(95,95,'E',{a:'end',dy:-9,c:KY,b:1,s:f})+a.at(3,348,'4A',{dx:8,dy:-6,c:MV,b:1,s:f})+a.at(38,416,'8A',{a:'end',dx:-7,dy:4,c:MV,b:1,s:f});
+      h+=a.line(s.e,0,s.e,412,K,1.6,'6 5');
+      B.forEach(function(b,i){var q=yildiz(b),y=b[1]*q;h+=a.dot(q,y,b[3],7.5)+a.at(q,y,b[0]+' '+n(q,0),[{a:'end',dx:-13,dy:6},{a:'middle',dy:31},{dx:14,dy:9},{dx:8,dy:-14}][i].a||0?Object.assign({c:b[3],b:1,s:f},[{a:'end',dx:-13,dy:6},{a:'middle',dy:31},{},{}][i]):Object.assign({c:b[3],b:1,s:f},[{},{},{dx:14,dy:9},{dx:8,dy:-14}][i]))});
+      return h}
+    B.forEach(function(b,i){var P=[],x,y;for(x=0;x<=95;x+=.5){y=kayip(b,x);if(y<=5200)P.push([x,y])}h+=a.path(P,b[3],2.6);
+      var q=yildiz(b);h+=a.dot(q,0,b[3],5)+a.at(q,0,b[0],{a:'middle',dy:-12-(i%2)*0,c:b[3],b:1,s:f})});
+    h+=a.line(s.e,0,s.e,5000,K,1.4,'4 5');B.forEach(function(b){var y=kayip(b,s.e);if(y<=5200)h+=a.dot(s.e,y,b[3],6)});return h},
+  read:function(s){var t=0;var L=B.map(function(b){var k=kayip(b,s.e),q=yildiz(b);t+=k;return '<b style="color:'+b[3]+'">'+b[0]+':</b> '+(Math.abs(q-s.e)<.3?'doğru':s.e>q?'fazla gevşek':'fazla sıkı')+', '+n(k,0)});return row(L.slice(0,2))+row(L.slice(2))+row(['Toplam kayıp: <b>'+n(t,0)+' bin TL/yıl</b>'])}})};
+
 D.ceza=function(id){Fig(id,{alt:'Beklenen cezaya göre santrallerin gerçek azaltımı',state:{s:9,p:25,f:720},size:function(m){return m?[400,410]:[820,490]},panels:one({xm:5,ym:21,xt:[],yt:[3,6,9,12,15,18],yl:'azaltım, ton/yıl'}),
   controls:[{k:'s',label:'Standart',opts:[[9,'Standart 9 ton'],[18,'Standart 18 ton']]},{k:'p',label:'Denetlenme olasılığı:',min:0,max:100,step:5,f:function(v){return '%'+v}},{k:'f',label:'Ceza, bin TL/ton:',min:0,max:2160,step:40,f:function(v){return n(v,0)}}],
   draw:function(s,A){var a=A.a,h=a.frame(),w=a.p.w/5*.52,t=s.p/100*s.f;
