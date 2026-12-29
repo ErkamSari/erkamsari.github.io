@@ -111,7 +111,7 @@ Beş santralin hepsi için böyle bir eğri çıkarıp birleştirdiğimizi düş
 
 $$MAM(A) = 4A \text{ bin TL/ton} \tag{5.7}$$
 
-olur. Büyük harfler bütün kasabayı, küçük harfler tek bir santrali gösterir. $TAM(A)$ da kasabanın toplam azaltım maliyetidir. 54 tona kadar $TAM(A) = 2A^2$ olur.
+olur. Büyük harfler bütün kasabayı, küçük harfler tek bir santrali gösterir. Şimdilik santralleri denetlemenin bedava olduğunu varsayıyoruz. Kısım 5.7'de denetim maliyetini de ekleyeceğiz. $TAM(A)$ da kasabanın toplam azaltım maliyetidir. 54 tona kadar $TAM(A) = 2A^2$ olur.
 
 Şimdi iki uçtaki sorunu görebiliriz.
 
@@ -364,7 +364,7 @@ Azaltımların toplamı her zaman $A$'dır: $\sum_j a_j(A) = A$. İki tarafın $
 Artık iki sorumuzu birbirinden ayırabiliriz.
 
 ::: {.tanim}
-**Tanım 5.2.** Bir hedefe en düşük maliyetle ulaşan paylaşıma **maliyet etkin** denir. Hedefin kendisi de doğruysa, yani $MAM = MZ$ ise sonuca **etkin** denir.
+**Tanım 5.2.** Bir hedefe en düşük maliyetle ulaşan paylaşıma **maliyet etkin** denir. Hedefin kendisi de toplam maliyeti en aza indiriyorsa sonuca **etkin** denir. Denetim bedavaysa bu, $MAM = MZ$ demektir.
 :::
 
 Her etkin sonuç maliyet etkindir. Tersi doğru değildir: yanlış bir hedefe de en ucuz yolla ulaşılabilir. Belediyenin bu iki konuda da yanılabileceğini düşünelim. Hedefi 45 yerine 60 ton koyabilir. İşi de en ucuz biçimde değil, eşit paylaştırabilir.
@@ -380,6 +380,83 @@ Sağ üst ile sol alt köşeyi karşılaştırın. *Yanlış hedefe ucuz yoldan*
 
 ::: {.not}
 **Neden bu ayrım işe yarar?** Gerçekte $MZ$'yi ölçmek çok zordur. Bir ton dumanın zararı üzerinde anlaşamayan insanlar bile, belirlenmiş bir hedefe en ucuz yoldan ulaşılması gerektiğinde anlaşabilir. Bu yüzden iktisatçılar çoğu zaman hedefi siyasete bırakır ve yöntemi tartışır.
+:::
+
+## Denetim de para ister {#sec-denetim}
+
+Şimdiye kadar bir şeyi sessizce varsaydık: belediye "45 ton azaltın" der ve santraller azaltır. Gerçekte kimse bakmazsa santralin filtreyi çalıştırması için bir neden yoktur. Filtreyi geceleri kapatmak elektrikten ve kireçten tasarruf ettirir. Dumanı da karanlıkta kimse görmez.
+
+Bu yüzden belediye bacalara ölçüm cihazı koyar, denetçi tutar, laboratuvara örnek gönderir ve ceza keser. Ceza kesilen santral mahkemeye gider, belediye avukat tutar. Bunların hepsi para ister ve bu parayı da kasaba öder.
+
+::: {.tanim}
+**Tanım 5.3 (Denetim maliyeti).** Azaltımın gerçekten yapılmasını sağlamak için devletin harcadığı paraya **denetim maliyeti** denir. $A$ ton azaltımı sağlamanın toplam denetim maliyeti $TDM(A)$, bir ton daha azaltımı sağlamanın maliyeti ise **marjinal denetim maliyetidir**:
+$$MDM(A) = \frac{d\,TDM(A)}{dA} \tag{5.11}$$
+:::
+
+İki maliyeti karıştırmayalım. Azaltım maliyetini santral öder: filtre, iyi kömür, vazgeçilen üretim. Denetim maliyetini devlet öder: ölçüm, denetçi, mahkeme. Ama ikisi de toplumun maliyetidir, çünkü ikisi de başka bir işte kullanılabilecek kaynakları harcar.
+
+### Neden bir sonraki tonu denetlemek daha zordur?
+
+İlk tonlar kolay denetlenir. Kömürün yıkanıp yıkanmadığını anlamak için kamyona bakmak yeter ve hile yapan santral az kazanır. Hedef sıkılaştıkça santral için bir ton hile yapmanın kazancı da büyür: o tonu azaltmaktan kurtulursa cebinde $MAM$ kadar para kalır. Hile ne kadar kazançlıysa denetimin de o kadar sıkı olması gerekir. Kasabada marjinal denetim maliyeti şöyle olsun:
+
+$$MDM(A) = A \text{ bin TL/ton} \tag{5.12}$$
+
+### Yeni koşul
+
+::: {.onerme}
+**Önerme 5.4 (Denetim maliyeti varken etkin emisyon).** Azaltımı sağlamak için denetim gerekiyorsa ve marjinal denetim maliyeti azaltımla birlikte azalmıyorsa, toplam maliyeti en aza indiren emisyonda şu eşitlik sağlanır:
+$$MAM(E^0 - E^*) + MDM(E^0 - E^*) = MZ(E^*) \tag{5.13}$$
+Marjinal denetim maliyeti sıfırdan büyükse etkin emisyon, denetimin bedava olduğu duruma göre daha yüksektir.
+:::
+
+::: {.ispat}
+*İspat.* Toplam maliyete üçüncü bir terim ekleyelim:
+$$TM(E) = Z(E) + TAM(E^0 - E) + TDM(E^0 - E)$$
+$E$'ye göre türev alalım. Son iki terimde zincir kuralı yine eksi işareti getirir:
+$$\frac{dTM}{dE} = MZ(E) - MAM(E^0 - E) - MDM(E^0 - E) = 0$$
+Buradan (5.13) çıkar. $E$ arttıkça $MZ$ artar, azaltım küçüldüğü için $MAM$ azalır ve $MDM$ artmaz. Türev artan bir fonksiyon olduğu için bu nokta tek minimumdur.
+
+Şimdi bu türevi, denetimin bedava olduğu durumdaki etkin emisyonda hesaplayalım. Orada $MZ = MAM$ idi. Bu yüzden türev $-MDM$'ye eşittir ve negatiftir. Yani o noktada emisyonu biraz *artırmak* toplam maliyeti düşürür. Demek ki yeni etkin emisyon daha büyüktür.
+:::
+
+Kasabanın sayılarını koyalım. $A = 90 - E$ yazarsak:
+
+$$\underbrace{4(90 - E)}_{MAM} + \underbrace{(90 - E)}_{MDM} = \underbrace{4E}_{MZ}$$
+
+$$5(90 - E) = 4E$$
+
+$$450 = 9E \quad\Rightarrow\quad E^* = 50 \text{ ton}, \quad A^* = 40 \text{ ton}$$
+
+Kontrol edelim. 50 tonda $MAM = 160$, $MDM = 40$ ve $MZ = 200$ bin TL/tondur. $160 + 40 = 200$ eder. Etkin emisyon 45 tondan 50 tona çıktı.
+
+| bin TL/yıl | Hiçbir şey yapmamak (90 ton) | Denetimi unutan hedef (45 ton) | Etkin hedef (50 ton) |
+|:--|--:|--:|--:|
+| Zarar, $2E^2$ | 16 200 | 4050 | 5000 |
+| Azaltım maliyeti, $2A^2$ | 0 | 4050 | 3200 |
+| Denetim maliyeti, $A^2/2$ | 0 | 1012,5 | 800 |
+| Toplam | 16 200 | 9112,5 | **9000** |
+
+: Tablo 5.9. Denetimin faturası da hesaba girince.
+
+::: {.sekil}
+```{=html}
+<div id="g-denetim"></div>
+```
+**Şekil 5.5.** Denetimi ucuzlatın ya da pahalılaştırın. Kesikli çizgi yalnızca azaltım maliyetidir, koyu mavi çizgi buna denetim maliyetini de ekler. Aradaki sarı bölge denetimin payıdır.
+:::
+
+::: {.hata}
+**Sık yapılan hata: "Denetim pahalı, öyleyse denetlemeyelim."** Denetim olmazsa santraller hiç azaltmaz ve kasaba 90 tona, yani 16 200 bin TL'lik zarara döner. Denetime harcanan 800 bin TL, toplam maliyetin 9000 bin TL'ye inmesini sağlıyor. Denetim maliyeti hedefi biraz gevşetir, ama hedeften vazgeçmeyi haklı çıkarmaz.
+:::
+
+### Denetim ucuzlarsa
+
+Eskiden bir denetçinin bacaya çıkıp ölçüm yapması gerekirdi. Bugün bacadaki bir cihaz ölçümü sürekli yapıp merkeze gönderebiliyor. Türkiye'de belli bir ısıl gücün üzerindeki tesislerin bacalarında bu cihaz zorunludur ve adı **sürekli emisyon ölçüm sistemidir** (SEÖS). Aralık 2023'te yayımlanan bir habere göre bakanlık 386 büyük tesisi anlık izliyordu ve 764 bacada bu sistemin bulunması zorunluydu [6].
+
+Modelimizin diliyle bu cihazlar $MDM$ eğrisini aşağı kaydırır. $MDM$ sıfıra yaklaştıkça etkin emisyon 50 tondan 45 tona doğru iner. Daha ucuz denetim, tek bir filtre bile eklemeden daha temiz bir havayı doğru hedef hâline getirir.
+
+::: {.not}
+**Bölümün geri kalanında** hesabı sade tutmak için denetim maliyetini yine sıfır sayacağız. Santralin ne zaman hile yapacağını, denetimin ne sıklıkta ve cezanın ne kadar olması gerektiğini bir sonraki bölümde inceleyeceğiz.
 :::
 
 ## Yarın daha ucuz olabilir {#sec-yenilik}
@@ -398,7 +475,7 @@ Zarar $2 \times 40^2 = 3200$, azaltım maliyeti $\frac{1}{2} \times 3{,}2 \times
 ```{=html}
 <div id="g-yenilik"></div>
 ```
-**Şekil 5.5.** Azaltım yollarını ucuzlatın. Yeşil alan, hedef de güncellendiğinde kasabanın kazancıdır.
+**Şekil 5.6.** Azaltım yollarını ucuzlatın. Yeşil alan, hedef de güncellendiğinde kasabanın kazancıdır.
 :::
 
 ::: {.sezgi}
@@ -420,7 +497,7 @@ Kenneth Gillingham ve James Stock 2018'de, karbondioksiti azaltan politikalar ü
 | Evlere yalıtım desteği | 350 |
 | Elektrikli araca destek | 350–640 |
 
-: Tablo 5.9. Aynı ton, çok farklı maliyetler.
+: Tablo 5.10. Aynı ton, çok farklı maliyetler.
 
 Tablo 5.5'in gerçek hayattaki hâline bakıyorsunuz. Pahalı bir yolda azaltılan bir tonun parasıyla, ucuz yolda birçok ton azaltılabilirdi.
 
@@ -468,11 +545,13 @@ Bilmeyen bir devletin önünde iki yol var. Birincisi, herkese aynı kuralı koy
 | $A$ | Azaltım | Kaç ton yok edildi? | $90 - E$ |
 | $mam_j$ | Bir santralin marjinal azaltım maliyeti | Bu santralde bir ton daha kaça gelir? | $(60/j)\,a_j$ |
 | $MAM$ | Kasabanın marjinal azaltım maliyeti | En ucuz yolla bir ton daha kaça gelir? | $4A$ (ilk 54 ton) |
+| $MDM$ | Marjinal denetim maliyeti | Bir ton daha azaltımı sağlamak devlete kaça gelir? | $A$ |
 | $MZ$ | Marjinal zarar | Bir ton daha kaça zarar verir? | $4E$ |
 | $\lambda$ | Ortak marjinal maliyet | Hedefi bir ton sıkılaştırmak kaça gelir? | 180 bin TL |
 
 - Azaltım maliyeti, eldeki yolların en ucuz birleşimidir. Önce kolay işler yapılır, bu yüzden bir sonraki ton daha pahalıdır.
-- Etkin emisyonda $MAM = MZ$ olur. Toplamların eşit olması gerekmez.
+- Denetim bedavaysa etkin emisyonda $MAM = MZ$ olur. Denetim para istiyorsa koşul $MAM + MDM = MZ$'dir ve etkin emisyon biraz daha yüksektir.
+- Eşit olması gereken marjinallerdir, toplamlar değil.
 - Bir hedefe en ucuz yoldan ulaşmak için son tonların maliyeti bütün santrallerde eşit olmalıdır. Herkesin aynı miktarda azaltması genellikle pahalıdır.
 - Zarar dikey, azaltım maliyeti yatay toplanır.
 - Doğru hedef ile ucuz yöntem iki ayrı sorudur.
@@ -592,9 +671,23 @@ Para ödülü, birinci durumda *en verimsiz* temizliği ödüllendirir. Ton öd�
 Demek ki sıralama, hatanın büyüklüğüne bağlıdır. Hedefteki küçük bir hata ucuzdur, çünkü en iyi noktanın yakınında $MAM$ ile $MZ$ birbirine çok yakındır. Büyük bir hata ise hızla pahalılaşır.
 :::
 
+**10. Kameralı baca.** Kasabada marjinal denetim maliyeti $MDM(A) = A$'dır. Bir şirket, yıllık kira karşılığında bacalara kamera ve ölçüm cihazı koymayı öneriyor. Cihazlarla ek denetim gerekmiyor, yani $MDM = 0$ oluyor. (a) Cihazlarla etkin emisyon ne olur? (b) Kasaba bu cihazlara yılda en çok kaç TL kira öder? (c) Marjinal denetim maliyeti azaltımdan bağımsız, sabit 40 bin TL/ton olsaydı cihazsız etkin emisyon kaç olurdu? (d) Cihazların kirasını santraller mi, belediye mi ödemeli?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** Denetim bedava olunca koşul yine $MAM = MZ$ olur ve $E^* = 45$ ton çıkar.
+
+**(b)** Cihazsız en düşük toplam maliyet 9000, cihazla 8100 bin TL'dir. Kasaba en çok aradaki farkı, yani yılda 900 bin TL öder. Yalnızca eski denetim masrafına (800 bin TL) bakmak yanlıştır, çünkü cihazlar hedefi de iyileştirir.
+
+**(c)** $4(90 - E) + 40 = 4E$ eşitliğinden $400 = 8E$ ve $E^* = 50$ ton çıkar. Rastlantıyla aynı noktadır, çünkü 40 ton azaltımda iki denetim eğrisi de 40 bin TL'dir. Ama toplam denetim maliyeti farklıdır: sabit durumda $40 \times 40 = 1600$, artan durumda 800 bin TL.
+
+**(d)** Etkin emisyon, kirayı kimin ödediğine bağlı değildir. Ama ödemeyi santraller yaparsa kirletmenin masrafını kirleten üstlenmiş olur. Belediye öderse masraf vergi ödeyen herkese dağılır. Bu bir adalet sorusudur. Cihazı kimin *çalıştırdığı* ise ayrı ve önemli bir sorudur: ölçümü ölçülen kişiye bırakmak hileye davetiye çıkarır.
+:::
+
 ### Düşünme
 
-**10. "Sıfır emisyon istiyoruz."** Kasabada bir grup dumanın tamamen bitirilmesini istiyor. (a) Bu isteğe bu bölümün sayılarıyla cevap verin. (b) Sıfır emisyonun doğru hedef olması için ne değişmelidir? (c) İklim politikasında "net sıfır" hedefi konuşuluyor. Bu bölümle çelişir mi?
+**11. "Sıfır emisyon istiyoruz."** Kasabada bir grup dumanın tamamen bitirilmesini istiyor. (a) Bu isteğe bu bölümün sayılarıyla cevap verin. (b) Sıfır emisyonun doğru hedef olması için ne değişmelidir? (c) İklim politikasında "net sıfır" hedefi konuşuluyor. Bu bölümle çelişir mi?
 
 ::: {.callout-note collapse="true" icon="false" appearance="simple"}
 ## Çözüm
@@ -606,7 +699,7 @@ Demek ki sıralama, hatanın büyüklüğüne bağlıdır. Hedefteki küçük bi
 **(c)** Çelişmesi gerekmez. Karbondioksit havada çok uzun süre kalır ve birikir. Zarar yıllık emisyona değil, birikmiş miktara bağlıdır. Salım sürdükçe zarar büyümeye devam eder. Ayrıca "net" sözcüğü, azaltması çok pahalı olan son tonların havadan geri çekilerek dengelenmesine izin verir. Bu da bir marjinal maliyet düşüncesidir. Doğru tarihin hangisi olduğu ise ayrı bir tartışmadır.
 :::
 
-**11. Adalet.** En ucuz paylaşımda 5 numaralı santral 15, 1 numaralı santral 3 ton azaltıyor. 5 numaranın sahibi itiraz ediyor: "Tesisimi yeniledim, şimdi en çok işi bana veriyorsunuz. Eskiyi tutan ödüllendiriliyor." (a) Haklı mı? (b) En ucuz paylaşımı koruyup itirazı karşılayabilir misiniz?
+**12. Adalet.** En ucuz paylaşımda 5 numaralı santral 15, 1 numaralı santral 3 ton azaltıyor. 5 numaranın sahibi itiraz ediyor: "Tesisimi yeniledim, şimdi en çok işi bana veriyorsunuz. Eskiyi tutan ödüllendiriliyor." (a) Haklı mı? (b) En ucuz paylaşımı koruyup itirazı karşılayabilir misiniz?
 
 ::: {.callout-note collapse="true" icon="false" appearance="simple"}
 ## Çözüm
@@ -624,9 +717,11 @@ Demek ki sıralama, hatanın büyüklüğüne bağlıdır. Hedefteki küçük bi
 4. N Gazete (19 Haziran 2020). [Bacalardan milyonluk skandalın kokusu çıktı!](https://www.ngazete.com/bacalardan-milyonluk-skandalin-kokusu-cikti-44179h.htm) Haber, Sayıştay'ın EÜAŞ 2018 raporuna dayanıyor.
 5. Fowlie, M., Greenstone, M. ve Wolfram, C. (2018). [Do energy efficiency investments deliver? Evidence from the Weatherization Assistance Program](https://epic.uchicago.edu/research/do-energy-efficiency-investments-deliver-evidence-from-the-weatherization-assistance-program/). *Quarterly Journal of Economics*, 133(3), 1597–1644. Yalnızca özetinden yararlandık.
 
-Kasabanın azaltım maliyetleri ve emisyonları, hesabı kolaylaştırmak için seçilmiş sayılardır.
+6. Sabah (5 Aralık 2023). [386 sanayi tesisi 7/24 takipte](https://www.sabah.com.tr/yasam/386-sanayi-tesisi-724-takipte-6731605).
+
+Kasabanın azaltım ve denetim maliyetleri ile emisyonları, hesabı kolaylaştırmak için seçilmiş sayılardır.
 
 ```{=html}
 <script src="../../js/grafik.js"></script><script src="../../js/azaltim.js"></script>
-<script>addEventListener("load",function(){["merdiven","etkin","iki","bes","yenilik"].forEach(function(k){Azaltim[k]("g-"+k)})})</script>
+<script>addEventListener("load",function(){["merdiven","etkin","iki","bes","denetim","yenilik"].forEach(function(k){Azaltim[k]("g-"+k)})})</script>
 ```

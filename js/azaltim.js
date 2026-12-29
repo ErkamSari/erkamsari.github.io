@@ -63,6 +63,16 @@ D.bes=function(id){var H=[],i;function top(s){var t=0;for(var j=1;j<=5;j++)t+=s[
     return h},
   read:function(s){var t=top(s),m=mal(s),b=TAM(t);return row(['Toplam azaltım: <b>'+n(t)+' ton</b>'+(t===45?'':' (hedef 45)'),'Maliyet: <b>'+n1(m)+' bin TL</b>'])+row([m-b<.05?'<b>Bu miktar daha ucuza azaltılamaz.</b>':'Aynı '+n(t)+' ton en az '+n1(b)+' bin TL’ye azaltılabilir. Fazlası: <b>'+n1(m-b)+' bin TL</b>'])}})};
 
+D.denetim=function(id){Fig(id,{alt:'Marjinal azaltım maliyeti, denetim maliyeti eklenmiş hâli ve marjinal zarar',state:{d:1},size:function(m){return m?[400,450]:[820,540]},panels:one({xm:100,ym:400,xt:[0,30,60,90],yt:[100,200,300,400],xl:'emisyon, E (ton/yıl)',yl:'bin TL/ton'}),
+  controls:[{k:'d',label:'Denetimin pahalılığı:',min:0,max:2,step:.25,f:function(v){return v?'MDM = '+(v===1?'':n(v))+'A':'bedava'}}],
+  draw:function(s,A){var a=A.a,h=a.frame(),d=s.d,E=90*(4+d)/(8+d),y=4*E,m=4*(90-E),f=A.m?13:16;
+    if(d)h+=a.area([[90,0],[36,216],[36,54*(4+d)]],'#d19a1c',.35);
+    h+=a.line(0,0,100,400,KY,2.8)+a.line(90,0,36,216,MV,2,d?'7 6':'')+(d?a.line(90,0,36,54*(4+d),MV,2.8):'');
+    h+=a.at(97,388,'MZ',{a:'end',dx:-8,dy:-6,c:KY,b:1})+a.at(36,216,'MAM',{a:'end',dx:-8,dy:6,c:MV,b:1,s:f})+(d?a.at(36,54*(4+d),A.m?'MAM + MDM':'MAM + MDM',{a:'middle',dy:-11,c:MV,b:1,s:f}):'');
+    if(d)h+=a.dot(45,180,S,4.5)+a.line(45,0,45,180,S,1.1,'3 5');
+    h+=a.line(E,0,E,y,YS,1.5,'4 5')+(d?a.line(E,m,E,y,'#a87708',5):'')+a.dot(E,y,YS,6.5)+a.at(E,y,'etkin: '+n1(E),{a:'start',dx:16,dy:5,c:KYS,b:1,s:f});return h},
+  read:function(s){var d=s.d,E=90*(4+d)/(8+d),B=90-E,T=2*E*E+(2+d/2)*B*B;return row(['Etkin emisyon: <b>'+n1(E)+' ton</b>','MAM + MDM = '+n(4*B,0)+' + '+n(d*B,0)+' = <b>'+n(4*E,0)+'</b> = MZ'])+row(['Denetim masrafı: '+n(d*B*B/2,0)+' bin TL','Toplam maliyet: <b>'+n(T,0)+' bin TL</b>'])}})};
+
 D.yenilik=function(id){Fig(id,{alt:'Azaltım maliyeti düşünce etkin emisyon azalıyor',state:{f:80},size:function(m){return m?[400,430]:[820,520]},panels:one({xm:100,ym:400,xt:[0,30,60,90],yt:[100,200,300,400],xl:'emisyon, E (ton/yıl)',yl:'bin TL/ton'}),
   controls:[{k:'f',label:'Azaltım maliyeti, eskisinin yüzdesi:',min:70,max:100,step:5,f:function(v){return '%'+v}}],
   draw:function(s,A){var a=A.a,h=a.frame(),f=s.f/100,E=90*f/(1+f),y=4*E;
