@@ -1,164 +1,593 @@
 ---
 title: "Komuta ve kontrol"
 subtitle: "Bölüm 6"
+number-sections: true
+number-depth: 2
+body-classes: kitap bolum6
 description: "Herkese aynı kural neden pahalıdır?"
 ---
 
-::: {.hedef}
-**Bu bölümün sonunda** azaltım maliyetini okuyabilecek, eşit kesintinin neden pahalı olduğunu gösterebilecek ve standartların ne zaman doğru araç olduğunu tartışabileceksiniz.
-:::
+## "Herkes 9 ton azaltacak" {#sec-giris}
 
-Bölgede iki fabrika var. Toplam emisyonu yarıya indirmek istiyoruz. En adil ve en basit yol belli: ikisi de yarıya insin.
+Belediye başkanı kararını verdi. Kasabanın yıllık emisyonu 90 tondan 45 tona inecek. Beş santral var, her biri yılda 18 ton kükürt dioksit salıyor. Başkan kürsüye çıkıyor ve tek bir cümle söylüyor: "Her santral 9 ton azaltacak. Azaltmayan ceza öder."
 
-Adil görünüyor. Ama aynı temizliğe gereğinden fazla para ödüyor olabiliriz.
+Bu cümlenin güzel yanları var. Herkes anlar. Herkese aynı davranır. Yarın uygulanabilir. Dünyada çevre politikasının büyük kısmı böyle cümlelerden oluşur ve bu yaklaşıma **komuta ve kontrol** denir. Devlet ne yapılacağını emreder (komuta) ve yapılıp yapılmadığına bakar (kontrol).
 
-## Üretimden emisyona
+Bu bölümde başkanın cümlesine dört soru soracağız:
 
-Şimdiye kadar kirliliği azaltmanın tek yolu az üretmekti. Gerçekte fabrika filtre takabilir, yakıt değiştirebilir, kazanını yenileyebilir. Bu yüzden artık üretimi değil, doğrudan **emisyonu** izleyeceğiz.
+1. **Maliyet etkin mi?** 45 tonluk azaltım en ucuz yoldan mı yapılıyor?
+2. **Etkin mi?** Kasabanın toplam maliyeti en aza iniyor mu?
+3. **Uyulur mu?** Santraller gerçekten 9 ton azaltır mı?
+4. **İyileştirir mi?** Kural, santrale yarın daha temiz olmak için bir neden veriyor mu?
+
+Bu dört soruyu aklınızda tutun. Vergiye, desteğe ve izin ticaretine de aynı soruları soracağız. Dersin sonunda elimizde her aracın karnesi olacak.
+
+### Beşinci bölümden gelen sayılar
+
+| | |
+|:--|:--|
+| Önlem alınmazsa emisyon | $E^0 = 90$ ton/yıl, her santralde 18 ton |
+| Marjinal zarar | $MZ(E) = 4E$ bin TL/ton |
+| $j$ numaralı santralin marjinal azaltım maliyeti | $mam_j(a_j) = c_j a_j$ bin TL/ton |
+| Eğimler | $c_1 = 60, \; c_2 = 30, \; c_3 = 20, \; c_4 = 15, \; c_5 = 12$ |
+| 45 ton azaltmanın en ucuz yolu | 3, 6, 9, 12 ve 15 ton. Maliyeti 4050 bin TL |
+
+: Tablo 6.1. Kasabanın verileri.
+
+$c_j$, santralin eğrisinin ne kadar dik olduğunu gösterir. $c_j$ büyükse o santral için azaltmak pahalıdır. Toplam azaltım maliyeti, eğrinin altındaki alandır: $tam_j(a_j) = \frac{1}{2}c_j a_j^2$.
+
+## Devlet ne emredebilir? {#sec-tur}
 
 ::: {.tanim}
-**Azaltım ($a$).** Hiç önlem alınmadığında çıkacak emisyondan yapılan indirim, ton olarak.
+**Tanım 6.1 (Standart).** Devletin uyulmasını zorunlu tuttuğu sınıra **standart** denir. Üç temel türü vardır:
 
-**Marjinal azaltım maliyeti ($MAM$).** Bir ton daha azaltmanın maliyeti.
+- **Emisyon standardı** bacadan çıkanı sınırlar: "Yılda en çok 9 ton salabilirsin."
+- **Teknoloji standardı** kullanılacak yolu söyler: "Şu filtreyi takacaksın."
+- **Çevre kalitesi standardı** havadaki ya da sudaki kirliliği sınırlar: "Aşağı Mahalle'nin havasında kükürt dioksit şu düzeyi geçmeyecek."
 :::
 
-İki fabrikamız $A$ ve $B$. Önlem alınmazsa her biri 60 ton salar, toplam 120 ton. Azaltım maliyetleri:
+Çevre kalitesi standardı bir hedeftir. Onu tutturmak için yine de santrallere bir şey emretmek gerekir. Bu yüzden asıl seçim ilk ikisi arasındadır.
 
-$$M_A = a_A^2 \qquad MAM_A = 2a_A$$ {#eq-mama}
+### Sonucu mu emredelim, yolu mu?
 
-$$M_B = 2a_B^2 \qquad MAM_B = 4a_B$$ {#eq-mamb}
+5 numaralı santralin 8 ton azaltması istensin. Beşinci bölümdeki listeyi hatırlayın: kömürü yıkamak 4 tonu ton başına 24 bin TL'ye, daha iyi kömür 4 tonu ton başına 72 bin TL'ye azaltıyordu. Filtrenin tonu ise 132 bin TL idi.
 
-$M$ toplam azaltım maliyeti, $MAM$ onun türevidir. İkisinde de ilk tonlar ucuz, sonrakiler pahalıdır: önce kolay işler yapılır. $B$ eski bir fabrikadır, aynı azaltım ona iki kat pahalıya gelir.
+- **Emisyon standardı.** Santral yolu kendisi seçer. Kömürü yıkar ve daha iyi kömür alır: $4 \times 24 + 4 \times 72 = 384$ bin TL.
+- **Teknoloji standardı.** Belediye "filtre takacaksın" der. 8 tonun hepsini filtreyle azaltmanın maliyeti $8 \times 132 = 1056$ bin TL'dir.
 
-## Komuta ve kontrol nedir?
+Hava aynı ölçüde temizlenir, ama fatura 2,75 katına çıkar. Yolu bilen santraldir. Yolu emretmek, bu bilgiyi kullanmamaktır.
 
-::: {.tanim}
-**Komuta ve kontrol.** Devletin ne yapılacağını doğrudan emretmesi ve uymayana ceza vermesi.
+::: {.sezgi}
+**Öyleyse devlet neden filtre emreder?** Çünkü filtrenin takılı olup olmadığını görmek kolaydır. Bacadan kaç ton çıktığını bilmek için ise sürekli ölçmek gerekir. Teknoloji standardı santral için pahalı, denetçi için ucuzdur. Beşinci bölümde denetimin de bir maliyeti olduğunu görmüştük. Doğru seçim, iki maliyetin toplamına bakar.
 :::
 
-Başlıca türleri:
+### Oran standardı: gizli kapı
 
-- **Emisyon standardı:** "En çok 30 ton salabilirsin."
-- **Teknoloji standardı:** "Şu filtreyi takacaksın."
-- **Çevre kalitesi standardı:** "Nehirdeki madde şu düzeyi aşmayacak."
+Emisyon standardı çoğu zaman toplam ton olarak değil, üretime oranla yazılır: "Her kWh için en çok şu kadar gram." Bu küçük fark önemlidir.
 
-## Eşit kesintinin faturası
+5 numaralı santral yılda 3600 bin kWh üretiyor ve 18 ton salıyor. Bu, kWh başına 5 gram eder. Belediye sınırı 2,5 gram yapsın. Santral aynı miktarda üretirse emisyonu 9 tona iner. Ama üretimini iki katına çıkarırsa kurala uyar ve yine 18 ton salar:
 
-Devlet 60 ton azaltım istiyor ve herkese eşit paylaştırıyor: $a_A = a_B = 30$.
+$$2{,}5 \text{ g/kWh} \times 7200 \text{ bin kWh} = 18 \text{ ton}$$
 
-$$M_A = 30^2 = 900$$
+Oran standardı her kWh'i temizler. Toplam havayı temizleyeceğine söz vermez.
 
-$$M_B = 2 \times 30^2 = 1800$$
+## Birinci soru: maliyet etkin mi? {#sec-maliyet}
 
-$$M_A + M_B = 2700$$
+### Kısa cevap: hayır
 
-Son tonların maliyetine bakalım:
+Herkes 9 ton azalttığında son tonun maliyetine bakalım:
 
-$$MAM_A = 2 \times 30 = 60$$
+| Santral | $c_j$ | Son tonun maliyeti, $c_j \times 9$ | Toplam maliyet, $\frac{1}{2}c_j \times 81$ |
+|:-:|--:|--:|--:|
+| 1 | 60 | 540 | 2430 |
+| 2 | 30 | 270 | 1215 |
+| 3 | 20 | 180 | 810 |
+| 4 | 15 | 135 | 607,5 |
+| 5 | 12 | 108 | 486 |
+| | | **Eşit değil** | **5548,5** |
 
-$$MAM_B = 4 \times 30 = 120$$
+: Tablo 6.2. Herkes 9 ton azaltırsa (bin TL).
 
-$B$ son tonu 120 TL'ye azaltıyor. $A$ bir ton daha azaltsa yaklaşık 60 TL öder. $B$ bir ton az, $A$ bir ton çok azaltırsa hava aynı kalır, toplum yaklaşık 60 TL kazanır. Demek ki eşit paylaşım en ucuz yol değildir.
+Beşinci bölümdeki kural şuydu: en ucuz paylaşımda herkesin son tonu aynı maliyettedir. Burada son tonlar 108 ile 540 arasında değişiyor. Demek ki eşit standart maliyet etkin değildir. Aynı 45 ton 4050 bin TL'ye azaltılabilirdi. Kasaba yılda 1498,5 bin TL'yi boşa harcıyor.
 
-## En ucuz paylaşım
+### Ne kadar pahalı olduğunu ne belirler?
 
-Toplam azaltım 60 ton olacak: $a_B = 60 - a_A$. Bunu toplam maliyete koyalım:
+Fazladan maliyet her zaman %37 değildir. Neye bağlı olduğunu bulalım. $n$ santral olsun ve toplam $A$ ton azaltılsın.
 
-$$M = a_A^2 + 2(60 - a_A)^2$$
+**Eşit paylaşım.** Her santral $A/n$ ton azaltır:
 
-En düşük maliyet için $a_A$'ya göre türev alıp sıfıra eşitleyelim:
+$$TAM^{e} = \sum_{j=1}^{n} \frac{1}{2} c_j \left(\frac{A}{n}\right)^2 = \frac{A^2}{2n^2} \sum_{j=1}^{n} c_j \tag{6.1}$$
 
-$$2a_A - 4(60 - a_A) = 0$$
+**En ucuz paylaşım.** Her santral $c_j a_j = \lambda$ olana kadar azaltır, yani $a_j = \lambda / c_j$ olur. Bunları toplayınca $A = \lambda \sum_j 1/c_j$ çıkar. Buradan $\lambda = A / \sum_j (1/c_j)$ buluruz. $\frac{1}{2} c_j a_j^2 = \frac{1}{2}\lambda a_j$ olduğu için toplam maliyet $\frac{1}{2}\lambda A$'dır:
 
-$$6a_A = 240$$
+$$TAM^{*} = \frac{A^2}{2 \sum_{j=1}^{n} \frac{1}{c_j}} \tag{6.2}$$
 
-$$a_A = 40, \qquad a_B = 20$$
-
-Türevin ilk satırına dikkat edin. $2a_A$ tam olarak $MAM_A$, $4(60 - a_A)$ ise $MAM_B$'dir. Yani koşul şudur:
-
-::: {.sonuc}
-**Eş-marjinal ilke.** Belli bir azaltımın en ucuz yolu, bütün kirleticilerin marjinal azaltım maliyetinin eşit olduğu paylaşımdır:
-$$MAM_A = MAM_B$$
+::: {.onerme}
+**Önerme 6.1 (Eşitliğin faturası).** Marjinal azaltım maliyetleri $c_j a_j$ biçimindeyse ve hiçbir santral sınıra dayanmıyorsa, eşit paylaşımın maliyetinin en düşük maliyete oranı şudur:
+$$R = \frac{TAM^{e}}{TAM^{*}} = \frac{1}{n^2} \left(\sum_{j=1}^{n} c_j\right)\left(\sum_{j=1}^{n} \frac{1}{c_j}\right) \ge 1 \tag{6.3}$$
+$R = 1$ olması için gerek ve yeter koşul, bütün $c_j$ değerlerinin eşit olmasıdır.
 :::
 
-Örneğimizde ikisi de 80 TL'dir. Maliyet:
+::: {.ispat}
+*İspat.* (6.1)'i (6.2)'ye bölünce $A^2/2$ sadeleşir ve (6.3)'teki eşitlik çıkar. Şimdi $R \ge 1$ olduğunu gösterelim. İki toplamı çarpıp açalım. Çarpımda her $i$ ve $j$ çifti için bir $c_i / c_j$ terimi vardır:
+$$\left(\sum_i c_i\right)\left(\sum_j \frac{1}{c_j}\right) = \sum_{i}\sum_{j} \frac{c_i}{c_j}$$
+$i = j$ olan $n$ terimin her biri 1'dir. Kalanları ikişer ikişer eşleyelim: $c_i/c_j$ ile $c_j/c_i$. $x = c_i/c_j$ dersek her çift $x + 1/x$ olur. Bu sayı 2'den küçük olamaz, çünkü:
+$$x + \frac{1}{x} - 2 = \frac{(x-1)^2}{x} \ge 0$$
+$n(n-1)/2$ tane çift vardır. O hâlde toplam en az $n + 2 \times n(n-1)/2 = n^2$'dir. Bunu $n^2$'ye bölünce $R \ge 1$ çıkar. Eşitlik ancak bütün çiftlerde $x = 1$ ise, yani bütün $c_j$ değerleri aynıysa sağlanır.
+:::
 
-$$M = 40^2 + 2 \times 20^2 = 1600 + 800 = 2400$$
+Kasabada $\sum c_j = 137$ ve $\sum 1/c_j = 1/4$'tür:
 
-Eşit kesintiden 300 TL ucuz, temizlik aynı.
+$$R = \frac{1}{25} \times 137 \times \frac{1}{4} = 1{,}37$$
+
+Kontrol edelim: $5548{,}5 / 4050 = 1{,}37$. Dikkat ederseniz (6.3)'te $A$ yoktur. Hedef 10 ton da olsa 50 ton da olsa eşit paylaşım %37 daha pahalıdır. Faturayı hedef değil, **santrallerin birbirinden ne kadar farklı olduğu** belirler.
 
 ::: {.sekil}
 ```{=html}
-<div class="lab" id="g"></div>
+<div id="g-fark"></div>
 ```
-**Şekil 6.1.** 60 tonluk azaltımı iki fabrika arasında paylaştırın. Taralı alanlar her fabrikanın toplam maliyetidir.
+**Şekil 6.1.** Herkes 9 ton azaltıyor. Çubuklar her santralin son tonunun maliyetidir. Kesikli çizgi, en ucuz paylaşımda herkesin son tonunun maliyetidir (180). Santraller birbirine benzedikçe çubuklar eşitlenir ve eşit standardın fazladan maliyeti yok olur.
 :::
 
-## Devlet neden doğrudan 40 ve 20 demiyor?
+::: {.sezgi}
+**Herkese aynı beden ceket.** Mağazada tek beden ceket varsa ve müşterilerin hepsi aynı boydaysa sorun yoktur. Boylar farklıysa bazısına dar, bazısına bol gelir. Sorun cekette değil, müşterilerin farklı olmasındadır.
+:::
 
-Diyebilir, ama bunun için her fabrikanın maliyet eğrisini bilmesi gerekir. Fabrikaya sorarsa "benim için çok pahalı" cevabını alır, çünkü yüksek maliyet söylemek daha az yük demektir. Yüzlerce fabrika olduğunda bu bilgi toplanamaz.
+## İkinci soru: etkin mi? {#sec-etkin}
 
-Standartların iki zayıf yanı daha vardır:
+### Kısa cevap: yine hayır
 
-**Sınırın altına inmenin ödülü yoktur.** Sınırı 30 ton olan fabrika 29 tona inmek için bir şey yapmaz.
+Bir kuralın etkin olması için iki şey gerekir. Toplam azaltım doğru olmalı *ve* bu azaltım en ucuz yoldan yapılmalıdır. Eşit standart ikinci koşulu sağlamıyor. O hâlde hedef doğru olsa bile etkin olamaz.
 
-**Teknoloji standardı yeniliği dondurabilir.** Belli bir filtre zorunluysa daha iyisini aramanın anlamı kalmaz.
+::: {.onerme}
+**Önerme 6.2.** Etkin olan her kural maliyet etkindir. Bu yüzden maliyet etkin olmayan bir kural etkin olamaz.
+:::
 
-## Ne zaman yine de doğru araçtır?
+::: {.ispat}
+*İspat.* Bir kural $A$ ton azaltımı en düşük maliyetten daha pahalıya sağlıyor olsun. Aynı $A$ tonu en ucuz yoldan azaltırsak kalan zarar değişmez, çünkü emisyon aynıdır. Azaltım maliyeti ise düşer. Demek ki kasabanın toplam maliyeti azaltılabilir. Toplam maliyeti azaltılabilen bir kural etkin değildir.
+:::
 
-- **Zarar çok yüksek ve aniyse.** Zehirli bir atıkta "parasını öde, sal" denmez. Yasaklanır.
-- **Yer önemliyse.** Bir okulun yanındaki tek baca için ortalama değil, o bacanın kendisi önemlidir.
-- **Ölçmek zorsa.** Milyonlarca aracın egzozunu tek tek ölçmek yerine üreticiye standart koymak daha kolaydır.
-- **Kirleticiler birbirine benziyorsa.** Maliyetler yakınsa eşit kesintinin fazladan faturası küçüktür.
+Birkaç kuralı karşılaştıralım. Hesabı sade tutmak için denetim maliyetini yine sıfır sayıyoruz:
+
+| Kural | Emisyon | Zarar | Azaltım maliyeti | Toplam | Maliyet etkin mi? | Etkin mi? |
+|:--|--:|--:|--:|--:|:-:|:-:|
+| Herkes 6 ton | 60 | 7200 | 2466 | 9666 | Hayır | Hayır |
+| Herkes 9 ton | 45 | 4050 | 5548,5 | 9598,5 | Hayır | Hayır |
+| Herkes 12 ton | 30 | 1800 | 9864 | 11 664 | Hayır | Hayır |
+| 2, 4, 6, 8, 10 ton | 60 | 7200 | 1800 | 9000 | **Evet** | Hayır |
+| 3, 6, 9, 12, 15 ton | 45 | 4050 | 4050 | **8100** | **Evet** | **Evet** |
+
+: Tablo 6.3. Beş farklı kural (bin TL/yıl).
+
+Dördüncü satıra dikkat edin. İş en ucuz yoldan yapılıyor, ama hedef gevşek. Maliyet etkin, ama etkin değil. Son satır ise iki sınavı da geçiyor.
+
+### Kural eşit olmak zorundaysa hedef ne olmalı?
+
+Yasa "bütün santrallere aynı kural uygulanır" diyor olsun. O zaman başkanın elindeki en iyi hedef kaç tondur? Yine 45 mi?
+
+Eşit kuralla azaltmak daha pahalıdır. (6.1)'e göre kasabanın eşit kural altındaki maliyeti:
+
+$$TAM^{e}(A) = \frac{137}{50}\,A^2 = 2{,}74\,A^2 \quad\Rightarrow\quad MAM^{e}(A) = 5{,}48\,A$$
+
+En ucuz yolda bu eğri $4A$ idi. Yeni eğriyi marjinal zarara eşitleyelim. $A = 90 - E$ yazarsak:
+
+$$5{,}48\,(90 - E) = 4E$$
+
+$$493{,}2 = 9{,}48\,E \quad\Rightarrow\quad E \approx 52 \text{ ton}, \quad A \approx 38 \text{ ton}$$
+
+Her santral yaklaşık 7,6 ton azaltır ve toplam maliyet yaklaşık 9365 bin TL olur. Bu, herkesin 9 ton azalttığı durumdan (9598,5) daha iyidir, ama en iyi sonuçtan (8100) hâlâ uzaktır.
+
+::: {.sonuc}
+**Pahalı araç, gevşek hedef demektir.** Azaltmak için kötü bir araç kullanıyorsak yalnızca daha çok para harcamayız. Daha kirli bir havaya da razı olmamız gerekir. Ucuz araç bulmak, çevreyi korumanın bir parçasıdır.
+:::
+
+::: {.sekil}
+```{=html}
+<div id="g-hedef"></div>
+```
+**Şekil 6.2.** Emisyon hedefini sürükleyin. Mavi çizgi en ucuz yolun, turuncu çizgi eşit kuralın marjinal maliyetidir. Her çizgi marjinal zararı başka bir yerde keser.
+:::
+
+## Öyleyse neden herkese ayrı kural koymuyoruz? {#sec-bilgi}
+
+Tablo 6.3'ün son satırı komuta ve kontrolün iki sınavı da geçebileceğini gösteriyor. Başkan "1 numara 3, 2 numara 6, 3 numara 9, 4 numara 12, 5 numara 15 ton azaltacak" derse sonuç hem maliyet etkin hem de etkindir.
+
+Demek ki sorun emretmek değildir. **Sorun, doğru emri vermek için gereken bilgidir.** Başkanın $c_j$ sayılarını bilmesi gerekir. Bilmiyorsa sorması gerekir. Sorarsa ne olur?
+
+5 numaralı santralin gerçek eğimi 12. Müdür başkana gidip şöyle diyor: "Bizim durumumuz zor, eğimimiz 30." Başkan inanıyor ve en ucuz paylaşımı bu sayıyla hesaplıyor:
+
+$$\sum_j \frac{1}{c_j} = \frac{1}{60} + \frac{1}{30} + \frac{1}{20} + \frac{1}{15} + \frac{1}{30} = \frac{12}{60}$$
+
+$$\lambda = \frac{45}{12/60} = 225, \qquad a_5 = \frac{225}{30} = 7{,}5 \text{ ton}$$
+
+| | Doğruyu söylerse | 30 derse |
+|:--|--:|--:|
+| 5 numaranın azaltımı (ton) | 15 | 7,5 |
+| 5 numaranın gerçek maliyeti (bin TL) | 1350 | 337,5 |
+| Kasabanın toplam azaltım maliyeti (bin TL) | 4050 | 4556,25 |
+
+: Tablo 6.4. Bir yalanın getirisi.
+
+Yalan, 5 numaraya yılda 1012,5 bin TL kazandırıyor. Faturayı diğer dört santral ödüyor. Üstelik her santral aynı şeyi düşünür. Böyle bir masada doğruyu söyleyen tek kişi, en çok işi alan kişi olur.
+
+::: {.sonuc}
+**Sorularımızın asıl cevabı.** Eşit standart maliyet etkin değildir, çünkü santraller farklıdır. Herkese ayrı standart maliyet etkin olabilir, ama devlet bunun için gereken bilgiye sahip değildir ve santrallerin bu bilgiyi vermemek için iyi bir nedeni vardır.
+:::
+
+Buradan dersin en güzel sorusu doğuyor: *kimseye maliyetini sormadan* 3, 6, 9, 12, 15 paylaşımına ulaşabilir miyiz? Cevabı bir sonraki bölümde göreceğiz. Ama ilk ipucu, hiç beklemediğimiz bir yerde, bir sonraki kısımda karşımıza çıkacak.
+
+## Üçüncü soru: uyulur mu? {#sec-ceza}
+
+Kural yazıldı. Şimdi bir santral müdürünün yerine geçelim. Önünde iki seçenek var: 9 ton azaltmak ya da azaltmamak ve yakalanmamayı ummak.
+
+### Müdürün hesabı
+
+Dört sembole ihtiyacımız var:
+
+- $s$, standarttır. Santralin azaltması gereken miktardır. Burada $s = 9$ ton.
+- $a$, santralin *gerçekten* azalttığı miktardır.
+- $p$, santralin o yıl denetlenme olasılığıdır. 0 ile 1 arasındadır.
+- $f$, eksik kalan her ton için cezadır. Birimi bin TL/tondur.
+
+Santral $a$ ton azaltırsa $s - a$ ton eksik kalır. Denetlenirse $f(s - a)$ ceza öder. Denetlenme olasılığı $p$ olduğu için beklenen ceza $p f (s - a)$'dır. Müdür, azaltım maliyeti ile beklenen cezanın toplamını en aza indirir:
+
+$$\min_{0 \le a \le s} \;\; \underbrace{\frac{1}{2} c\,a^2}_{\text{azaltım maliyeti}} + \underbrace{p f (s - a)}_{\text{beklenen ceza}} \tag{6.4}$$
+
+::: {.onerme}
+**Önerme 6.3 (Ne kadar uyulur?).** Yalnızca maliyetini düşünen ve riskten çekinmeyen bir santral, marjinal azaltım maliyeti beklenen cezaya eşit olana kadar azaltır, ama standardı geçmez:
+$$a = \min\left\{ s, \; \frac{p f}{c} \right\} \tag{6.5}$$
+Santral standarda tam olarak ancak $mam(s) \le p f$ ise uyar.
+:::
+
+::: {.ispat}
+*İspat.* (6.4)'ün $a$'ya göre türevini alalım. İkinci terimin türevi $-pf$'dir:
+$$c\,a - p f$$
+$a$ küçükken bu türev negatiftir. Yani bir ton daha azaltmak toplam maliyeti düşürür, çünkü o tonun maliyeti kurtulduğu cezadan azdır. Türev $a = pf/c$ noktasında sıfırlanır. Bu nokta $s$'den küçükse santral orada durur. $s$'den büyükse santral $s$'ye kadar gider ve durur, çünkü standarttan fazlasını azaltmanın hiçbir getirisi yoktur. $pf/c \ge s$ koşulu $c\,s \le pf$ demektir ve $c\,s = mam(s)$'dir.
+:::
+
+Şimdi sayılarla bakalım. Ceza eksik ton başına $f = 720$ bin TL, denetlenme olasılığı $p = 0{,}25$ olsun. Beklenen ceza $pf = 180$ bin TL/tondur.
+
+| Santral | Dokuzuncu tonun maliyeti | Beklenen ceza | Gerçek azaltım | Uyuyor mu? |
+|:-:|--:|--:|--:|:-:|
+| 1 | 540 | 180 | $180/60 = 3$ | Hayır |
+| 2 | 270 | 180 | $180/30 = 6$ | Hayır |
+| 3 | 180 | 180 | 9 | Evet |
+| 4 | 135 | 180 | 9 | Evet |
+| 5 | 108 | 180 | 9 | Evet |
+| **Toplam** | | | **36** | |
+
+: Tablo 6.5. Kâğıt üzerinde 45, gerçekte 36 ton.
+
+Kuralın hedefi 45 ton, sonucu 36 tondur. Herkesin uyması için beklenen cezanın en pahalı santralin son tonunu karşılaması gerekir: $pf \ge 540$. Bunun iki yolu var. Ceza 720'de kalırsa denetlenme olasılığı %75 olmalıdır. Denetlenme olasılığı %25'te kalırsa ceza 2160 bin TL olmalıdır.
+
+::: {.sekil}
+```{=html}
+<div id="g-ceza"></div>
+```
+**Şekil 6.3.** Denetlenme olasılığını ve cezayı değiştirin. Kesikli çizgi standarttır. Yeşil santral kurala uyar, kırmızı santral eksik bırakır.
+:::
+
+### Az denetim, büyük ceza?
+
+Santral için önemli olan yalnızca $p$ ile $f$'nin çarpımıdır. Ama bu ikisi devlet için aynı şey değildir. $p$'yi artırmak denetçi ve cihaz ister. $f$'yi artırmak ise yalnızca yasadaki bir sayıyı değiştirmektir. Öyleyse neden kimseyi neredeyse hiç denetlemeyip yakalananı batıracak bir ceza koymuyoruz? Gary Becker 1968'de suç ve ceza üzerine yazdığı makalede bu soruyu sormuştu [1]. Uygulamada bunun önünde engeller var:
+
+- **Şirketin parası sınırlıdır.** Batacak kadar büyük bir ceza tahsil edilemez.
+- **Mahkemeler ağır cezayı onaylamak istemez.** Küçük bir ihlale dev bir ceza verileceğine kimse inanmazsa ceza kimseyi korkutmaz.
+- **Ölçümde hata olur.** Kurala uyan bir santral bozuk bir cihaz yüzünden batabilir.
+- **Ceza ihlalle orantılı olmalıdır.** Bir ton eksik bırakan ile 9 ton eksik bırakan aynı cezayı alırsa bir ton eksik bırakan, hepsini eksik bırakmayı seçer.
 
 ::: {.hata}
-**Sık yapılan hata.** "Komuta ve kontrol işe yaramaz." İşe yarar: emisyon gerçekten düşer. Eleştiri etkisiz olduğu değil, aynı sonucu gereğinden pahalıya almasıdır.
+**Sık yapılan hata: "Ceza yüksek, demek ki kurala uyulur."** Hiç denetlenmeyen bir santral için cezanın büyüklüğü önemsizdir: $0 \times f = 0$. Bir yasaya bakarken cezanın yanına şu soruyu yazın: geçen yıl kaç kişi denetlendi ve kaçı bu cezayı gerçekten ödedi?
 :::
 
-## Özet
+### Beklenmedik bir sonuç
 
-- Azaltımın maliyeti fabrikadan fabrikaya değişir.
-- Eşit kesinti, maliyetler farklıysa pahalıdır.
-- En ucuz paylaşımda marjinal azaltım maliyetleri eşittir.
-- Devletin bu paylaşımı emirle bulması için sahip olmadığı bilgiye ihtiyacı vardır.
+Aynı ceza ile garip bir şey deneyelim. Belediye standardı 9 değil, **18 ton** yapsın. Yani "hiç duman çıkarmayacaksınız" desin. Beklenen ceza yine 180 bin TL/ton olsun. (6.5)'i uygulayalım:
 
-## Sorular
+$$a_j = \min\left\{18, \; \frac{180}{c_j}\right\} \quad\Rightarrow\quad 3, \; 6, \; 9, \; 12, \; 15 \text{ ton}$$
 
-**1.** $MAM_A = a_A$ ve $MAM_B = 3a_B$ olsun. Toplam 40 ton azaltılacak. En ucuz paylaşımı bulun.
+Tanıdık geldi mi? Bu, en ucuz paylaşımdır! Hiçbir santral kurala uymuyor, ama kasaba tam olarak istediği sonuca ulaşıyor. Üstelik kimseye maliyetini sormadık.
+
+::: {.sezgi}
+**Ne oldu?** Standart o kadar sıkı ki kimse ona ulaşmaya çalışmıyor. Geriye yalnızca "eksik kalan her ton için 180 bin TL" kaldı. Kural kayboldu, bir **fiyat** ortaya çıktı. Her santral bu fiyatı kendi son tonuyla karşılaştırdı ve bu yüzden son tonların maliyeti eşitlendi. Bir sonraki bölümün konusu, bu fiyatı bir ceza gibi değil, baştan bir fiyat olarak koymaktır.
+:::
+
+## Dördüncü soru: iyileştirir mi? {#sec-yenilik}
+
+### Sınırın altına inmenin ödülü yok
+
+9 ton azaltan bir santrali düşünün. Onuncu tonu çok ucuza azaltabilseydi bile azaltmazdı. Kurala uymuştur, fazlasının ona bir getirisi yoktur. Oysa kalan tonların her biri mahallelere zarar vermeye devam eder.
+
+### Yeni bir yöntem bulmaya değer mi?
+
+4 numaralı santralin mühendisleri, eğimi 15'ten 12'ye indiren bir yöntem buluyor. Bu yöntem santrale ne kazandırır? Üç duruma bakalım.
+
+**Kural 9 tonda sabit kalırsa.** Santral aynı 9 tonu daha ucuza azaltır:
+
+$$\frac{1}{2} \times (15 - 12) \times 9^2 = 121{,}5 \text{ bin TL/yıl}$$
+
+**Kural yerine ton başına 180 bin TL'lik bir fiyat olsaydı.** Santral her saldığı ton için bu fiyatı ödeseydi, eski yöntemle $180/15 = 12$ ton, yeni yöntemle $180/12 = 15$ ton azaltırdı. $a$ ton azaltmanın santrale net getirisi, kurtulduğu ödeme ile maliyetin farkıdır: $180a - \frac{1}{2}ca^2$.
+
+$$\text{Eski: } 180 \times 12 - \tfrac{1}{2} \times 15 \times 12^2 = 1080$$
+
+$$\text{Yeni: } 180 \times 15 - \tfrac{1}{2} \times 12 \times 15^2 = 1350$$
+
+Yöntem santrale yılda 270 bin TL kazandırır. Kuralın verdiğinin iki katından fazladır.
+
+**Belediye "madem ucuzladı, sen 12 ton azalt" derse.** Yeni maliyet $\frac{1}{2} \times 12 \times 12^2 = 864$ bin TL olur. Yöntemi bulmadan önce $\frac{1}{2} \times 15 \times 9^2 = 607{,}5$ bin TL ödüyordu. Santral, buluşu yüzünden yılda 256,5 bin TL **kaybetti**.
+
+::: {.sekil}
+```{=html}
+<div id="g-yontem"></div>
+```
+**Şekil 6.4.** Yeni yöntem 4 numaralı santralin eğrisini aşağı indiriyor. Üç durumda santralin ne kazandığına bakın.
+:::
+
+::: {.sonuc}
+**Akıllı mühendis susar.** Santral, buluşunun daha sıkı bir kurala yol açacağını biliyorsa ya aramaz ya da bulduğunu saklar. Kural koyan kişi de "bundan daha iyisi yapılamıyor" sözünü yıllarca duyar.
+:::
+
+### Eskiyi koruyan kural
+
+Yeni kurallar çoğu zaman yalnızca yeni tesislere uygulanır, eskilere süre verilir. Bu adil görünür, çünkü eski tesis kurulurken kural yoktu. Ama sonucu terstir. Yeni ve temiz bir santral kurmak pahalılaşır, eski ve kirli santrali çalıştırmaya devam etmek kârlı kalır. Temizlik için konan kural, en kirli tesislerin ömrünü uzatabilir.
+
+## Notlar zayıf, öyleyse neden herkes kullanıyor? {#sec-neden}
+
+Eşit standart maliyet etkin değil, etkin değil, uyulması denetime bağlı ve yeniliği az ödüllendiriyor. Buna rağmen dünyanın her yerinde en çok kullanılan araçlardan biridir. Bunun iyi nedenleri de var, o kadar iyi olmayan nedenleri de.
+
+**1. Zarar birden sıçrıyorsa.** Şimdiye kadar zarar düzgün bir çizgi boyunca artıyordu. Bazı maddelerde böyle değildir. Belli bir düzeye kadar vücut baş eder, o düzeyden sonra ölümler başlar. O zaman önemli olan toplam miktarı *kesin olarak* sınırın altında tutmaktır. "Parasını öde, istediğin kadar sal" demek tehlikelidir. Çok zehirli maddeler bu yüzden yasaklanır.
+
+**2. Acele varsa.** Kasabanın üstüne birkaç gün boyunca duman çöktüyse pazarlık etmeye ya da fiyat ayarlamaya vakit yoktur. "Bugün sobalar yanmayacak" demek gerekir.
+
+**3. Ölçmek zorsa.** Milyonlarca arabanın egzozunu tek tek ölçemeyiz. Ama her arabanın fabrikadan belli bir parçayla çıkmasını isteyebiliriz. Teknoloji standardının parladığı yer burasıdır.
+
+**4. Kirletenler birbirine benziyorsa.** Önerme 6.1'e göre $c_j$ değerleri yakınsa $R$ de 1'e yakındır. Eşit kuralın fazladan faturası küçük kalır.
+
+**5. Yer önemliyse.** Zarar bacanın nerede olduğuna bağlıysa bütün santrallere tek bir fiyat koymak da doğru sonucu vermez. Okulun yanındaki tek baca için özel bir kural gerekebilir.
+
+**6. Şirketler bunu tercih edebilir.** Son neden en az konuşulanıdır. Herkese 9 ton kuralında santraller toplam 5548,5 bin TL azaltım maliyeti öder ve kalan 45 tonu bedava salar. Bunun yerine ton başına 180 bin TL'lik bir fiyat olsaydı 4050 bin TL azaltım maliyeti, bir de kalan 45 ton için $45 \times 180 = 8100$ bin TL öderlerdi. Toplam 12 150 bin TL eder. Kasaba için ucuz olan araç, santraller için iki kattan pahalıdır. Bir sanayi derneğinin "vergi değil, kural istiyoruz" demesine şaşırmamak gerekir.
+
+::: {.hata}
+**Sık yapılan hata: "Komuta ve kontrol işe yaramaz."** İşe yarar. Denetlenen bir standart emisyonu gerçekten düşürür ve kasabanın toplam maliyetini 16 200'den 9598,5 bin TL'ye indirir. Eleştirimiz etkisiz olduğu değil, aynı havayı daha ucuza alabileceğimizdir.
+:::
+
+## Gerçek hayattan {#sec-gercek}
+
+### Eşitlik gerçekte ne kadar pahalı?
+
+Tom Tietenberg, ABD'deki hava kirliliği kurallarını en ucuz çözümle karşılaştıran çalışmaları bir araya getirdi. Komuta ve kontrolün maliyetinin en düşük maliyete oranı, bizim $R$ sayımız, 1,1 ile 22 arasında değişiyordu [2]. Bazı örnekler şunlardır [3]:
+
+| Yer ve kirletici | Kural | $R$ |
+|:--|:--|--:|
+| Du Pont fabrikaları, hidrokarbon | Herkes aynı oranda azaltır | 4,15 |
+| St. Louis, parçacık madde | Eyalet planı | 6,00 |
+| Chicago, azot dioksit | Teknoloji standardı | 14,40 |
+| Aşağı Delaware Vadisi, parçacık madde | Herkes aynı oranda azaltır | 22,00 |
+
+: Tablo 6.6. Kasabamızda $R = 1{,}37$ idi.
+
+Bu sayıları dikkatle okumak gerekir. Çalışmaların çoğu gerçekleşmiş maliyetleri değil, bilgisayar modellerini karşılaştırır. Modeldeki "en ucuz çözüm" kusursuz çalışır, gerçek bir araç ise öyle çalışmaz. Yine de yön aynıdır: tesisler birbirinden ne kadar farklıysa eşit kural o kadar pahalıdır.
+
+### Türkiye: sürekli uzayan süre
+
+Eski kömür santrallerinin çevre kurallarına uyması için konan tarihin hikâyesi, denetim kısmındaki her şeyi bir araya getiriyor [4]:
+
+- **Mart 2013.** Yasa şirketlere 2018 sonuna kadar süre verdi. Hükümet bu süreyi üç yıl daha uzatabilecekti.
+- **Mayıs 2014.** Anayasa Mahkemesi bu maddeyi iptal etti.
+- **Haziran 2016.** Yeni bir yasa süreyi 2019 sonu olarak belirledi.
+- **Kasım 2019.** Meclis süreyi Haziran 2022'ye uzatan maddeyi kabul etti.
+- **Aralık 2019.** Cumhurbaşkanı yasayı veto etti. Gerekçede, verilen yaklaşık yedi yılın yeterli olduğu yazıyordu.
+- **Ocak 2020.** Beş santral tamamen, biri kısmen kapatıldı. Üçüncü bölümde gördüğümüz gibi bu santrallerin üniteleri aynı yıl geçici belgelerle yeniden açıldı.
+
+Bir şirket yöneticisi olsaydınız 2018'de filtreye yatırım yapar mıydınız? Sürenin bir kez daha uzayacağını düşünüyorsanız beklenen cezanız sıfıra yakındır. Bu durumda önce yatırım yapan şirket, bekleyen rakibinden daha pahalıya üretir. Kuralın kendisi kadar, **kurala inanılması** da önemlidir.
+
+### Volkswagen: sınavda temiz, yolda kirli
+
+ABD'de arabaların saldığı azot oksitler için bir standart vardır ve arabalar laboratuvarda sınanır. Volkswagen, bazı dizel modellerine sınavda olduğunu anlayan bir yazılım koydu. Araba sınavdayken bütün temizleme sistemi çalışıyordu. Yola çıkınca kapanıyordu ve araba, standardın **40 katına kadar** azot oksit salıyordu. ABD Çevre Koruma Ajansı bunu 2015'te açıkladı. Yaklaşık 499 bin araç söz konusuydu [5].
+
+Diane Alexander ve Hannes Schwandt bu arabaların ABD'deki dağılımına baktı. Bu hile yüzünden araç egzozunun %10 arttığı yerlerde düşük doğum ağırlığı oranı %1,9, çocuklarda akut astım atağı %8 artmıştı [6].
+
+::: {.sezgi}
+**Neyi ölçersen onu alırsın.** Kural "yolda temiz ol" demek istiyordu, ama "sınavda temiz ol" diyordu. Santralin denetçi geleceği gün filtreyi açması da aynı şeydir.
+:::
+
+### Hindistan: denetçinin parasını kim öderse
+
+Hindistan'ın Gucerat eyaletinde fabrikalar her yıl bağımsız bir denetçiye ölçüm yaptırmak zorundaydı. Denetçiyi fabrika seçiyor ve parasını da fabrika ödüyordu. Esther Duflo, Michael Greenstone, Rohini Pande ve Nicholas Ryan bunun sonucunu 473 fabrikayla yaptıkları bir deneyle inceledi [7].
+
+Eski düzende denetçiler, havadaki parçacıklar için ölçümlerin yalnızca **%7'sinin** sınırı aştığını yazıyordu. Bağımsız mühendisler aynı fabrikalara gidip ölçünce bu oran **%59** çıktı.
+
+Araştırmacılar fabrikaların bir kısmında üç şeyi değiştirdi: denetçi kurayla atandı, parası ortak bir kasadan ödendi ve ölçümlerin bir kısmı habersizce yeniden yapıldı. Yanlış "kurala uygun" raporları yaklaşık %80 azaldı. Fabrikalar da kirliliklerini düşürdü. Yazarlar bu düşüşün daha çok suda görüldüğünü, havadaki etkinin küçük olduğunu belirtiyor.
+
+Yasadaki standart hiç değişmemişti. Değişen, kuralın "kontrol" yarısıydı.
+
+## Karne {#sec-karne}
+
+| Soru | Eşit standart | Neden? |
+|:--|:-:|:--|
+| Maliyet etkin mi? | **Hayır** | Son tonların maliyeti santralden santrale değişir |
+| Etkin mi? | **Hayır** | Maliyet etkin olmayan bir kural etkin olamaz |
+| Uyulur mu? | **Belki** | Beklenen ceza son tonun maliyetinden büyükse |
+| İyileştirir mi? | **Az** | Sınırın altına inmenin ödülü yoktur |
+
+: Tablo 6.7. Komuta ve kontrolün karnesi. Bu tabloyu her bölümde bir sütun büyüteceğiz.
+
+İkinci satır için bir hatırlatma yapalım: santrallerin hepsi aynıysa ya da devlet her santralin maliyetini biliyorsa ilk iki cevap "evet" olabilir.
+
+## Özet {#sec-ozet}
+
+| Sembol | Adı | Ne sorar? | Kasabamızda |
+|:--|:--|:--|:--|
+| $c_j$ | Azaltım maliyetinin eğimi | Bu santral için azaltmak ne kadar pahalı? | 60, 30, 20, 15, 12 |
+| $R$ | Eşitliğin faturası | Eşit kural en ucuz yolun kaç katı? | 1,37 |
+| $s$ | Standart | Kaç ton azaltılmalı? | 9 ton |
+| $p$ | Denetlenme olasılığı | Yakalanma ihtimali ne? | 0,25 |
+| $f$ | Ceza | Eksik kalan bir ton kaça mal olur? | 720 bin TL |
+| $pf$ | Beklenen ceza | Hilenin ortalama bedeli ne? | 180 bin TL |
+
+- Standart sonucu da emredebilir, yolu da. Yolu emretmek genellikle daha pahalıdır, ama denetlemesi daha kolaydır.
+- Eşit standart, santraller farklıysa maliyet etkin değildir. Fazladan maliyeti santrallerin farkı belirler.
+- Maliyet etkin olmayan bir kural etkin olamaz.
+- Herkese ayrı standart etkin olabilir, ama devletin bilmediği bir şeyi bilmesini gerektirir.
+- Santral, son tonunun maliyeti beklenen cezaya eşit olana kadar uyar.
+- Standart, sınırın ötesine geçmeyi ve yenilik yapmayı az ödüllendirir.
+- Çok zehirli maddelerde, acil durumlarda ve ölçmenin zor olduğu yerlerde standart doğru araç olabilir.
+
+## Sorular {#sec-sorular}
+
+### Isınma
+
+**1. Hangi standart?** Her kuralın türünü söyleyin ve şirketin kurala uyup yine de havayı daha çok kirletmesinin mümkün olup olmadığını tartışın. (a) "Bütün fabrikalar elektrostatik filtre takacak." (b) "Her fabrika yılda en çok 20 ton salacak." (c) "Üretilen her ton çelik için en çok 2 kilo toz salınacak." (d) "Şehir merkezinde yıllık ortalama şu düzeyi geçmeyecek."
 
 ::: {.callout-note collapse="true" icon="false" appearance="simple"}
 ## Çözüm
 
-Koşul: $a_A = 3a_B$ ve $a_A + a_B = 40$.
+**(a)** Teknoloji standardıdır. Mümkündür: filtre takılı ama kapalı olabilir ya da üretim artabilir.
 
-$4a_B = 40$, yani $a_B = 10$, $a_A = 30$. Marjinal maliyet ikisinde de 30 TL.
+**(b)** Emisyon standardıdır. Fabrika kurala uyuyorsa 20 tonu geçemez. Ama yeni fabrikalar kurulursa toplam artabilir.
+
+**(c)** Oran standardıdır. Mümkündür: üretim iki katına çıkarsa toplam toz da iki katına çıkar.
+
+**(d)** Çevre kalitesi standardıdır. Tek bir fabrikaya ne yapacağını söylemez. Hedef aşılırsa kimin azaltacağını ayrıca belirlemek gerekir.
 :::
 
-**2.** Bir önceki soruda eşit kesintinin (20'şer ton) fazladan maliyeti ne kadardır? Toplam maliyetler $\frac{1}{2}a_A^2$ ve $\frac{3}{2}a_B^2$.
+**2. İki sınav.** Aşağıdaki her kural için "maliyet etkin mi?" ve "etkin mi?" sorularını cevaplayın. (a) Kasabada bütün santraller kapatılıyor. (b) 45 tonun hepsini 3, 4 ve 5 numara azaltıyor (her biri 15 ton). (c) Hiçbir santral hiçbir şey azaltmıyor.
 
 ::: {.callout-note collapse="true" icon="false" appearance="simple"}
 ## Çözüm
 
-Eşit: $\frac{1}{2} \times 400 + \frac{3}{2} \times 400 = 200 + 600 = 800$ TL.
+**(a)** 90 ton azaltmanın tek yolu herkesin 18 ton azaltmasıdır. Başka paylaşım olmadığı için maliyet etkindir. Ama etkin değildir: 22 194 bin TL'ye mal olur ve 16 200 bin TL zararı önler.
 
-En ucuz: $\frac{1}{2} \times 900 + \frac{3}{2} \times 100 = 450 + 150 = 600$ TL.
+**(b)** Son tonların maliyeti 300, 225 ve 180 bin TL'dir. 1 numaranın ilk tonu ise neredeyse bedavadır. Maliyet etkin değildir, bu yüzden etkin de değildir. Hedefin 45 ton olması bunu değiştirmez.
 
-Fark 200 TL.
+**(c)** Sıfır ton azaltmanın en ucuz yolu hiçbir şey harcamamaktır. Maliyet etkindir! Ama etkin değildir. Bu örnek, maliyet etkinliğin tek başına övülecek bir şey olmadığını gösterir. Hedefe bakmadan "çok ucuza yaptık" denemez.
 :::
 
-**3.** İki fabrikanın maliyet eğrisi aynı olsaydı eşit kesinti hakkında ne derdik?
+**3. "Adil olan eşitliktir."** Bir santral sahibi "herkese 9 ton kuralı adildir, herkese aynı davranıyor" diyor. 1 numaralı santralin sahibi ise "asıl adaletsizlik bu" diyor. İkisinin de görüşünü Tablo 6.2'deki sayılarla savunun.
 
 ::: {.callout-note collapse="true" icon="false" appearance="simple"}
 ## Çözüm
 
-Eşit kesinti aynı zamanda en ucuz paylaşım olurdu, çünkü eşit azaltımda marjinal maliyetler de eşit olurdu. Sorun eşitlikte değil, farklı fabrikalara aynı davranmaktadır.
+**İlk görüş.** Her santral eskiden 18 ton salıyordu ve her birinin 9 ton salma hakkı kalıyor. Havaya verdikleri zarar aynıdır. Azaltım miktarı açısından tam bir eşitlik vardır.
+
+**İkinci görüş.** 1 numara yılda 2430, 5 numara 486 bin TL ödüyor. Aynı ton için beş kat para harcanıyor. Üstelik 1 numara kasabanın en küçük santralidir. Harcama açısından büyük bir eşitsizlik vardır.
+
+"Eşit" sözcüğü tek başına bir şey söylemez. Neyin eşit olduğunu sormak gerekir: ton mu, para mı, yoksa son tonun maliyeti mi?
 :::
 
-## Kaynaklar
+### Uygulama
 
-- Baumol, W. J. ve Oates, W. E. (1988). *The Theory of Environmental Policy* (2. baskı). Cambridge University Press.
-- Kolstad, C. D. *Environmental Economics*. Oxford University Press. Düzenleme araçları bölümleri.
+**4. Koydaki oteller yeniden.** Beşinci bölümde iki otelin marjinal azaltım maliyetleri $2a_A$ ve $6a_B$ bin TL idi. (a) (6.3) formülüyle $R$'yi hesaplayın. (b) 32 ton için bulduğumuz 1024 ve 768 bin TL ile karşılaştırın. (c) $c_B$ 6 yerine 18 olsaydı $R$ kaç olurdu?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** $R = \frac{1}{4} \times (2 + 6) \times \left(\frac{1}{2} + \frac{1}{6}\right) = \frac{1}{4} \times 8 \times \frac{2}{3} = \frac{4}{3}$.
+
+**(b)** $1024 / 768 = 4/3$. Aynıdır.
+
+**(c)** $R = \frac{1}{4} \times 20 \times \left(\frac{1}{2} + \frac{1}{18}\right) = 5 \times \frac{10}{18} \approx 2{,}78$. Fark üç katına çıkınca fazladan maliyet %33'ten %178'e çıktı. Farklılık arttıkça eşitliğin faturası hızla büyür.
+:::
+
+**5. Kaçak atık.** Bir atölye, tankerle atık su biriktiriyor. Arıtma tesisine götürürse metreküp başına 40 TL ödüyor. Gece dereye boşaltırsa bir şey ödemiyor. Yakalanma olasılığı %1, ceza metreküp başına 3000 TL'dir. (a) Atölye ne yapar? (b) Ceza aynı kalırsa yakalanma olasılığı en az kaç olmalıdır? (c) Belediye arıtma ücretini 40 TL'den 25 TL'ye indirirse ne olur? Bu ucuz bir çözüm müdür?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** Beklenen ceza $0{,}01 \times 3000 = 30$ TL'dir ve 40 TL'den azdır. Yalnızca parasını düşünen atölye dereye boşaltır.
+
+**(b)** $p \times 3000 \ge 40$ olması için $p \ge 0{,}0133$, yani yaklaşık %1,3. Küçük bir artış yeter.
+
+**(c)** 25 TL beklenen cezanın altındadır, atölye arıtma tesisine gider. Denetimi artırmadan sonuç alınır. Ama arıtmanın 15 TL'lik farkını belediye öder ve bu destek, zaten kurala uyan atölyelere de gider. Kaç atölye olduğuna bağlı olarak denetimi artırmak daha ucuz olabilir.
+:::
+
+**6. Beklenen ceza artarsa.** Standart 9 ton, beklenen ceza 300 bin TL/ton olsun. (a) Her santral kaç ton azaltır? (b) 1 numaranın azaltım maliyeti ile beklenen cezasını toplayın ve tam uymanın maliyetiyle karşılaştırın. (c) Belediye başkanı "beş santralin dördü kurala uyuyor, başarılıyız" diyor. Katılıyor musunuz?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** 1 numara $300/60 = 5$ ton azaltır. 2 numara için $300/30 = 10 > 9$ olduğu için 9 ton azaltır. Diğerleri de 9 ton azaltır. Toplam 41 tondur.
+
+**(b)** $\frac{1}{2} \times 60 \times 25 + 4 \times 300 = 750 + 1200 = 1950$ bin TL. Tam uymak 2430 bin TL'ye mal olurdu. Santral kurala uymayarak ortalama 480 bin TL kazanır.
+
+**(c)** Uyum açısından doğrudur ve hedefin %91'ine ulaşılmıştır. İlginç olan şudur: 1 numaranın eksik bıraktığı 4 ton, kasabanın en pahalı 4 tonudur. Kural tam uygulansaydı bu tonların her biri 300 ile 540 bin TL arasında bir paraya azaltılacaktı. Kasabada bir tonun zararı ise bu düzeyde 200 bin TL'nin altındadır.
+:::
+
+**7. Hep birlikte yalan.** Başkan her santrale eğimini soruyor. Beşi de gerçeğin iki katını söylüyor: 120, 60, 40, 30, 24. (a) Hedef 45 tonda sabitse başkanın hesapladığı paylaşım ne olur? (b) Başkan hedefi de bu sayılarla, $MAM = MZ$ koşulundan bulursa ne olur? (c) Hangi durumda yalan işe yarar?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** $\sum 1/c_j$ yarıya iner ve 1/8 olur. $\lambda = 45 \times 8 = 360$ çıkar. Azaltımlar $360/120 = 3$, sonra 6, 9, 12 ve 15 tondur. Paylaşım hiç değişmez! Yalnızca *oranlar* önemlidir ve herkes aynı oranda abarttığı için oranlar korunmuştur.
+
+**(b)** Başkan $MAM = 8A$ olduğunu sanır. $8A = 4(90 - A)$ eşitliğinden $A = 30$ ton çıkar. Hedef 45'ten 30'a gevşer.
+
+**(c)** Hedef sabitken tek başına yalan söylemek işe yarar, birlikte söylemek yaramaz. Hedef de değişebiliyorsa birlikte abartmak herkesin işine gelir. Bir sanayi derneğinin "maliyetlerimiz hesaplanandan çok daha yüksek" demesinin mantığı budur.
+:::
+
+**8. Tehlikeli eşik.** Başka bir maddenin zararı şöyle olsun: yıllık emisyon 30 tona kadar zarar sıfır, 30 tonu geçen her ton 5000 bin TL zarar veriyor. Azaltım maliyetleri kasabadakiyle aynı. (a) Etkin emisyon nedir? (b) Bu durum eşit standardı haklı çıkarır mı? (c) Devlet maliyetleri yanlış tahmin ederek yanlış bir *fiyat* koyarsa neden tehlikeli olur?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** 30 tondur. 30 tonu geçen bir tonu azaltmanın maliyeti en fazla birkaç yüz bin TL'dir, zararı ise 5000 bin TL'dir. 30 tonun altına inmek için ise bir neden yoktur.
+
+**(b)** Toplam için kesin bir sınırı haklı çıkarır, *eşit* paylaşımı haklı çıkarmaz. Herkes 12 ton azaltırsa maliyet 9864 bin TL'dir. Aynı 60 ton 7236 bin TL'ye azaltılabilir (Tablo 5.3). "Kesin sınır" ile "herkese aynı kural" iki ayrı fikirdir.
+
+**(c)** Fiyat biraz düşük konursa emisyon 30 yerine örneğin 33 ton olabilir. Bu üç ton 15 000 bin TL zarar demektir. Zarar birden sıçradığında miktarı doğru tutturmak, maliyeti doğru tutturmaktan önemlidir. Onuncu bölümde bu soruya döneceğiz.
+:::
+
+**9. Eski santral, yeni santral.** Eski bir santral kWh başına 5 gram kükürt dioksit salıyor ve kWh'i 2 TL'ye üretiyor. Aynı elektriği üretecek yeni bir santral 1 gram salar ve kWh'i 1,9 TL'ye üretir. Belediye yalnızca *yeni* santrallere, kWh başına 0,2 TL'ye mal olan bir filtre zorunluluğu getiriyor. Filtre emisyonu 0,5 grama indiriyor. (a) Kural olmasaydı ne olurdu? (b) Kuralla ne olur? (c) Kuralı nasıl değiştirirdiniz?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** Yeni santral daha ucuz olduğu için kurulur ve eskisinin yerini alır. Emisyon 5 gramdan 1 grama iner.
+
+**(b)** Yeni santralin maliyeti 2,1 TL'ye çıkar. Eskisi 2 TL'ye çalışmaya devam eder. Emisyon 5 gramda kalır. Temizlik için konan kural havayı beş kat daha kirli bırakmıştır.
+
+**(c)** Kuralın santralin yaşına değil, bacadan çıkana bakması gerekir. Eski santral da aynı sınıra uymak zorunda kalırsa ya filtre takar ya da yerini yenisine bırakır.
+:::
+
+### Düşünme
+
+**10. Süre bir kez daha uzar mı?** İki rakip şirketin de eski birer santrali var. Yasa filtre için bir tarih koymuş, ama bu tarih daha önce iki kez uzatılmış. Filtre 100 birime mal oluyor. Süre uzarsa filtre takmayan şirket bir şey kaybetmiyor. Uzamazsa filtresiz santral kapanıyor ve şirket 300 birim kaybediyor. (a) Şirket, uzama olasılığı en az kaçsa bekler? (b) İki şirketin de beklemesi, sürenin uzama olasılığını nasıl etkiler? (c) Devlet bu döngüyü nasıl kırabilir?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** Uzama olasılığı $u$ olsun. Beklemenin ortalama maliyeti $(1 - u) \times 300$'dür. Bu, 100'den küçükse şirket bekler: $1 - u < 1/3$, yani $u > 2/3$.
+
+**(b)** Kimse filtre takmazsa sürenin sonunda bütün santralleri kapatmak gerekir ve elektrik kesintisi korkusu doğar. Bu da uzatmayı daha olası yapar. Şirketler birlikte bekleyerek kendi bekledikleri sonucu yaratır.
+
+**(c)** Birkaç yol var. Süreyi parçalara bölmek ve her yıl bir aşama istemek, son gün tek bir büyük karar verilmesini önler. Gecikme için küçük ama hemen işleyen bir ceza koymak, "kapat ya da uzat" ikilemini ortadan kaldırır. Erken uyanı ödüllendirmek de şirketlerin birlikte beklemesini zorlaştırır.
+:::
+
+**11. Denetçiyi kim seçsin?** Üniversitenizde ders değerlendirme anketini, sonuçlarına göre ödüllendirilecek öğretim üyesinin kendisi hazırlasın, dağıtsın ve toplasın. (a) Bunu Gucerat örneğiyle karşılaştırın. (b) Deneydeki üç değişikliği bu duruma uyarlayın. (c) Sonuçların daha güvenilir olması dersleri de iyileştirir mi?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** İki durumda da ölçülen kişi, ölçümü yapanı ya seçiyor ya da onun yerine geçiyor. Kimse açıkça yalan söylemese bile zor soruların sorulmaması ya da kötü sonuçların "yeniden kontrol edilmesi" beklenir.
+
+**(b)** Anketi başka bir birim dağıtır (kurayla atama). Bu birimin bütçesi değerlendirilen kişiye bağlı değildir (ortak kasa). Anketlerin küçük bir kısmı başka bir ekip tarafından tekrarlanır (habersiz kontrol).
+
+**(c)** Kendiliğinden iyileştirmez. Gucerat'ta doğru ölçüm, arkasında bir yaptırım tehdidi olduğu için işe yaradı. Doğru ölçüm gereklidir, ama ölçümün sonucunda bir şeyin değişmesi de gerekir.
+:::
+
+## Kaynaklar {.unnumbered}
+
+1. Becker, G. S. (1968). Crime and punishment: An economic approach. *Journal of Political Economy*, 76(2), 169–217.
+2. Newell, R. G. ve Stavins, R. N. (2000). [Cost heterogeneity and the potential savings from market-based policies](https://media.rff.org/documents/RFF-DP-00-10-REV.pdf). RFF çalışma metni 00-10. Tietenberg'in (1985) on çalışmayı özetleyen tablosundan söz ediyor.
+3. Tablodaki satırlar Tietenberg'in (1990) derlemesinden, şu çalışmadaki aktarımıyla alındı: [Assessing the efficiency of integrated pollution control regulation](https://www.researchgate.net/publication/247952235_Assessing_the_efficiency_of_integrated_pollution_control_regulation), Tablo 6.
+4. Karar (2 Aralık 2019). [İletişim Başkanlığı'ndan "veto" açıklaması](https://www.karar.com/iletisim-baskanligindan-veto-aciklamasi-1401975). Kapatma ve yeniden açılma için üçüncü bölümün kaynaklarına bakın.
+5. ABD Çevre Koruma Ajansı (18 Eylül 2015). [EPA, California notify Volkswagen of Clean Air Act violations](https://www.epa.gov/archive/epa/newsreleases/epa-california-notify-volkswagen-clean-air-act-violations-carmaker-allegedly-used.html).
+6. Alexander, D. ve Schwandt, H. (2019). [The impact of car pollution on infant and child health: Evidence from emissions cheating](https://www.ipr.northwestern.edu/our-work/working-papers/2019/wp-19-17.html). Makale daha sonra *Review of Economic Studies*'te yayımlandı. Yalnızca özetinden yararlandık.
+7. Duflo, E., Greenstone, M., Pande, R. ve Ryan, N. (2013). [Truth-telling by third-party auditors and the response of polluting firms: Experimental evidence from India](https://www.nber.org/papers/w19259). *Quarterly Journal of Economics*, 128(4), 1499–1545. Sayılar NBER çalışma metnindendir.
+
+Kasabanın azaltım maliyetleri, cezaları ve denetlenme olasılıkları, hesabı kolaylaştırmak için seçilmiş sayılardır.
 
 ```{=html}
-<script src="../../js/ders.js"></script><script>Ders.standart("g")</script>
+<script src="../../js/grafik.js"></script><script src="../../js/komuta.js"></script>
+<script>addEventListener("load",function(){["fark","hedef","ceza","yontem"].forEach(function(k){Komuta[k]("g-"+k)})})</script>
 ```

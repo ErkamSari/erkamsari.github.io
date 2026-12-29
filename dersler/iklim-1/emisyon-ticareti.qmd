@@ -29,7 +29,7 @@ Vergide devlet fiyatı seçer, miktar piyasadan çıkar. Burada devlet miktarı 
 
 ## Fiyat nasıl oluşur?
 
-Aynı iki fabrika. Önlem alınmazsa toplam 120 ton. Üst sınır 60 izin, her fabrikaya 30 izin bedava dağıtılıyor. Toplam 60 ton azaltım gerekiyor.
+Yedinci bölümdeki iki fabrikayı kullanalım: $MAM_A = 2a_A$, $MAM_B = 4a_B$. Önlem alınmazsa toplam 120 ton salıyorlar. Üst sınır 60 izin, her fabrikaya 30 izin bedava dağıtılıyor. Toplam 60 ton azaltım gerekiyor.
 
 $p$ iznin fiyatı olsun. Fabrika bir ton azaltırsa bir izin satabilir ya da bir izin almaktan kurtulur. İki durumda da kazancı $p$ olur. Öyleyse $MAM = p$ olana kadar azaltır:
 
@@ -45,7 +45,7 @@ $$\frac{3p}{4} = 60$$
 
 $$p = 80$$ {#eq-p}
 
-$a_A = 40$ ve $a_B = 20$. Üçüncü kez aynı paylaşıma vardık. Altıncı bölümde türevle, yedinci bölümde vergiyle, burada piyasayla.
+$a_A = 40$ ve $a_B = 20$. Yine aynı paylaşıma vardık. Yedinci bölümde vergiyle, burada piyasayla.
 
 ## Ticaret kime ne kazandırır?
 
