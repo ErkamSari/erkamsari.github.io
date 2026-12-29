@@ -29,13 +29,6 @@ function lab(id,o){
 }
 var MF=[0,100,50,50,I,'MF'],MOM=[0,20,50,70,B,'MÖM'];
 var D={};
-D.kamusal=function(id){lab(id,{alt:'İki kişinin marjinal faydaları, dikey toplamları ve marjinal maliyet',sl:[['g','Ağaç sayısı, G',0,45,20]],f:function(s){
-  var g=s.g,a=Math.max(60-g,0),b=Math.max(40-g,0),t=a+b,L=Math.abs(g<=40?(30-g)*(30-g):0);
-  var opt=[[g,t],[30,40],[g,40]];
-  if(g>40)opt=[[30,40],[40,20],[g,t],[g,40]];
-  var loss=g<=40?L:100+(20+(40-t))/2*(g-40);
-  return {p:{xm:52,ym:104,ty:[40,60,100],xl:'Ağaç sayısı',polys:[[opt,R]],lines:[[0,60,46,14,B,'Ayşe'],[0,40,40,0,G,'Barış','',-8],[0,100,40,20,I,''],[40,20,46,14,I,''],[0,40,46,40,S,'MM','6 5']],v:[[g,Math.max(t,40),'G = '+n(g)]],dots:[[30,40,Y]],txt:[[22,84,'Toplam MF',I]]},
-  s:'G = '+n(g)+' iken Ayşe '+n(a)+', Barış '+n(b)+', ikisi birlikte '+n(t)+' TL değer veriyor. Bir ağaç 40 TL. '+(g===30?'Toplam fayda maliyete eşit: etkin miktar bu.':t>40?'Bir ağaç daha dikmeye değer. Kayıp: '+n(loss)+' TL.':'Fazla ağaç dikildi. Kayıp: '+n(loss)+' TL.')}}})};
 D.dissal=function(id){lab(id,{alt:'Marjinal fayda, özel maliyet ve sosyal maliyet; dışsallığın yol açtığı refah kaybı',sl:[['d','Birim başına zarar, D (TL)',-20,60,30]],f:function(s){
   var d=s.d,q=(80-d)/2,e=Math.min(50,102-20-d),k=d*d/4;
   return {p:{xm:56,ym:104,ty:[100],polys:[[[[q,100-q],[40,60],[40,60+d]],R]],lines:[MF,MOM,[0,20+d,e,20+d+e,B,Math.abs(d)<7?'':'MSM','2 8']],v:[[40,60,'Q = 40'],[q,100-q,'Q* = '+n(q),1]],dots:[[40,60]]},

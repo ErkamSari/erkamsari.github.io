@@ -8,7 +8,7 @@ Kirlilik neden kendiliğinden azalmaz? Devlet ne yapabilir, hangi araç ne zaman
 
 ::: {.chapters}
 1. [Piyasalar](piyasa-dengesi.qmd) [Fiyat nereden çıkar, ne zaman doğru miktarı bulur?]{.d}
-2. [Kamusal mallar](kamusal-mallar.qmd) [Herkes yararlanıyorsa kim ödeyecek?]{.d}
+2. [Kamusal mallar](kamusal-mallar.qmd) [Herkes istiyorsa neden kimse ödemiyor?]{.d}
 3. [Dışsallıklar](dissalliklar.qmd) [Fiyatın içinde olmayan zarar]{.d}
 4. [Coase pazarlığı](coase-pazarligi.qmd) [Taraflar kendi aralarında anlaşabilir mi?]{.d}
 5. [Komuta ve kontrol](komuta-ve-kontrol.qmd) [Herkese aynı kural neden pahalıdır?]{.d}

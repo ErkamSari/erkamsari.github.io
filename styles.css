@@ -185,3 +185,18 @@ section:has(.raf)>h2{margin-top:36px}
 @media(max-width:760px){.kitap main{font-size:18.5px}.kitap main h2{font-size:25px}.kitap .tanim,.kitap .onerme{padding:13px 15px 11px}.kitap .sezgi,.kitap .hata{padding:13px 15px 11px}.kitap .not,.kitap .ispat{padding-left:12px}.kitap .katex-display>.katex{font-size:1.02em}.kitap main table:not(.cg){font-size:16.5px;display:block;overflow-x:auto}.kitap main table:not(.cg) td,.kitap main table:not(.cg) th{padding:5px 8px}.grafik button{font-size:16px;padding:8px 10px}.grafik .okuma{font-size:17px}.kitap .sekil>p{font-size:16.5px}}
 .bolum1 .header-section-number::before{content:"1."}
 @media(max-width:1300px){.kitap .katex-display>.katex>.katex-html{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center}.kitap .katex-display>.katex>.katex-html>.katex-tag{position:static;margin-left:auto;padding-left:1em}.kitap .katex-display>.katex>.katex-html:has(>.katex-tag)>.base:first-child{margin-left:auto}}
+.bolum2 .header-section-number::before{content:"2."}
+.grafik .mal{text-align:center;font:700 25px/1.3 LM,serif;margin:0 0 12px!important}
+.grafik .grup span{margin-right:4px}
+.kitap main .grafik table{width:100%;display:table;table-layout:fixed;border:0!important;margin:8px 0 6px;font-size:18px}
+.kitap main .grafik table th{border:0!important;text-align:center;font-weight:700;padding:7px 6px;vertical-align:middle}
+.kitap main .grafik table td{border:0!important;padding:4px}
+.kitap main .grafik .dort td:not(:empty){border:1px solid #b9b5a8!important;text-align:center;padding:12px 8px;height:92px;vertical-align:middle}.kitap main .grafik .dort td:first-child{border:0!important}
+.kitap main .grafik .dort td:first-child:empty,.kitap main .grafik .dort th:first-child{width:18%}
+.grafik .dort small,.grafik .matris small{display:block;font-size:15px;color:#555;margin-top:3px}.grafik .dort .dogru{background:#dcefe9}.grafik .dort .yanlis{background:#f8e0da}
+.grafik .matris button{width:100%;min-height:78px;font-size:22px}.grafik .matris button.nash{border:3px solid #d19a1c}.grafik .matris button[aria-pressed=true]{background:#f3f1ea;color:#1a1a1a;border-color:#1a1a1a;box-shadow:inset 0 0 0 1px #1a1a1a}.grafik .matris button[aria-pressed=true].nash{border-color:#d19a1c}
+.grafik .siz{color:#2f5d8a;font-weight:700}.grafik .kom{color:#a53e1d;font-weight:700}
+.kitap main .grafik table tr>*:first-child{width:21%}
+@media(max-width:760px){.kitap main .grafik table{font-size:15.5px}.grafik .matris button{font-size:17px;padding:6px 3px;min-height:70px}.grafik .dort small,.grafik .matris small{font-size:13px}.kitap main .grafik .dort td:not(:empty){padding:8px 4px}.grafik .grup span{flex-basis:100%;text-align:center}}
+#g-katki .kumanda{flex-direction:column;gap:5px}
+@media(max-width:760px){.kitap main .grafik table tr>*:first-child,.kitap main .grafik .dort td:first-child:empty,.kitap main .grafik .dort th:first-child{width:27%}.kitap main .grafik table th{font-size:14px;padding:4px 2px}}
