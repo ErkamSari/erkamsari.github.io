@@ -548,7 +548,7 @@ Teoreme göre mahkeme hakkı "yanlış" tarafa verirse taraflar sonradan pazarl�
 
 : Tablo 4.8. Coase pazarlığı için dört soru.
 
-Soldan sağa gittikçe pazarlık zorlaşır. Son iki sütunda, mahallelerin ve santrallerin yerine karar verecek birine ihtiyacımız var. Bu, genellikle devlettir. Ama devletin de bir sorunu var: tarafların kazancını ve zararını onlar kadar iyi bilmez. Devlet yine de bir şey yapmak zorundaysa en basit yol, "şu kadar üretebilirsin" demektir. Bir sonraki bölümde bunu, yani [komuta ve kontrolü](komuta-ve-kontrol.qmd) inceleyeceğiz.
+Soldan sağa gittikçe pazarlık zorlaşır. Son iki sütunda, mahallelerin ve santrallerin yerine karar verecek birine ihtiyacımız var. Bu, genellikle devlettir. Ama devletin de bir sorunu var: tarafların kazancını ve zararını onlar kadar iyi bilmez. Üstelik şimdiye kadar dumanı azaltmanın tek yolu olarak üretimi kısmayı düşündük. Oysa filtre takmak ya da daha iyi kömür yakmak daha ucuz olabilir. Bir sonraki bölümde [bir ton dumanı azaltmanın kaça mal olduğunu](azaltim-maliyeti.qmd) inceleyeceğiz.
 
 ## Özet {#sec-ozet}
 

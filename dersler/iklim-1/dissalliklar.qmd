@@ -390,7 +390,7 @@ Temiz santraller $120 \times 4 = 480$, kirli santraller $180 \times 1{,}5 = 270$
 **Şekil 3.6.** Önce üç düğmeyi deneyin, sonra kaydırıcılarla daha iyi bir sonuç bulmaya çalışın. En iyi üretimde refah kaybı sıfırdır.
 :::
 
-Bu sonuç önümüzdeki bölümlerin ana konusudur. Devlet hangi santralin ne kadar kirlettiğini ve maliyetinin ne olduğunu bilmiyorsa bu dağılımı nasıl sağlar? Beşinci, altıncı ve sekizinci bölümlerde üç farklı cevap göreceğiz.
+Bu sonuç önümüzdeki bölümlerin ana konusudur. Devlet hangi santralin ne kadar kirlettiğini ve maliyetinin ne olduğunu bilmiyorsa bu dağılımı nasıl sağlar? Altıncı, yedinci ve dokuzuncu bölümlerde üç farklı cevap göreceğiz.
 
 ## Pozitif dışsallık: arıcı ve badem bahçesi {#sec-ari}
 
@@ -582,14 +582,14 @@ Sorunun kaynağını artık biliyoruz: santralin kâr hesabında $MZ$ eksik. Der
 | Yol | Nasıl çalışır? | Bölüm |
 |:--|:--|:-:|
 | Pazarlık | Zarar gören ile zarar veren kendi aralarında anlaşır | [4](coase-pazarligi.qmd) |
-| Kural koymak | Devlet ne kadar kirletilebileceğini belirler | [5](komuta-ve-kontrol.qmd) |
-| Vergi | Devlet zararı fiyata ekler | [6](pigou-vergisi.qmd) |
-| Destek | Devlet azaltana para verir | [7](pigou-subvansiyonu.qmd) |
-| İzin ticareti | Devlet toplam miktarı belirler, fiyatı piyasa bulur | [8](emisyon-ticareti.qmd) |
+| Kural koymak | Devlet ne kadar kirletilebileceğini belirler | [6](komuta-ve-kontrol.qmd) |
+| Vergi | Devlet zararı fiyata ekler | [7](pigou-vergisi.qmd) |
+| Destek | Devlet azaltana para verir | [8](pigou-subvansiyonu.qmd) |
+| İzin ticareti | Devlet toplam miktarı belirler, fiyatı piyasa bulur | [9](emisyon-ticareti.qmd) |
 
 : Tablo 3.6. Beş çözüm yolu.
 
-Verginin neden işe yaradığını merak ediyorsanız ispatı aşağıda bulabilirsiniz. Altıncı bölümde bu konuya sayılarla döneceğiz. Bu kısmı atlarsanız dersin devamını izlemekte zorlanmazsınız.
+Verginin neden işe yaradığını merak ediyorsanız ispatı aşağıda bulabilirsiniz. Yedinci bölümde bu konuya sayılarla döneceğiz. Bu kısmı atlarsanız dersin devamını izlemekte zorlanmazsınız.
 
 ::: {.callout-note collapse="true" icon="false" appearance="simple"}
 ## Ek: Pigou vergisinin ispatı (yalnızca kuram)

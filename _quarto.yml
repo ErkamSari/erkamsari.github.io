@@ -52,13 +52,15 @@ website:
               href: dersler/iklim-1/dissalliklar.qmd
             - text: "4  Coase pazarlığı"
               href: dersler/iklim-1/coase-pazarligi.qmd
-            - text: "5  Komuta ve kontrol"
+            - text: "5  Azaltım maliyeti"
+              href: dersler/iklim-1/azaltim-maliyeti.qmd
+            - text: "6  Komuta ve kontrol"
               href: dersler/iklim-1/komuta-ve-kontrol.qmd
-            - text: "6  Pigou vergisi"
+            - text: "7  Pigou vergisi"
               href: dersler/iklim-1/pigou-vergisi.qmd
-            - text: "7  Pigou sübvansiyonu"
+            - text: "8  Pigou sübvansiyonu"
               href: dersler/iklim-1/pigou-subvansiyonu.qmd
-            - text: "8  Emisyon ticareti"
+            - text: "9  Emisyon ticareti"
               href: dersler/iklim-1/emisyon-ticareti.qmd
   page-footer:
     border: false

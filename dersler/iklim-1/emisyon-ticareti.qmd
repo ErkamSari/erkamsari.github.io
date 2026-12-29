@@ -1,6 +1,6 @@
 ---
 title: "Emisyon ticareti"
-subtitle: "Bölüm 8"
+subtitle: "Bölüm 9"
 description: "Miktarı devlet, fiyatı piyasa belirler"
 ---
 
@@ -45,7 +45,7 @@ $$\frac{3p}{4} = 60$$
 
 $$p = 80$$ {#eq-p}
 
-$a_A = 40$ ve $a_B = 20$. Üçüncü kez aynı paylaşıma vardık. Beşinci bölümde türevle, altıncı bölümde vergiyle, burada piyasayla.
+$a_A = 40$ ve $a_B = 20$. Üçüncü kez aynı paylaşıma vardık. Altıncı bölümde türevle, yedinci bölümde vergiyle, burada piyasayla.
 
 ## Ticaret kime ne kazandırır?
 
@@ -65,7 +65,7 @@ $A$ 40 ton azaltır, 20 ton salar. 30 izni vardır, 10 tanesini satar. $B$ 20 to
 ```{=html}
 <div class="lab" id="g"></div>
 ```
-**Şekil 8.1.** Üst sınırı daraltın. İzin fiyatı yükselir, ticaretin kazancı büyür.
+**Şekil 9.1.** Üst sınırı daraltın. İzin fiyatı yükselir, ticaretin kazancı büyür.
 :::
 
 ## İzinleri kim, nasıl alır?
@@ -76,7 +76,7 @@ Yukarıda izinler bedava dağıtıldı. Açık artırmayla satılsaydı devlet $
 **Dağıtım ve etkinlik.** Rekabetçi ve masrafsız bir izin piyasasında başlangıç dağıtımı, kimin ne kadar azaltacağını etkilemez. Kimin zenginleşeceğini etkiler.
 :::
 
-Bu, dördüncü bölümdeki Coase sonucunun kardeşidir. 4800 TL'nin altıncı bölümdeki 80 TL'lik verginin hasılatıyla aynı olduğuna da dikkat edin.
+Bu, dördüncü bölümdeki Coase sonucunun kardeşidir. 4800 TL'nin yedinci bölümdeki 80 TL'lik verginin hasılatıyla aynı olduğuna da dikkat edin.
 
 Bedava dağıtım sanayinin desteğini almak için sık kullanılır. Bedeli, devletin gelirden vazgeçmesidir. Bedava izin alan fabrika da ürününün fiyatını artırabilir: elindeki izni kullanmak, onu satmaktan vazgeçmektir.
 
@@ -135,7 +135,7 @@ Avrupa Birliği'nin emisyon ticaret sistemi 2005'te başladı ve bu araçların 
 Her fabrikanın 45 izni var. $A$ 40 ton salar, 5 izin satar. $B$ 50 ton salar, 5 izin alır.
 :::
 
-**2.** Bir önceki soruda izinler açık artırmayla satılırsa devletin geliri ne olur? Altıncı bölümün üçüncü sorusuyla karşılaştırın.
+**2.** Bir önceki soruda izinler açık artırmayla satılırsa devletin geliri ne olur? Yedinci bölümün üçüncü sorusuyla karşılaştırın.
 
 ::: {.callout-note collapse="true" icon="false" appearance="simple"}
 ## Çözüm

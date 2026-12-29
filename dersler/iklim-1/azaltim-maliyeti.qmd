@@ -1,0 +1,632 @@
+---
+title: "Azaltım maliyeti ve etkin kirlilik"
+subtitle: "Bölüm 5"
+number-sections: true
+number-depth: 2
+body-classes: kitap bolum5
+description: "Ne kadar temizleyelim, kim temizlesin?"
+---
+
+## Tek yol elektriği kesmek mi? {#sec-giris}
+
+Üçüncü ve dördüncü bölümlerde kasabanın dumanını azaltmanın tek bir yolu vardı: daha az elektrik üretmek. Etkin üretimi 675 bin kWh bulmuştuk. Mahalleler ile santraller pazarlık ederken de konuştukları tek şey üretimdi.
+
+Ama bir santral müdürüne "dumanı azalt" derseniz ilk işi şalteri indirmek olmaz. Önce kömürü yıkatır. Daha az kükürtlü kömür alır. Bacaya filtre takar. Üretimi kısmak, en son düşüneceği şeydir, çünkü çoğu zaman en pahalı yol odur.
+
+Bu bölümde soruyu yeniden soracağız. Dumanı azaltmanın bütün yollarını masaya koyunca iki soru ortaya çıkıyor:
+
+1. **Ne kadar temizleyelim?** Dumanın hepsini yok etmek mümkün olabilir, ama buna değer mi?
+2. **Kim temizlesin?** Beş santral var. Hepsi aynı miktarda mı azaltmalı?
+
+İlk sorunun cevabı devletin hedefini, ikinci sorunun cevabı ise bu hedefin kaça mal olacağını belirler. Dersin geri kalanında göreceğimiz kural, vergi, destek ve izin ticareti, bu iki soruya verilen farklı cevaplardır.
+
+### kWh'ten tona geçiyoruz
+
+Artık üretimi değil, doğrudan bacadan çıkanı sayacağız. Bu dumanın içindeki en zararlı maddelerden biri kükürt dioksittir. Kömürdeki kükürt yanınca oluşur, solunum yollarını tahriş eder ve asit yağmuruna yol açar.
+
+- $E$, beş santralin bir yılda saldığı toplam kükürt dioksittir. Birimi tondur. Buna kısaca **emisyon** diyeceğiz.
+- $E^0$, hiç önlem alınmazsa ortaya çıkan emisyondur. Kasabada $E^0 = 90$ tondur.
+- $A$, emisyondaki azalmadır. Buna **azaltım** diyeceğiz:
+
+$$A = E^0 - E \tag{5.1}$$
+
+Santraller piyasada ayda 900 bin kWh üretiyordu ve yılda 90 ton kükürt dioksit salıyordu. Demek ki yalnızca üretimi değiştirirsek, aylık 10 bin kWh'lik üretim yılda 1 ton emisyon demektir:
+
+$$E = \frac{Q}{10} \tag{5.2}$$
+
+Zararı da tona çevirelim. Dördüncü bölümde marjinal zarar kWh başına $Q/300$ TL idi. Bir ton emisyon, on iki ay boyunca ayda 10 bin kWh'e karşılık gelir. Bu da toplam 120 bin kWh eder. $Q = 10E$ yazalım:
+
+$$MZ(E) = 120 \times \frac{10E}{300} = 4E \text{ bin TL/ton} \tag{5.3}$$
+
+Doğru çevirdiğimizi kontrol edelim. Toplam zarar, marjinal zararın toplamıdır:
+
+$$Z(E) = \int_0^E 4x\,dx = 2E^2 \tag{5.4}$$
+
+$$Z(90) = 2 \times 8100 = 16\,200 \text{ bin TL/yıl}$$
+
+Önceki bölümlerde aylık zarar 1350 bin TL idi. On iki ayda $12 \times 1350 = 16\,200$ bin TL eder. Kasaba aynı kasaba, zarar aynı zarar. Yalnızca ölçü birimimiz değişti.
+
+## Bir ton azaltmak kaça mal olur? {#sec-mam}
+
+### 5 numaralı santralin listesi
+
+5 numaralı santralin bacasından yılda 18 ton kükürt dioksit çıkıyor. Müdür, mühendislerinden bir liste istiyor: dumanı hangi yollarla azaltabiliriz ve her yolun maliyeti nedir?
+
+| Yol | Azaltabileceği miktar (ton/yıl) | Yıllık maliyet (bin TL) | Ton başına maliyet (bin TL) |
+|:--|--:|--:|--:|
+| Kömürü yıkamak | 4 | 96 | 24 |
+| Daha az kükürtlü kömür almak | 4 | 288 | 72 |
+| Bacaya filtre takmak | 6 | 792 | 132 |
+| Kalan duman için üretimi kısmak | 4 | 768 | 192 |
+
+: Tablo 5.1. 5 numaralı santralin azaltım yolları, ucuzdan pahalıya.
+
+Müdür 4 ton azaltmak zorundaysa kömürü yıkatır. 8 ton azaltmak zorundaysa daha iyi kömür de alır. Üretimi ancak son 4 ton için kısar. Kimse ucuz yol dururken pahalı yolu seçmez. Bu yüzden azaltım arttıkça bir sonraki ton daha pahalıya gelir.
+
+::: {.tanim}
+**Tanım 5.1 (Azaltım maliyeti).** Bir santralin emisyonunu $a$ ton azaltmasının en düşük toplam maliyetine **toplam azaltım maliyeti** denir ve $tam(a)$ ile gösterilir. Azaltımı bir ton daha artırmanın maliyetine **marjinal azaltım maliyeti** denir ve $mam(a)$ ile gösterilir:
+$$mam(a) = \frac{d\,tam(a)}{da} \tag{5.5}$$
+:::
+
+Tanımdaki "en düşük" sözcüğüne dikkat edin. Dumanı azaltmanın pahalı bir yolu her zaman vardır. Azaltım maliyeti, eldeki yolların *en ucuz birleşimidir*.
+
+Listeyi çizince bir merdiven çıkar. Gerçekte seçenekler çok daha fazladır, basamaklar da daha küçüktür. Bu yüzden merdivenin ortasından geçen düz bir doğru kullanacağız:
+
+$$mam_5(a_5) = 12\,a_5 \tag{5.6}$$
+
+$a_5$, 5 numaralı santralin azaltımıdır. Toplam maliyet bu doğrunun altındaki alandır:
+
+$$tam_5(a_5) = \int_0^{a_5} 12x\,dx = 6\,a_5^2$$
+
+Doğru, merdiveni iyi özetliyor. 18 tonun hepsi yok edilirse merdivene göre maliyet $96 + 288 + 792 + 768 = 1944$ bin TL'dir. Doğruya göre $6 \times 18^2 = 1944$ bin TL'dir.
+
+::: {.sekil}
+```{=html}
+<div id="g-merdiven"></div>
+```
+**Şekil 5.1.** Azaltımı sürükleyin. Santral her zaman en alttaki basamaktan başlar. Boyalı alan toplam maliyettir.
+:::
+
+::: {.sezgi}
+**Elektrik faturasını düşürmek gibi.** Faturadan ilk 100 lirayı kesmek kolaydır: boş odaların ışığını kapatırsınız. İkinci 100 lira için eski ampulleri değiştirirsiniz. Üçüncü 100 lira için yeni bir buzdolabı almanız gerekir. Kestiğiniz her 100 lira aynıdır, ama bir sonrakini kesmek bir öncekinden pahalıdır.
+:::
+
+::: {.hata}
+**Sık yapılan hata: ortalama maliyete bakmak.** 5 numaralı santral 8 ton azaltırsa toplam $96 + 288 = 384$ bin TL harcar. Ton başına ortalama 48 bin TL eder. "Bir ton daha azaltsın, 48 bin TL verir" diyemeyiz, çünkü ucuz yollar bitti. Dokuzuncu ton için filtre gerekir ve bu ton 132 bin TL'ye gelir. Karar verirken ortalamaya değil, *bir sonraki* tona bakılır.
+:::
+
+### Kuralsız bir santral ne yapar?
+
+Kimse karışmazsa santral kaç ton azaltır? Azaltımın kendisine getirdiği bir kazanç yoktur, çünkü temiz havanın faydası mahallelere gider. Santral maliyetini en aza indirmek ister:
+
+$$\min_{a_5}\; 6\,a_5^2 \quad\Rightarrow\quad 12\,a_5 = 0 \quad\Rightarrow\quad a_5 = 0$$
+
+Yani hiç azaltmaz. $E^0 = 90$ ton, santrallerin kötü niyetinin değil, bu hesabın sonucudur. En ucuz ton bile, kömürü yıkamak kadar kolay olsa da, bir maliyettir ve karşılığı santralin kasasına girmez.
+
+## Ne kadar temizleyelim? {#sec-etkin}
+
+### Kasabanın bütün maliyet eğrisi
+
+Beş santralin hepsi için böyle bir eğri çıkarıp birleştirdiğimizi düşünelim. Kısım 5.5'te bunu adım adım yapacağız ve şunu bulacağız: ilk 54 ton için kasabanın marjinal azaltım maliyeti
+
+$$MAM(A) = 4A \text{ bin TL/ton} \tag{5.7}$$
+
+olur. Büyük harfler bütün kasabayı, küçük harfler tek bir santrali gösterir. $TAM(A)$ da kasabanın toplam azaltım maliyetidir. 54 tona kadar $TAM(A) = 2A^2$ olur.
+
+Şimdi iki uçtaki sorunu görebiliriz.
+
+- **Hiç temizlemezsek** azaltım maliyeti sıfırdır, ama kasaba 16 200 bin TL zarar görür.
+- **Hepsini temizlersek** zarar sıfır olur, ama son tonlar çok pahalıdır. Hesabı yapınca azaltım maliyeti 22 194 bin TL çıkar.
+
+Dumanın tamamını yok etmek, kasabaya dumanın kendisinden daha pahalıya mal olur. Doğru cevap arada bir yerdedir.
+
+### Bir ton daha temizlemeye değer mi?
+
+Emisyon 90 ton iken bir ton azaltalım. Kurtulduğumuz zarar $MZ(90) = 360$ bin TL'dir. Maliyeti neredeyse sıfırdır, çünkü en ucuz yolla başlarız. Değer. Bu soruyu sormaya devam edelim:
+
+| Emisyon $E$ (ton) | Azaltım $A$ (ton) | Bir tonun zararı, $MZ$ | Bir ton azaltmanın maliyeti, $MAM$ | Azaltmaya devam mı? |
+|--:|--:|--:|--:|:--|
+| 90 | 0 | 360 | 0 | Evet |
+| 75 | 15 | 300 | 60 | Evet |
+| 60 | 30 | 240 | 120 | Evet |
+| **45** | **45** | **180** | **180** | **Burada dur** |
+| 40 | 50 | 160 | 200 | Hayır, fazla ileri gidildi |
+
+: Tablo 5.2. Bir sonraki ton (bin TL/ton).
+
+::: {.onerme}
+**Önerme 5.1 (Etkin emisyon).** Marjinal zarar emisyonla, marjinal azaltım maliyeti azaltımla birlikte artıyorsa ve ikisi bir noktada kesişiyorsa, kasabanın toplam maliyetini en aza indiren emisyonda şu eşitlik sağlanır:
+$$MAM(E^0 - E^*) = MZ(E^*) \tag{5.8}$$
+:::
+
+::: {.ispat}
+*İspat.* Kasabanın iki maliyeti vardır: dumanın zararı ve dumanı azaltmanın maliyeti. Toplamlarına $TM$ diyelim:
+$$TM(E) = Z(E) + TAM(E^0 - E)$$
+$E$'ye göre türev alalım. Birinci terimin türevi $MZ(E)$'dir. İkinci terimde zincir kuralını kullanırız. $E$ bir ton artınca $A = E^0 - E$ bir ton azalır, bu yüzden türevin önüne eksi gelir:
+$$\frac{dTM}{dE} = MZ(E) - MAM(E^0 - E) = 0$$
+Buradan (5.8) çıkar. $E$ arttıkça $MZ$ artar. Aynı anda azaltım küçüldüğü için $MAM$ azalır. Demek ki türev artan bir fonksiyondur: $E^*$'dan önce negatif, sonra pozitiftir. Bu yüzden $E^*$ bir minimumdur ve başka minimum yoktur.
+:::
+
+Kasabanın sayılarını koyalım:
+
+$$4(90 - E) = 4E$$
+
+$$360 = 8E$$
+
+$$E^* = 45 \text{ ton}, \qquad A^* = 45 \text{ ton}, \qquad MAM = MZ = 180 \text{ bin TL/ton}$$
+
+| Emisyon (ton) | Zarar | Azaltım maliyeti | Toplam maliyet |
+|--:|--:|--:|--:|
+| 90 (hiçbir şey yapmamak) | 16 200 | 0 | 16 200 |
+| 60 | 7200 | 1800 | 9000 |
+| **45** | **4050** | **4050** | **8100** |
+| 30 | 1800 | 7236 | 9036 |
+| 0 (dumanı bitirmek) | 0 | 22 194 | 22 194 |
+
+: Tablo 5.3. Kasabanın yıllık maliyeti (bin TL).
+
+Doğru miktarda temizlemek, kasabanın maliyetini yarıya indiriyor.
+
+::: {.hata}
+**Sık yapılan hata: "En iyi nokta, iki toplamın eşit olduğu yerdir."** Tablo 5.3'te 45 tonda zarar da 4050, azaltım maliyeti de 4050 çıktı. Bu bir rastlantıdır ve iki doğrunun eğimi aynı (4) olduğu için oldu. Eşit olması gereken toplamlar değil, *marjinallerdir*. Zarar yarı yarıya az olsaydı, yani $MZ = 2E$ olsaydı, $4(90 - E) = 2E$ eşitliğinden $E^* = 60$ ton çıkardı. O zaman zarar 3600, azaltım maliyeti 1800 bin TL olurdu. Toplamlar eşit değil, ama nokta doğrudur.
+:::
+
+### Neden 675 bin kWh ile yetinmeyelim?
+
+Üçüncü bölümde etkin üretimi 675 bin kWh bulmuştuk. (5.2)'ye göre bu 67,5 ton emisyon demektir. Şimdi 45 ton bulduk. Hangisi doğru?
+
+İkisi de kendi sorusunun doğru cevabıdır. Üçüncü bölümde dumanı azaltmanın tek yolu üretimi kısmaktı. O yolun maliyetini de tona çevirelim. Dördüncü bölümde bir kWh'ten vazgeçmenin maliyeti $9 - Q/100$ TL idi. Bunu 120 bin kWh ile çarpıp $Q = 10E$ yazalım:
+
+$$120 \times \left(9 - \frac{10E}{100}\right) = 1080 - 12E = 12(90 - E) = 12A$$
+
+Yalnızca üretimi kısarak temizlersek bir sonraki ton $12A$ bin TL'ye mal olur. Bütün yolları kullanırsak $4A$ bin TL'ye mal olur. Üçte biri! Pahalı yolun etkin noktasını bulalım:
+
+$$12(90 - E) = 4E \quad\Rightarrow\quad 1080 = 16E \quad\Rightarrow\quad E = 67{,}5 \text{ ton}$$
+
+Tam olarak üçüncü bölümün sonucu çıktı. Şimdi iki durumu karşılaştıralım:
+
+| | Yalnızca üretimi kısarak | Bütün yollarla |
+|:--|--:|--:|
+| Etkin emisyon (ton) | 67,5 | 45 |
+| Zarar (bin TL/yıl) | 9112,5 | 4050 |
+| Azaltım maliyeti (bin TL/yıl) | 3037,5 | 4050 |
+| Toplam maliyet (bin TL/yıl) | 12 150 | 8100 |
+| Kasabanın kazancı (bin TL/yıl) | 4050 | 8100 |
+
+: Tablo 5.4. Yollar çoğalınca hem hava temizlenir hem de kazanç büyür.
+
+İlk sütundaki kazanç $12 \times 337{,}5 = 4050$ bin TL'dir. Bu, önceki bölümlerdeki refah kaybının ve $b$ üçgeninin on iki aylık toplamıdır. Yeni yollar eklenince kazanç iki katına çıktı.
+
+::: {.sekil}
+```{=html}
+<div id="g-etkin"></div>
+```
+**Şekil 5.2.** Emisyonu sürükleyin. Turuncu alan zarar, mavi alan azaltım maliyetidir. İki alanın toplamı, iki eğrinin kesiştiği yerde en küçük olur. Sonra "yalnızca üretimi kısarak" düğmesine basın.
+:::
+
+::: {.sonuc}
+**Etkin kirlilik sabit bir sayı değildir.** Dumanı azaltmanın yolları ucuzladıkça etkin emisyon da azalır. Bugün "ekonomik değil" denen bir hedef, yarın doğru hedef olabilir.
+:::
+
+## Kim temizlesin? {#sec-kim}
+
+45 ton azaltacağız. Beş santral var ve her biri yılda 18 ton salıyor. En doğal öneri şudur: "Herkes 9 ton azaltsın." Kimse kimseden fazla yapmaz. Adil görünüyor.
+
+Ama santraller birbirine benzemiyor. 5 numaralı santral büyük ve yenidir. Bacasında filtre için yer vardır. 1 numaralı santral küçük ve eskidir. Kötü kömür yaktığı için aynı dumanı çıkarır, ama filtre takmak için bacayı yeniden yapması gerekir. $j$ numaralı santralin marjinal azaltım maliyeti şöyle olsun:
+
+$$mam_j(a_j) = \frac{60}{j}\,a_j \tag{5.9}$$
+
+| Santral $j$ | $mam_j$ | Dokuzuncu tonun maliyeti (bin TL) |
+|:-:|:-:|--:|
+| 1 | $60\,a_1$ | 540 |
+| 2 | $30\,a_2$ | 270 |
+| 3 | $20\,a_3$ | 180 |
+| 4 | $15\,a_4$ | 135 |
+| 5 | $12\,a_5$ | 108 |
+
+: Tablo 5.5. Herkes 9 ton azaltırsa.
+
+### Bir tonu yer değiştirelim
+
+Son sütuna bakın. 1 numaralı santral dokuzuncu tonu için 540 bin TL harcıyor. 5 numaralı santral aynı tonu 108 bin TL'ye temizliyor. Öyleyse 1 numara bir ton az, 5 numara bir ton çok azaltsın. Havadaki duman değişmez, ama kasaba yaklaşık 400 bin TL kazanır.
+
+Aynı şeyi bir daha yapabiliriz. Bir daha da. Ne zamana kadar? İki santralin bir sonraki tonu aynı maliyete gelene kadar. Bunu önce iki santralle görelim. 1 ve 5 numara birlikte 18 ton azaltacak:
+
+$$60\,a_1 = 12\,a_5, \qquad a_1 + a_5 = 18$$
+
+$$60\,a_1 = 12(18 - a_1) \quad\Rightarrow\quad 72\,a_1 = 216 \quad\Rightarrow\quad a_1 = 3, \; a_5 = 15$$
+
+| | Yarı yarıya (9 ve 9) | En ucuz (3 ve 15) |
+|:--|--:|--:|
+| 1 numaralı santral (bin TL) | 2430 | 270 |
+| 5 numaralı santral (bin TL) | 486 | 1350 |
+| Toplam (bin TL) | 2916 | 1620 |
+
+: Tablo 5.6. Aynı 18 ton, neredeyse yarı fiyatına.
+
+::: {.sekil}
+```{=html}
+<div id="g-iki"></div>
+```
+**Şekil 5.3.** İki santral toplam 18 ton azaltıyor. Tutamağı sağa sürükledikçe işin daha büyük kısmını 5 numara yapar. 5 numaranın azaltımı soldan sağa, 1 numaranınki sağdan sola okunur. Kırmızı alan gereksiz yere harcanan paradır.
+:::
+
+### Genel sonuç
+
+::: {.onerme}
+**Önerme 5.2 (Eşit marjinal maliyet).** $n$ santralin toplam $A$ ton azaltması isteniyor. Bütün santraller bir miktar azaltıyor ve hiçbiri dumanını tamamen bitirmiyorsa, toplam maliyetin en düşük olduğu paylaşımda bütün santrallerin marjinal azaltım maliyetleri eşittir:
+$$mam_1(a_1) = mam_2(a_2) = \dots = mam_n(a_n) = \lambda \tag{5.10}$$
+:::
+
+::: {.ispat}
+*İspat.* Problemi yazalım:
+$$\min_{a_1, \dots, a_n}\; \sum_{j=1}^{n} tam_j(a_j)$$
+$$\text{koşul:} \quad \sum_{j=1}^{n} a_j = A$$
+Koşulu amaca eklemek için Lagrange fonksiyonunu kuralım. $\lambda$ (lambda), koşulun çarpanıdır:
+$$\mathcal{L} = \sum_{j=1}^{n} tam_j(a_j) + \lambda\left(A - \sum_{j=1}^{n} a_j\right)$$
+$a_j$ birinci toplamda yalnızca bir terimde, parantezin içinde de yalnızca bir kez geçer. Bu yüzden türev kısadır:
+$$\frac{\partial \mathcal{L}}{\partial a_j} = mam_j(a_j) - \lambda = 0 \quad\Rightarrow\quad mam_j(a_j) = \lambda$$
+Bu eşitlik her $j$ için aynı $\lambda$ ile sağlanır. Demek ki bütün marjinal maliyetler birbirine eşittir. Marjinal maliyetler arttığı için toplam maliyet kesin dışbükeydir. Bu yüzden bulduğumuz nokta tek minimumdur.
+:::
+
+Şimdi beş santralin hepsi için çözelim. (5.9)'u $\lambda$'ya eşitleyip $a_j$'yi yalnız bırakalım:
+
+$$\frac{60}{j}\,a_j = \lambda \quad\Rightarrow\quad a_j = \frac{j\,\lambda}{60}$$
+
+Beş santralin azaltımını toplayalım. $1 + 2 + 3 + 4 + 5 = 15$ olduğu için:
+
+$$\frac{15\,\lambda}{60} = 45 \quad\Rightarrow\quad \lambda = 180 \text{ bin TL/ton}$$
+
+$$a_1 = 3, \quad a_2 = 6, \quad a_3 = 9, \quad a_4 = 12, \quad a_5 = 15 \text{ ton}$$
+
+| Santral | Herkes 9 ton: maliyet | En ucuz paylaşım: azaltım | En ucuz paylaşım: maliyet |
+|:-:|--:|--:|--:|
+| 1 | 2430 | 3 | 270 |
+| 2 | 1215 | 6 | 540 |
+| 3 | 810 | 9 | 810 |
+| 4 | 607,5 | 12 | 1080 |
+| 5 | 486 | 15 | 1350 |
+| **Toplam** | **5548,5** | **45** | **4050** |
+
+: Tablo 5.7. 45 tonun iki farklı faturası (bin TL/yıl).
+
+Eşit paylaşım aynı temizliği yılda 1498,5 bin TL daha pahalıya yapıyor. Bu para kimsenin sağlığına gitmiyor.
+
+::: {.sezgi}
+**$\lambda$ ne söylüyor?** Hedefi bir ton daha sıkılaştırırsak kasabanın maliyeti yaklaşık $\lambda$ kadar, yani 180 bin TL artar. $\lambda$ temizliğin o anki "fiyatıdır". Bu sayıyı aklınızda tutun: yedinci bölümde bir vergi, dokuzuncu bölümde bir izin fiyatı olarak karşımıza yeniden çıkacak.
+:::
+
+::: {.hata}
+**Sık yapılan hata: eşit maliyet ile eşit *marjinal* maliyeti karıştırmak.** En ucuz paylaşımda 1 numara 270, 5 numara 1350 bin TL harcıyor. Toplam maliyetler eşit değildir ve eşit olması da gerekmez. Eşit olan, herkesin *son tonunun* maliyetidir: 180 bin TL.
+:::
+
+::: {.sekil}
+```{=html}
+<div id="g-bes"></div>
+```
+**Şekil 5.4.** Her çubuğun tepesindeki tutamağı sürükleyin. Toplamı 45 tonda tutarken maliyeti düşürmeye çalışın. İpucu: çubukların üstündeki sayılar son tonun maliyetidir. En yüksek olandan alıp en düşük olana verin.
+:::
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Ek: Bir santral sınıra dayanırsa
+
+Önerme 5.2'de her santralin sıfırdan çok, 18 tondan az azalttığını varsaydık. Bu varsayım bozulursa koşullar biraz değişir. $a_j \geq 0$ ve $a_j \leq 18$ kısıtlarını da yazalım. $\mu_j \geq 0$ birinci, $\nu_j \geq 0$ ikinci kısıtın çarpanı olsun:
+
+$$\mathcal{L} = \sum_j tam_j(a_j) + \lambda\Big(A - \sum_j a_j\Big) - \sum_j \mu_j a_j + \sum_j \nu_j (a_j - 18)$$
+
+Türevi sıfıra eşitleyelim:
+
+$$mam_j(a_j) = \lambda + \mu_j - \nu_j$$
+
+Bir kısıt sınırda değilse çarpanı sıfırdır. Buradan üç durum çıkar:
+
+- $0 < a_j < 18$ ise $\mu_j = \nu_j = 0$ olur ve $mam_j = \lambda$ sağlanır.
+- $a_j = 0$ ise $mam_j(0) \geq \lambda$ olur. İlk tonu bile çok pahalı olan santral hiç azaltmaz.
+- $a_j = 18$ ise $mam_j(18) \leq \lambda$ olur. Santral ucuzdur ve daha çok azaltması iyi olurdu, ama azaltacak dumanı kalmamıştır.
+
+Kasabada $\lambda = 12 \times 18 = 216$ olunca 5 numaralı santral sınıra dayanır. O anda toplam azaltım $216/4 = 54$ tondur. (5.7)'yi "ilk 54 ton için" yazmamızın nedeni budur.
+:::
+
+## Eğrileri toplamak {#sec-toplam}
+
+### MAM = 4A nereden geldi?
+
+Kasabanın eğrisini bulmak için şunu sorarız: bir tona en çok $\lambda$ bin TL ödemeye razıysak kaç ton temizleyebiliriz? Her santral, tonu $\lambda$'dan ucuza gelen bütün işleri yapar ve $a_j = j\lambda/60$ ton azaltır. Bu miktarları toplarız:
+
+$$A(\lambda) = \frac{(1 + 2 + 3 + 4 + 5)\,\lambda}{60} = \frac{\lambda}{4}$$
+
+$\lambda$'yı yalnız bırakınca kasabanın marjinal azaltım maliyeti çıkar:
+
+$$MAM(A) = 4A$$
+
+Fiyatı sabit tuttuk, miktarları topladık. Yani bu bir **yatay toplamdır**. Birinci bölümde santrallerin arz eğrilerini de böyle toplamıştık.
+
+::: {.sezgi}
+**Neden zararı dikey, maliyeti yatay topluyoruz?** Bir ton dumanı beş mahalle *birlikte* solur. Bu yüzden aynı tonun zararlarını üst üste koyarız. Bir ton dumanı ise yalnızca *bir* santral azaltır. Bu yüzden tonları yan yana dizeriz. Zarar kamusal mal gibi, azaltım özel mal gibi davranır.
+:::
+
+54 tondan sonra 5 numaralı santralin azaltacak dumanı kalmaz. İşi kalan dört santral üstlenir ve eğri dikleşir. 63 tonda 4 numara, 72 tonda 3 numara, 81 tonda 2 numara biter. Son 9 tonu 1 numara tek başına azaltır ve en son tonun maliyeti 1080 bin TL'ye ulaşır. Şekil 5.2'de eğrinin sola doğru gittikçe dikleşmesinin nedeni budur. Son tonların pahalı olması yalnızca bizim kasabaya özgü değildir. Ucuz işler bitince geriye pahalı işler kalır.
+
+::: {.onerme}
+**Önerme 5.3.** $TAM(A)$, $A$ ton azaltmanın en düşük toplam maliyeti olsun. O zaman $TAM'(A) = \lambda$ olur. Yani kasabanın marjinal azaltım maliyeti, en ucuz paylaşımdaki ortak marjinal maliyettir.
+:::
+
+::: {.ispat}
+*İspat.* En ucuz paylaşımda azaltımlar hedefe bağlıdır: $a_j(A)$. Toplam maliyetin türevini zincir kuralıyla alalım:
+$$TAM'(A) = \sum_{j} mam_j(a_j)\,\frac{da_j}{dA}$$
+(5.10)'a göre bütün $mam_j$ değerleri $\lambda$'ya eşittir. $\lambda$'yı toplamın dışına alalım:
+$$TAM'(A) = \lambda \sum_{j} \frac{da_j}{dA}$$
+Azaltımların toplamı her zaman $A$'dır: $\sum_j a_j(A) = A$. İki tarafın $A$'ya göre türevini alınca $\sum_j da_j/dA = 1$ çıkar. Demek ki $TAM'(A) = \lambda$'dır.
+:::
+
+## İki ayrı hata {#sec-hatalar}
+
+Artık iki sorumuzu birbirinden ayırabiliriz.
+
+::: {.tanim}
+**Tanım 5.2.** Bir hedefe en düşük maliyetle ulaşan paylaşıma **maliyet etkin** denir. Hedefin kendisi de doğruysa, yani $MAM = MZ$ ise sonuca **etkin** denir.
+:::
+
+Her etkin sonuç maliyet etkindir. Tersi doğru değildir: yanlış bir hedefe de en ucuz yolla ulaşılabilir. Belediyenin bu iki konuda da yanılabileceğini düşünelim. Hedefi 45 yerine 60 ton koyabilir. İşi de en ucuz biçimde değil, eşit paylaştırabilir.
+
+| | En ucuz paylaşım | Eşit paylaşım |
+|:--|--:|--:|
+| Doğru hedef (45 ton) | **8100** | 9598,5 |
+| Gevşek hedef (60 ton) | 9000 | 9666 |
+
+: Tablo 5.8. Zarar ile azaltım maliyetinin toplamı (bin TL/yıl).
+
+Sağ üst ile sol alt köşeyi karşılaştırın. *Yanlış hedefe ucuz yoldan* ulaşmak kasabaya 9000 bin TL'ye mal oluyor. *Doğru hedefe pahalı yoldan* ulaşmak 9598,5 bin TL'ye mal oluyor. Bu sıralama bizim sayılarımıza özgüdür, ama verdiği ders geneldir: hedefi tartışırken yöntemi unutmak pahalıya gelebilir.
+
+::: {.not}
+**Neden bu ayrım işe yarar?** Gerçekte $MZ$'yi ölçmek çok zordur. Bir ton dumanın zararı üzerinde anlaşamayan insanlar bile, belirlenmiş bir hedefe en ucuz yoldan ulaşılması gerektiğinde anlaşabilir. Bu yüzden iktisatçılar çoğu zaman hedefi siyasete bırakır ve yöntemi tartışır.
+:::
+
+## Yarın daha ucuz olabilir {#sec-yenilik}
+
+Azaltım maliyeti taşa yazılı değildir. Filtreler ucuzlar, mühendisler yeni yollar bulur. Bütün santrallerin maliyeti %20 düşsün. O zaman $MAM(A) = 0{,}8 \times 4A = 3{,}2A$ olur.
+
+**Hedef değişmezse.** Belediye 45 tonda kalırsa azaltım maliyeti 4050'den $\frac{1}{2} \times 3{,}2 \times 45^2 = 3240$ bin TL'ye iner. Kasaba 810 bin TL kazanır.
+
+**Hedef de güncellenirse.** Yeni etkin noktayı bulalım:
+
+$$3{,}2(90 - E) = 4E \quad\Rightarrow\quad 288 = 7{,}2E \quad\Rightarrow\quad E^* = 40 \text{ ton}$$
+
+Zarar $2 \times 40^2 = 3200$, azaltım maliyeti $\frac{1}{2} \times 3{,}2 \times 50^2 = 4000$ bin TL olur. Toplam 7200'dür. Kazanç 900 bin TL'ye çıkar ve hava daha temiz olur.
+
+::: {.sekil}
+```{=html}
+<div id="g-yenilik"></div>
+```
+**Şekil 5.5.** Azaltım yollarını ucuzlatın. Yeşil alan, hedef de güncellendiğinde kasabanın kazancıdır.
+:::
+
+::: {.sezgi}
+**Peki bu yeniliği kim yapar?** Yeni bir filtre geliştirmek para ister. Santral bu parayı ancak kendisi için bir karşılığı varsa harcar. Dumanın bir fiyatı yoksa, daha ucuza azaltmayı öğrenmek santrale hiçbir şey kazandırmaz. Önümüzdeki bölümlerde her araca şu soruyu soracağız: bu araç, santrale yarın daha ucuza temizlemek için bir neden veriyor mu?
+:::
+
+## Gerçek eğriler {#sec-gercek}
+
+### Karbonun fiyat listesi
+
+Kenneth Gillingham ve James Stock 2018'de, karbondioksiti azaltan politikalar üzerine yapılmış yaklaşık 50 çalışmayı bir araya getirdi. Bir ton azaltmanın tahmini maliyeti politikadan politikaya çok değişiyordu [1]:
+
+| Politika (çoğu ABD'den) | Bir ton CO₂'nin maliyeti (2017 doları) |
+|:--|--:|
+| Ağaçlandırma | 1–10 |
+| Benzin vergisi | 18–47 |
+| Rüzgâr enerjisine destek | 2–260 |
+| Eski arabayı hurdaya çıkarana para vermek | 270–420 |
+| Evlere yalıtım desteği | 350 |
+| Elektrikli araca destek | 350–640 |
+
+: Tablo 5.9. Aynı ton, çok farklı maliyetler.
+
+Tablo 5.5'in gerçek hayattaki hâline bakıyorsunuz. Pahalı bir yolda azaltılan bir tonun parasıyla, ucuz yolda birçok ton azaltılabilirdi.
+
+Ama yazarlar önemli bir uyarı yapıyor. Bugün pahalı olan bir yol, yarın ucuzlayabilir. Güneş panellerinin fiyatı 2010 ile 2015 arasında yaklaşık üçte iki düştü. Yazarlara göre Almanya gibi ülkelerin erken dönemde verdiği pahalı destekler bu düşüşe yardım etti. Yalnızca bugünkü maliyete bakan biri bu destekleri para israfı sayardı.
+
+### Kükürt: eğri aşağı kaydı
+
+ABD 1990'da kömür santrallerinin kükürt dioksit emisyonunu azaltmak için bir yasa çıkardı. Curtis Carlson ve diğerleri santrallerin marjinal azaltım maliyetlerini tahmin etti. Az kükürtlü kömür kullanan santrallerde eğri, 1985'ten sonra **yarıdan fazla** aşağı kaymıştı [2]. Bunun iki nedeni vardı: teknoloji gelişmiş ve az kükürtlü kömür ucuzlamıştı. Yasa santrallere hangi yolu seçeceklerini söylemediği için santraller bu ucuz yola geçebildi. Herkese filtre zorunlu tutulsaydı bu yolu kullanamazlardı.
+
+### Santraller mi, arabalar mı?
+
+Azot oksit de havayı kirleten bir gazdır ve hem santrallerden hem arabalardan çıkar. Meredith Fowlie, Christopher Knittel ve Catherine Wolfram ABD'deki kuralları inceledi. Arabalarda bir ton azaltmak, santrallerde bir ton azaltmanın **yarısından daha ucuzdu**. Son tonların maliyeti eşitlenseydi aynı temizlik neredeyse 2 milyar dolar, yani %9 daha ucuza yapılabilirdi [3].
+
+Santrallere sıkı, arabalara gevşek davranmak akla yatkın görünebilir, çünkü santral bir şirkettir, araba ise seçmenin arabasıdır. Bu tercihin bir faturası vardır ve bu çalışma o faturayı hesaplamıştır.
+
+### Türkiye: aynı iş, iki farklı fatura
+
+Üçüncü bölümde filtresi eksik olduğu için 2020 başında kapatılan santrallerden söz etmiştik. Bakanlık, bu santrallerin 14 ünitesinde yaklaşık 142 milyon liralık çevre yatırımı yapıldığını açıkladı. Sayıştay'ın raporuna göre ise yalnızca Çan santralinin iki ünitesindeki kükürt arıtma tesisine 289 milyon lira harcanmıştı [4].
+
+Ünite başına düşünürsek biri yaklaşık 10, diğeri yaklaşık 145 milyon liradır. Aradaki fark on dört kattır. Bir milletvekili bu farkı Meclis'e taşıdı ve filtrelerin standarda uygun olup olmadığını sordu.
+
+Bu iki sayıdan "14 ünite daha verimliydi" sonucunu çıkaramayız. Yapılan işler, ünitelerin büyüklüğü ve azaltılan duman aynı olmayabilir. Ama bu örnek bölümün en önemli sorusunu gösteriyor: *dışarıdan bakan biri, bir tonun gerçek maliyetini nasıl bilir?*
+
+### Bedava ton var mı?
+
+Bazı hesaplarda azaltım maliyeti eksi çıkar. Örneğin evine yalıtım yaptıran bir aile hem daha az yakıt yakar hem de para biriktirir. Mühendislik hesaplarına göre bu ton bedavadan bile ucuzdur.
+
+Meredith Fowlie, Michael Greenstone ve Catherine Wolfram bunu ABD'nin Michigan eyaletinde yaklaşık 30 bin haneyle sınadı. Yalıtımın maliyeti, sağladığı enerji tasarrufunun yaklaşık **iki katı** çıktı. Mühendislik modelinin öngördüğü tasarruf ise gerçekte olanın üç katından fazlaydı [5].
+
+::: {.sezgi}
+**Yerde duran 200 lira.** "Yerde 200 lira görsem inanmam, gerçek olsa biri çoktan alırdı" diye bir iktisatçı şakası vardır. Bedava görünen bir azaltım yolunu kimse kullanmıyorsa ya hesapta unutulmuş bir maliyet vardır ya da insanların önünde bir engel. İkisini ayırmadan "bedava" dememek gerekir.
+:::
+
+## Devlet bunları biliyor mu? {#sec-bilgi}
+
+Bu bölümde her şeyi biliyorduk: beş santralin maliyet eğrisini, zararı, doğru hedefi. Gerçekte belediye 1 numaralı santralin maliyetinin $60a_1$ olduğunu nereden bilsin? Sorarsa her santral "benim maliyetim çok yüksek" der, çünkü öyle derse daha az iş alır.
+
+Bilmeyen bir devletin önünde iki yol var. Birincisi, herkese aynı kuralı koymak ve fazladan maliyete katlanmaktır. Bir sonraki bölümde bu yolu, yani [komuta ve kontrolü](komuta-ve-kontrol.qmd) inceleyeceğiz. İkincisi, santrallere maliyetlerini hiç sormadan marjinal maliyetleri eşitleyen bir yol bulmaktır. Bu, ilk bakışta imkânsız görünür. Ondan sonraki bölümler bunun nasıl yapıldığını anlatacak.
+
+## Özet {#sec-ozet}
+
+| Sembol | Adı | Ne sorar? | Kasabamızda |
+|:--|:--|:--|:--|
+| $E^0$ | Önlemsiz emisyon | Kimse karışmazsa ne olur? | 90 ton/yıl |
+| $A$ | Azaltım | Kaç ton yok edildi? | $90 - E$ |
+| $mam_j$ | Bir santralin marjinal azaltım maliyeti | Bu santralde bir ton daha kaça gelir? | $(60/j)\,a_j$ |
+| $MAM$ | Kasabanın marjinal azaltım maliyeti | En ucuz yolla bir ton daha kaça gelir? | $4A$ (ilk 54 ton) |
+| $MZ$ | Marjinal zarar | Bir ton daha kaça zarar verir? | $4E$ |
+| $\lambda$ | Ortak marjinal maliyet | Hedefi bir ton sıkılaştırmak kaça gelir? | 180 bin TL |
+
+- Azaltım maliyeti, eldeki yolların en ucuz birleşimidir. Önce kolay işler yapılır, bu yüzden bir sonraki ton daha pahalıdır.
+- Etkin emisyonda $MAM = MZ$ olur. Toplamların eşit olması gerekmez.
+- Bir hedefe en ucuz yoldan ulaşmak için son tonların maliyeti bütün santrallerde eşit olmalıdır. Herkesin aynı miktarda azaltması genellikle pahalıdır.
+- Zarar dikey, azaltım maliyeti yatay toplanır.
+- Doğru hedef ile ucuz yöntem iki ayrı sorudur.
+- Azaltım ucuzladıkça etkin emisyon da azalır.
+
+## Sorular {#sec-sorular}
+
+### Isınma
+
+**1. Bu bir azaltım maliyeti mi?** Aşağıdakilerden hangileri 5 numaralı santralin azaltım maliyetine girer? (a) Filtrenin yıllık bakım parası. (b) Dumanın yol açtığı hastane masrafı. (c) Filtre takılırken santralin iki hafta durması yüzünden satılamayan elektrik. (d) Santralin geçen yıl, dumanla ilgisi olmayan bir türbine harcadığı para.
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** Girer. Azaltmak için her yıl harcanan paradır.
+
+**(b)** Girmez. Bu, dumanın *zararıdır* ve $Z$'nin içindedir. İkisini karıştırırsak aynı şeyi iki kez sayarız.
+
+**(c)** Girer. Kasadan para çıkmasa da santral bir kazançtan vazgeçmiştir. Vazgeçilen kazanç da maliyettir.
+
+**(d)** Girmez. Azaltım kararından etkilenmez.
+:::
+
+**2. Tek fiyat.** Belediye başkanı şunu söylüyor: "Tonu 120 bin TL'den ucuza gelen her iş yapılsın, daha pahalısı yapılmasın." (a) Her santral kaç ton azaltır? (b) Kasabanın emisyonu ne olur? (c) Başkan doğru sayıyı mı seçti?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** $a_j = j \times 120/60 = 2j$. Sırasıyla 2, 4, 6, 8 ve 10 ton.
+
+**(b)** Toplam azaltım 30, emisyon 60 tondur.
+
+**(c)** Paylaşım en ucuz paylaşımdır, çünkü herkesin son tonu 120 bin TL'dir. Ama hedef gevşektir. 60 tonda bir ton dumanın zararı $4 \times 60 = 240$ bin TL'dir. Yani 120'ye temizlenebilecek bir ton, 240 zarar vermeye devam ediyor. Doğru sayı 180'dir.
+:::
+
+**3. Yılın çevreci santrali.** Bir dernek ödülünü en çok *para harcayan* santrale veriyor. Başka bir dernek en çok *ton azaltan* santrale veriyor. Herkesin 9 ton azalttığı durumda ve en ucuz paylaşımda ödülleri kim alır? Bu ödüller neyi ölçüyor?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+Herkes 9 ton azaltırsa en çok parayı 1 numara harcar (2430 bin TL). Ton ödülünde ise beşi berabere kalır. En ucuz paylaşımda iki ödülü de 5 numara alır (1350 bin TL ve 15 ton).
+
+Para ödülü, birinci durumda *en verimsiz* temizliği ödüllendirir. Ton ödülü daha iyidir, ama o da santralin işini ne kadar ucuza yaptığını ölçmez. İyi bir ödül, "son tonun maliyetine göre az mı çok mu azalttı?" diye sorardı. Bunu bilmek için de santralin maliyet eğrisini bilmek gerekir.
+:::
+
+### Uygulama
+
+**4. Koydaki iki otel.** Bir koyda iki otel, denize yılda 30'ar ton atık bırakıyor. Belediye toplam 32 ton azaltım istiyor. Marjinal azaltım maliyetleri $mam_A = 2a_A$ ve $mam_B = 6a_B$ bin TL/ton'dur. (a) En ucuz paylaşımı bulun. (b) Eşit paylaşımdan ne kadar ucuzdur? (c) Belediye hedefi 33 tona çıkarırsa maliyet yaklaşık ne kadar artar?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** $2a_A = 6a_B$ olduğu için $a_A = 3a_B$'dir. $a_A + a_B = 32$ ile birlikte $a_B = 8$, $a_A = 24$ ton çıkar. İkisi de 30 tonun altındadır, yani sınıra dayanan yoktur.
+
+**(b)** En ucuz paylaşımın maliyeti $24^2 + 3 \times 8^2 = 576 + 192 = 768$ bin TL'dir. Eşit paylaşımda $16^2 + 3 \times 16^2 = 256 + 768 = 1024$ bin TL'dir. Fark 256 bin TL'dir.
+
+**(c)** $\lambda = 2 \times 24 = 48$ olduğu için maliyet yaklaşık 48 bin TL artar. Bunu bulmak için problemi yeniden çözmek gerekmez.
+:::
+
+**5. İki santral kendi arasında anlaşıyor.** Belediye her santrale 9 ton azaltma zorunluluğu koymuş, ama santrallerin birbirinin yerine azaltmasına izin veriyor. 1 numara, 5 numaraya "benim 6 tonumu da sen azalt" diyor. (a) 5 numara bunun için en az ne ister? (b) 1 numara en çok ne verir? (c) Dördüncü bölümle bağlantısını kurun.
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** 5 numaranın maliyeti 486'dan $6 \times 15^2 = 1350$'ye çıkar. En az $1350 - 486 = 864$ bin TL ister.
+
+**(b)** 1 numaranın maliyeti 2430'dan $30 \times 3^2 = 270$'e iner. En çok $2430 - 270 = 2160$ bin TL verir.
+
+**(c)** Bu bir Coase pazarlığıdır. 864 en düşük, 2160 en yüksek tekliftir. Paylaşılacak kazanç $2160 - 864 = 1296$ bin TL'dir ve bu, Tablo 5.6'daki iki toplamın farkına eşittir ($2916 - 1620$). Belediye kimsenin maliyetini bilmeden en ucuz paylaşıma ulaşıldı. Dokuzuncu bölümdeki emisyon ticareti bu fikrin üzerine kuruludur.
+:::
+
+**6. 1 numaraya yeni teknoloji.** Bir girişimci, 1 numaralı santralin marjinal azaltım maliyetini $60a_1$'den $10a_1$'e indiren bir yöntem buluyor. Hedef 45 ton olarak kalıyor. (a) Kasabanın yeni $MAM$ eğrisini bulun. (b) En ucuz paylaşım ve maliyeti ne olur? (c) Yöntemin kasabaya yıllık değeri nedir? (d) Kural "1 numara 3 ton azaltacak" biçiminde sabit kalırsa santral bu yöntem için en çok kaç TL verir?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** Artık $a_1 = \lambda/10 = 6\lambda/60$'tır. Toplam $A = (6 + 2 + 3 + 4 + 5)\lambda/60 = \lambda/3$ olur. Yani $MAM = 3A$.
+
+**(b)** $\lambda = 3 \times 45 = 135$. Azaltımlar sırasıyla 13,5, 4,5, 6,75, 9 ve 11,25 tondur. Maliyet $\frac{1}{2} \times 3 \times 45^2 = 3037{,}5$ bin TL'dir.
+
+**(c)** $4050 - 3037{,}5 = 1012{,}5$ bin TL/yıl. En az azaltan santral, en çok azaltan santral oldu.
+
+**(d)** Yalnızca kendi 3 tonunun ucuzlamasını hesaba katar: $\frac{1}{2} \times 60 \times 9 - \frac{1}{2} \times 10 \times 9 = 270 - 45 = 225$ bin TL. Yöntemin kasabaya değeri bunun dört katından fazladır. Sabit kural, santrale daha çok azaltmak için bir neden vermediğinden yeniliğin değerinin büyük kısmını görünmez yapar.
+:::
+
+**7. Zarar yarıya inince.** Mahalleler rüzgâr perdesi olarak ağaç dikiyor ve marjinal zarar $2E$'ye düşüyor. (a) Yeni etkin emisyon nedir? (b) Ağaçların kasabaya yıllık değeri nedir? (c) Belediye hedefi 45 tonda tutarsa bu değerin ne kadarı kaybolur?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** $4(90 - E) = 2E$ eşitliğinden $E^* = 60$ ton çıkar.
+
+**(b)** Eski en düşük maliyet 8100 idi. Yenisi, zarar $60^2 = 3600$ ile azaltım maliyeti $2 \times 30^2 = 1800$'ün toplamıdır: 5400 bin TL. Ağaçların değeri 2700 bin TL'dir.
+
+**(c)** 45 tonda maliyet $45^2 + 4050 = 2025 + 4050 = 6075$ bin TL'dir. En düşük maliyetten 675 bin TL fazladır. Değerin dörtte biri kaybolur. Hedefin "daha sıkı" olması her zaman daha iyi olması demek değildir.
+:::
+
+**8. Bacanın yeri önemliyse.** 1 numaralı santral Aşağı Mahalle'nin hemen yanındadır ve onun bir tonu 360 bin TL zarar veriyor. Diğer santrallerin bir tonu 180 bin TL zarar veriyor. Bu zararların sabit olduğunu varsayın. (a) Etkin azaltımlar nedir? (b) Marjinal azaltım maliyetleri eşit midir? (c) Önerme 5.2 yanlış mı?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** Her santral kendi zararına kadar azaltmalıdır. 1 numara için $60a_1 = 360$, yani $a_1 = 6$ ton. Diğerleri için $a_j = j \times 180/60 = 3j$: 6, 9, 12 ve 15 ton. Toplam 48 tondur.
+
+**(b)** Hayır. 1 numaranın son tonu 360, diğerlerininki 180 bin TL'dir.
+
+**(c)** Yanlış değildir, ama başka bir durum içindir. Önerme, bütün tonların aynı zararı verdiği bir dumanı anlatır. Karbondioksit böyledir: Aliağa'dan ya da Sidney'den çıkması iklim için fark etmez. Kükürt dioksitte ise bacanın yeri önemlidir. O zaman eşitlenmesi gereken, harcanan bir liranın önlediği *zarardır*.
+:::
+
+**9. Hangi hata daha pahalı?** Tablo 5.8'de gevşek hedef, pahalı yöntemden daha az zararlı çıktı. Belediye hedefi 45 yerine 75 ton koysaydı ve en ucuz yolu kullansaydı sonuç değişir miydi?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+75 tonda zarar $2 \times 75^2 = 11\,250$, azaltım maliyeti $2 \times 15^2 = 450$ bin TL'dir. Toplam 11 700 bin TL eder. Bu, doğru hedefe pahalı yoldan ulaşmanın maliyetinden (9598,5) çok daha büyüktür.
+
+Demek ki sıralama, hatanın büyüklüğüne bağlıdır. Hedefteki küçük bir hata ucuzdur, çünkü en iyi noktanın yakınında $MAM$ ile $MZ$ birbirine çok yakındır. Büyük bir hata ise hızla pahalılaşır.
+:::
+
+### Düşünme
+
+**10. "Sıfır emisyon istiyoruz."** Kasabada bir grup dumanın tamamen bitirilmesini istiyor. (a) Bu isteğe bu bölümün sayılarıyla cevap verin. (b) Sıfır emisyonun doğru hedef olması için ne değişmelidir? (c) İklim politikasında "net sıfır" hedefi konuşuluyor. Bu bölümle çelişir mi?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** Dumanı bitirmek yılda 22 194 bin TL'ye mal olur ve 16 200 bin TL'lik zararı önler. Kasaba 5994 bin TL kaybeder. 45 tonda ise 8100 bin TL kazanır.
+
+**(b)** Son ton 1080 bin TL'ye geliyor. Havada çok az duman varken bile bir tonun zararı bundan büyük olsaydı sıfır doğru hedef olurdu. Bazı çok zehirli maddelerde durum böyle olabilir. İkinci yol, azaltım yollarının çok ucuzlamasıdır.
+
+**(c)** Çelişmesi gerekmez. Karbondioksit havada çok uzun süre kalır ve birikir. Zarar yıllık emisyona değil, birikmiş miktara bağlıdır. Salım sürdükçe zarar büyümeye devam eder. Ayrıca "net" sözcüğü, azaltması çok pahalı olan son tonların havadan geri çekilerek dengelenmesine izin verir. Bu da bir marjinal maliyet düşüncesidir. Doğru tarihin hangisi olduğu ise ayrı bir tartışmadır.
+:::
+
+**11. Adalet.** En ucuz paylaşımda 5 numaralı santral 15, 1 numaralı santral 3 ton azaltıyor. 5 numaranın sahibi itiraz ediyor: "Tesisimi yeniledim, şimdi en çok işi bana veriyorsunuz. Eskiyi tutan ödüllendiriliyor." (a) Haklı mı? (b) En ucuz paylaşımı koruyup itirazı karşılayabilir misiniz?
+
+::: {.callout-note collapse="true" icon="false" appearance="simple"}
+## Çözüm
+
+**(a)** İtirazın iki yanı var. Etkinlik açısından işi ucuza yapan yapmalıdır. Ama adalet açısından haklı olabilir. Uzun dönemde etkinlik açısından da haklı bir noktası var: yenilenen santrale daha çok iş verileceğini bilen kimse tesisini yenilemek istemez.
+
+**(b)** Evet. İşi *kimin yaptığı* ile parasını *kimin ödediği* ayrı sorulardır. 1 numara, 5 numaraya ödeme yapabilir. Soru 5'teki pazarlıkta 864 ile 2160 bin TL arasındaki her ödeme iki tarafı da kazançlı çıkarır. Vergi, destek ve izin ticareti bu iki soruyu farklı biçimlerde ayırır. Önümüzdeki bölümlerde her araca "işi kim yapıyor?" ve "faturayı kim ödüyor?" diye ayrı ayrı soracağız.
+:::
+
+## Kaynaklar {.unnumbered}
+
+1. Gillingham, K. ve Stock, J. H. (2018). [The cost of reducing greenhouse gas emissions](https://www.aeaweb.org/doi/10.1257/jep.32.4.53). *Journal of Economic Perspectives*, 32(4), 53–72. Tablo 2'den seçilmiş satırlar.
+2. Carlson, C., Burtraw, D., Cropper, M. ve Palmer, K. L. (2000). [Sulfur dioxide control by electric utilities: What are the gains from trade?](https://www.rff.org/publications/journal-articles/sulfur-dioxide-control-by-electric-utilities-what-are-the-gains-from-trade/) *Journal of Political Economy*, 108(6), 1292–1326. Yalnızca özetinden yararlandık.
+3. Fowlie, M., Knittel, C. R. ve Wolfram, C. (2008). [Sacred cars? Optimal regulation of stationary and non-stationary pollution sources](https://www.nber.org/papers/w14504). NBER çalışma metni 14504. Sayılar bu metnin özetindendir. Makale 2012'de *American Economic Journal: Economic Policy*'de yayımlandı.
+4. N Gazete (19 Haziran 2020). [Bacalardan milyonluk skandalın kokusu çıktı!](https://www.ngazete.com/bacalardan-milyonluk-skandalin-kokusu-cikti-44179h.htm) Haber, Sayıştay'ın EÜAŞ 2018 raporuna dayanıyor.
+5. Fowlie, M., Greenstone, M. ve Wolfram, C. (2018). [Do energy efficiency investments deliver? Evidence from the Weatherization Assistance Program](https://epic.uchicago.edu/research/do-energy-efficiency-investments-deliver-evidence-from-the-weatherization-assistance-program/). *Quarterly Journal of Economics*, 133(3), 1597–1644. Yalnızca özetinden yararlandık.
+
+Kasabanın azaltım maliyetleri ve emisyonları, hesabı kolaylaştırmak için seçilmiş sayılardır.
+
+```{=html}
+<script src="../../js/grafik.js"></script><script src="../../js/azaltim.js"></script>
+<script>addEventListener("load",function(){["merdiven","etkin","iki","bes","yenilik"].forEach(function(k){Azaltim[k]("g-"+k)})})</script>
+```

@@ -4,17 +4,18 @@ toc: false
 page-navigation: false
 ---
 
-Kirlilik neden kendiliğinden azalmaz? Devlet ne yapabilir, hangi araç ne zaman işe yarar? Sekiz bölüm bu iki soruyu adım adım cevaplar. Aynı fabrika ve aynı sayılar bölümden bölüme bizimle gelir.
+Kirlilik neden kendiliğinden azalmaz? Devlet ne yapabilir, hangi araç ne zaman işe yarar? Dokuz bölüm bu iki soruyu adım adım cevaplar. Aynı fabrika ve aynı sayılar bölümden bölüme bizimle gelir.
 
 ::: {.chapters}
 1. [Piyasalar](piyasa-dengesi.qmd) [Fiyat nereden çıkar, ne zaman doğru miktarı bulur?]{.d}
 2. [Kamusal mallar](kamusal-mallar.qmd) [Herkes istiyorsa neden kimse ödemiyor?]{.d}
 3. [Dışsallıklar](dissalliklar.qmd) [Fiyatın içinde olmayan zarar]{.d}
 4. [Coase pazarlığı](coase-pazarligi.qmd) [Taraflar kendi aralarında anlaşabilir mi?]{.d}
-5. [Komuta ve kontrol](komuta-ve-kontrol.qmd) [Herkese aynı kural neden pahalıdır?]{.d}
-6. [Pigou vergisi](pigou-vergisi.qmd) [Doğru vergi kaç lira?]{.d}
-7. [Pigou sübvansiyonu](pigou-subvansiyonu.qmd) [Kirletmeyene para vermek vergiyle aynı mı?]{.d}
-8. [Emisyon ticareti](emisyon-ticareti.qmd) [Miktarı devlet, fiyatı piyasa belirler]{.d}
+5. [Azaltım maliyeti ve etkin kirlilik](azaltim-maliyeti.qmd) [Ne kadar temizleyelim, kim temizlesin?]{.d}
+6. [Komuta ve kontrol](komuta-ve-kontrol.qmd) [Herkese aynı kural neden pahalıdır?]{.d}
+7. [Pigou vergisi](pigou-vergisi.qmd) [Doğru vergi kaç lira?]{.d}
+8. [Pigou sübvansiyonu](pigou-subvansiyonu.qmd) [Kirletmeyene para vermek vergiyle aynı mı?]{.d}
+9. [Emisyon ticareti](emisyon-ticareti.qmd) [Miktarı devlet, fiyatı piyasa belirler]{.d}
 :::
 
 ## Nasıl çalışmalı?

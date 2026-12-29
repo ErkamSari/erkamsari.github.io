@@ -1,6 +1,6 @@
 ---
 title: "Pigou vergisi"
-subtitle: "Bölüm 6"
+subtitle: "Bölüm 7"
 description: "Doğru vergi kaç lira?"
 ---
 
@@ -46,7 +46,7 @@ Zarar üretimle değişiyorsa vergi, **etkin miktardaki** marjinal zarara eşitl
 ```{=html}
 <div class="lab" id="g"></div>
 ```
-**Şekil 6.1.** Vergiyi değiştirin. Kırmızı alan refah kaybı, sarı alan vergi hasılatıdır. Vergi zararı geçince kayıp geri gelir.
+**Şekil 7.1.** Vergiyi değiştirin. Kırmızı alan refah kaybı, sarı alan vergi hasılatıdır. Vergi zararı geçince kayıp geri gelir.
 :::
 
 ## Yanlış verginin bedeli
@@ -90,7 +90,7 @@ Hasılatın balıkçıya verilmesi de şart değildir. Etkin miktar için gereke
 
 ## İki fabrika, tek vergi
 
-Beşinci bölümdeki soruya dönelim. Devlet, fabrikaların maliyetini bilmeden en ucuz paylaşımı nasıl bulur?
+Altıncı bölümdeki soruya dönelim. Devlet, fabrikaların maliyetini bilmeden en ucuz paylaşımı nasıl bulur?
 
 Bu kez vergiyi ton emisyon başına koyalım: $\tau = 80$ TL. ($\tau$, "tau" okunur. Birim ürün vergisi $t$ ile karışmasın diye ayrı harf kullanıyoruz.)
 
@@ -100,7 +100,7 @@ $$2a_A = 80 \Rightarrow a_A = 40$$
 
 $$4a_B = 80 \Rightarrow a_B = 20$$
 
-Toplam 60 ton. Bu, beşinci bölümde türevle bulduğumuz en ucuz paylaşımın aynısı. Devlet kimseye maliyetini sormadı. Herkes aynı fiyatı gördüğü için marjinal maliyetler kendiliğinden eşitlendi.
+Toplam 60 ton. Bu, altıncı bölümde türevle bulduğumuz en ucuz paylaşımın aynısı. Devlet kimseye maliyetini sormadı. Herkes aynı fiyatı gördüğü için marjinal maliyetler kendiliğinden eşitlendi.
 
 Bir üstünlüğü daha var: azaltmayı bırakmanın hiçbir noktası bedava değildir. Kalan her ton için vergi ödendiğinden, daha ucuz bir yöntem bulmak hep kazandırır.
 

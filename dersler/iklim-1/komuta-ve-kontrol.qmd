@@ -1,6 +1,6 @@
 ---
 title: "Komuta ve kontrol"
-subtitle: "Bölüm 5"
+subtitle: "Bölüm 6"
 description: "Herkese aynı kural neden pahalıdır?"
 ---
 
@@ -91,7 +91,7 @@ Eşit kesintiden 300 TL ucuz, temizlik aynı.
 ```{=html}
 <div class="lab" id="g"></div>
 ```
-**Şekil 5.1.** 60 tonluk azaltımı iki fabrika arasında paylaştırın. Taralı alanlar her fabrikanın toplam maliyetidir.
+**Şekil 6.1.** 60 tonluk azaltımı iki fabrika arasında paylaştırın. Taralı alanlar her fabrikanın toplam maliyetidir.
 :::
 
 ## Devlet neden doğrudan 40 ve 20 demiyor?

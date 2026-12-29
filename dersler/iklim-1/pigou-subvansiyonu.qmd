@@ -1,6 +1,6 @@
 ---
 title: "Pigou sübvansiyonu"
-subtitle: "Bölüm 7"
+subtitle: "Bölüm 8"
 description: "Kirletmeyene para vermek vergiyle aynı mı?"
 ---
 
@@ -52,7 +52,7 @@ Hava iki durumda da aynı. Paranın yönü tamamen ters.
 ```{=html}
 <div class="lab" id="g"></div>
 ```
-**Şekil 7.1.** Aracı ve tutarı değiştirin. Azaltım aynı kalır, kazananlar değişir.
+**Şekil 8.1.** Aracı ve tutarı değiştirin. Azaltım aynı kalır, kazananlar değişir.
 :::
 
 ## Uzun dönem: kim piyasada kalır?
