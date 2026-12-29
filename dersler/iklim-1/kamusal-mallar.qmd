@@ -9,57 +9,57 @@ description: "Herkes istiyorsa neden kimse ödemiyor?"
 
 ## Karanlık sokak {#sec-giris}
 
-Beş hane aynı sokakta oturuyor. Sokak karanlık. Hepsi lamba istiyor. O zaman lamba yanar, değil mi?
+Beş hane aynı sokakta oturuyor. Sokakta lamba yok ve beşi de lamba istiyor. O hâlde lamba yanar, değil mi?
 
-İlk cevap "elbette"dir. Birinci bölümde herkesin istediği elektriği piyasa getirmişti: haneler fiyatı ödedi, santraller üretti. Burada da herkes ışığa bir değer veriyor. Hepsi değeri kadar öder, lamba yanar.
+İlk akla gelen cevap "elbette yanar" olur. Birinci bölümde insanlar elektrik istemişti ve piyasa bu elektriği sağlamıştı: haneler fiyatı ödedi, santraller de üretti. Burada da herkes ışığa değer veriyor. Demek ki herkes verdiği değer kadar öder ve lamba yanar.
 
-Bu cevap yanlış. Lamba yanınca ödemeyen de aydınlanır. Öyleyse her hane şunu düşünür: *komşular nasıl olsa ödeyecek, ben neden ödeyeyim?* Beşi birden böyle düşünürse sokak karanlık kalır. Kimse kötü niyetli değildir, kimse yanlış hesap yapmamıştır. Yine de herkes kaybeder.
+Bu cevap yanlıştır, çünkü lamba yandığında para ödemeyen hane de aydınlanır. Bu yüzden her hane şöyle düşünür: *komşularım zaten ödeyecek, ben neden ödeyeyim?* Beş hane de böyle düşünürse kimse ödemez ve sokak karanlık kalır. Burada kimse kötü niyetli değildir ve kimse hesap hatası yapmamıştır. Yine de sonuçta herkes zarar eder.
 
-Bu bölümde önce bu sokağı çözeceğiz. Sonra aynı sokağı büyüteceğiz: beş hane yerine iki yüz ülke, lamba yerine iklim koyacağız. Matematik neredeyse hiç değişmeyecek. Kasım 2026'da Antalya'da toplanan iklim zirvesinin neden ortak bir karar çıkaramadığını o sokaktan bakarak anlamaya çalışacağız.
+Bu bölümde önce bu sokağın sorununu çözeceğiz. Sonra aynı yöntemi çok daha büyük bir soruna uygulayacağız: beş hanenin yerine yaklaşık iki yüz ülkeyi, lambanın yerine de iklimi koyacağız. Kullandığımız matematik neredeyse hiç değişmeyecek. Böylece Kasım 2026'da Antalya'da toplanan iklim zirvesinde ülkelerin neden ortak bir metinde anlaşamadığını daha iyi anlayacağız.
 
 ### Elimizdeki sayılar
 
-Birinci bölümden hatırlayalım. $G$, lambanın gecede yandığı saat sayısı. $i$ numaralı hanenin bir saat daha ışık için ayda ödemeye razı olduğu tutar:
+Birinci bölümdeki sokak lambasını hatırlayalım. $G$, lambanın bir gecede kaç saat yandığını gösteriyor. $i$ numaralı hane, lamba gecede bir saat daha yansın diye ayda en çok şu kadar ödemeye razı:
 
 $$v_i(G) = i \times (12 - G) \tag{2.1}$$
 
-- **$i$**, hanenin numarasıdır: 1 öğrenci evi, 2 emekli çift, 3 üç kişilik aile, 4 dört kişilik aile, 5 klimalı büyük ev. Numara büyüdükçe ışığa verilen değer de büyüyor.
-- **$12 - G$**, gecenin karanlık kalan kısmıdır. Gece 12 saat sürüyor. Sokak zaten aydınlıksa bir saat daha ışık az şey katar.
-- **$v_i$**'nin birimi TL/ay'dır: "gecede bir saat daha yansın diye ayda kaç lira veririm?"
+- **$i$**, hanenin numarasıdır. 1 numara öğrenci evi, 2 numara emekli çift, 3 numara üç kişilik aile, 4 numara dört kişilik aile, 5 numara klimalı büyük evdir. Numarası büyük olan hane ışığa daha çok değer veriyor.
+- **$12 - G$**, gecenin karanlık geçen saatlerinin sayısıdır, çünkü geceyi 12 saat kabul ediyoruz. Karanlık geçen saatler azaldıkça bir saat daha ışığın değeri de azalır.
+- **$v_i$**, hanenin bu ek saate verdiği değerdir ve birimi TL/ay'dır.
 
-Bir saat daha yakmak kaça mal olur? Sokakta 100 vatlık dört lamba olsun. Gecede bir saat fazladan yanarlarsa, otuz gecede:
+Lambayı gecede bir saat daha yakmanın maliyeti ne kadardır? Sokakta 100 vatlık dört lamba olduğunu düşünelim. Bu lambalar her gece bir saat fazla yanarsa otuz gecede şu kadar elektrik harcar:
 
 $$4 \times 0{,}1\,\text{kW} \times 30\,\text{saat} = 12 \text{ kWh}$$
 
-Elektriği 5 TL/kWh'ten alırsak:
+Elektriğin fiyatı 5 TL/kWh ise bunun aylık maliyeti şudur:
 
 $$c = 12 \times 5 = 60 \text{ TL/ay} \tag{2.2}$$
 
-$c$, bir saat daha ışığın **marjinal maliyetidir**. Kaç saat yandığına göre değişmiyor, hep 60 TL.
+$c$, bir saat daha ışığın **marjinal maliyetidir**. Lamba kaç saat yanıyor olursa olsun, eklenen her saatin maliyeti 60 TL'dir.
 
 ::: {.not}
-**5 TL gerçekçi mi?** 2023'te Türkiye'nin sokak ve yol aydınlatması için 5024 GWh elektrik kullanıldı ve buna 28,8 milyar TL ödendi [1]. Bölersek kWh başına 5,7 TL çıkar. Hanelerin ışığa verdiği değerler ise ölçüm değildir, hesabı elle yapabilelim diye seçilmiştir.
+**5 TL gerçekçi bir fiyat mı?** 2023'te Türkiye'de sokak ve yol aydınlatması için 5024 GWh elektrik kullanıldı ve bunun için 28,8 milyar TL ödendi [1]. Bu, kWh başına yaklaşık 5,7 TL demektir. Hanelerin ışığa verdiği değerler ise gerçek bir ölçüme dayanmıyor. Bu sayıları, hesapları elle yapabilelim diye seçtik.
 :::
 
 ## Bir malı kamusal yapan nedir? {#sec-tur}
 
 ### İki soru
 
-Her mal için iki soru soralım.
+Bir malın türünü anlamak için o mal hakkında iki soru sorarız.
 
 ::: {.tanim}
-**Tanım 2.1 (Rekabet).** Bir kişinin kullanması, başkasına kalan miktarı azaltıyorsa malda **rekabet** vardır.
+**Tanım 2.1 (Tüketimde rekabet).** Bir kişi malı kullandığında diğer kişilere kalan miktar azalıyorsa, o malın tüketiminde **rekabet** vardır.
 :::
 
 ::: {.tanim}
-**Tanım 2.2 (Dışlanabilirlik).** Bedelini ödemeyen kişi maldan yararlanmaktan makul bir maliyetle alıkonabiliyorsa mal **dışlanabilirdir**.
+**Tanım 2.2 (Dışlanabilirlik).** Bir malın bedelini ödemeyen kişinin o maldan yararlanması, makul bir maliyetle engellenebiliyorsa mal **dışlanabilirdir**.
 :::
 
 ::: {.sezgi}
-**İki soru aynı şeyi sormuyor.** Birincisi malın *doğasıyla* ilgilidir: yediğim ekmek yok olur, baktığım ışık yok olmaz. İkincisi *kapıyla* ilgilidir: önüne gişe, şifre ya da turnike koyabilir miyiz? Birinci sorunun cevabı kolay değişmez. İkincisininki teknolojiyle değişebilir. Televizyon yayını eskiden herkese açıktı, şifre icat edilince dışlanabilir oldu.
+**Bu iki soru farklı şeyleri sorar.** Birinci soru malın kendisiyle ilgilidir. Benim yediğim ekmeği siz yiyemezsiniz, ama benim yararlandığım ışıktan siz de yararlanabilirsiniz. İkinci soru ise malın önüne bir engel koyup koyamayacağımızla ilgilidir. Bu engel bir gişe, bir şifre ya da bir turnike olabilir. İkinci sorunun cevabı teknolojiyle birlikte değişebilir. Örneğin televizyon yayınları eskiden herkese açıktı. Şifreli yayın teknolojisi çıkınca, para ödemeyenleri dışarıda bırakmak mümkün oldu.
 :::
 
-İki sorunun ikişer cevabı var, demek ki dört tür mal var:
+Her sorunun iki cevabı olduğu için dört farklı mal türü ortaya çıkar:
 
 | | Dışlanabilir | Dışlanamaz |
 |:--|:--|:--|
@@ -72,54 +72,54 @@ Her mal için iki soru soralım.
 ```{=html}
 <div id="g-harita"></div>
 ```
-**Şekil 2.1.** Her mal için iki soruyu cevaplayın. Doğru bildikleriniz tablodaki yerine yerleşir.
+**Şekil 2.1.** Her mal için iki soruyu cevaplayın. Doğru cevapladığınız mal, tablodaki yerine yazılır.
 :::
 
-### Matematikle söyleyelim
+### İki tür malın matematiksel farkı
 
-Özel malda toplam miktar kişilere **bölünür**. $q_i$, $i$ numaralı kişinin tükettiği, $Q$ üretilen miktar olsun:
+Özel malda üretilen miktar kişiler arasında **bölüşülür**. $q_i$, $i$ numaralı kişinin tükettiği miktar, $Q$ ise üretilen toplam miktar olsun:
 
 $$q_1 + q_2 + \dots + q_n = Q \tag{2.3}$$
 
-Kamusal malda miktar bölünmez. $G_i$, $i$ numaralı kişinin yararlandığı miktar olsun:
+Kamusal malda ise miktar bölüşülmez, herkes üretilen miktarın tamamından yararlanır. $G_i$, $i$ numaralı kişinin yararlandığı miktar olsun:
 
 $$G_1 = G_2 = \dots = G_n = G \tag{2.4}$$
 
 ::: {.sezgi}
-**İki denklemi yan yana okuyun.** (2.3)'te bir artı işareti var: benim payım büyürse sizinki küçülür. (2.4)'te eşittir işareti var: sokakta 8 saat ışık varsa benim için de 8, sizin için de 8. Bölümün geri kalanında olacak her şey bu iki işaretin farkından doğuyor.
+**Bu iki denklemi karşılaştıralım.** (2.3)'te kişilerin miktarları birbirine ekleniyor. Toplam sabitken benim payım büyürse sizin payınız küçülür. (2.4)'te ise kişilerin miktarları birbirine eşit. Sokak 8 saat aydınlıksa ben de 8 saat, siz de 8 saat aydınlıktan yararlanırsınız. Bu bölümde göreceğimiz bütün sonuçlar bu farktan kaynaklanır.
 :::
 
 ::: {.hata}
-**Sık yapılan hata: "kamusal mal, devletin sağladığı maldır."** Hayır. Devlet ekmek de satabilir, ekmek yine özel maldır. Bir gönüllü sokağa lamba asabilir, ışık yine kamusal maldır. Malı kamusal yapan sahibi değil, yukarıdaki iki cevaptır.
+**Sık yapılan hata: "Kamusal mal, devletin sağladığı maldır."** Bu doğru değildir. Devlet ekmek üretip satabilir, ama ekmek yine de özel maldır. Bir vatandaş kendi parasıyla sokağa lamba koyabilir, ama sokağın aydınlığı yine de kamusal maldır. Bir malın kamusal olup olmadığını, onu kimin sağladığı değil, yukarıdaki iki sorunun cevabı belirler.
 :::
 
 ::: {.not}
-**Gerçek hayatta sınırlar keskin değildir.** Boş otoyolda rekabet yoktur, bayram trafiğinde vardır. Park sakinken kamusal mala, kalabalıkken ortak kaynağa benzer. Dört kutu, dünyayı değil, dünyaya sorulacak soruları düzenler. Ortak kaynakların derdi de başkadır: orada mal az üretilmez, aşırı kullanılır. Bu bölüm yalnızca sağ alt kutuyla ilgileniyor.
+**Gerçek hayatta bu sınırlar kesin değildir.** Boş bir otoyolda araçlar birbirini etkilemez, ama bayram trafiğinde her araç diğerlerini yavaşlatır. Bu yüzden aynı mal, duruma göre farklı bir türe girebilir. Ortak kaynaklarda sorun da farklıdır: kamusal mallar olması gerekenden az üretilir, ortak kaynaklar ise olması gerekenden çok kullanılır. Bu bölümde yalnızca kamusal malları inceleyeceğiz.
 :::
 
-## Kaç saat yanmalı? {#sec-samuelson}
+## Lamba kaç saat yanmalı? {#sec-samuelson}
 
 ### Toplam değer
 
-Bir saatlik ışıktan beş hane birden yararlanır. O saatin sokağa değeri, beşinin verdiği değerlerin toplamıdır:
+Lamba bir saat daha yandığında bundan beş hane birden yararlanır. Bu yüzden o saatin sokağa değeri, beş hanenin ona verdiği değerlerin toplamıdır:
 
 $$V(G) = \sum_{i=1}^{5} v_i(G) = (1 + 2 + 3 + 4 + 5)(12 - G)$$
 
 $$V(G) = 15(12 - G) = 180 - 15G \tag{2.5}$$
 
-Bu, birinci bölümdeki **dikey toplamdır**. Miktar herkes için ortak olduğu için onu sabit tuttuk, değerleri topladık.
+Birinci bölümde bu işleme **dikey toplama** demiştik. Işık süresi herkes için aynı olduğundan süreyi sabit tuttuk ve hanelerin değerlerini topladık.
 
-### Durma kuralı
+### En iyi süreyi bulmak
 
-Lamba şu anda 4 saat yanıyor olsun. Bir saat daha yakalım mı?
+Lambanın şu anda gecede 4 saat yandığını varsayalım. Bir saat daha yakmalı mıyız? Bunun için ek saatin sokağa değerini maliyetiyle karşılaştırırız:
 
 $$V(4) = 15 \times 8 = 120 \text{ TL} > 60 \text{ TL}$$
 
-Yakalım: o saat sokağa 120 TL kazandırır, 60 TL'ye mal olur. Lamba 10 saat yanıyorsa:
+Ek saat sokağa 120 TL'lik fayda sağlıyor ve 60 TL'ye mal oluyor. Demek ki lambayı daha uzun yakmalıyız. Şimdi de lambanın 10 saat yandığını varsayalım:
 
 $$V(10) = 15 \times 2 = 30 \text{ TL} < 60 \text{ TL}$$
 
-Fazla yakmışız. İkisinin arasında, değerin maliyete eşit olduğu yerde duracağız:
+Bu kez son saatin değeri maliyetinden düşük. Demek ki lambayı gereğinden uzun yakmışız. En iyi süre, ek saatin sokağa değerinin maliyetine eşit olduğu süredir:
 
 $$15(12 - G) = 60$$
 
@@ -128,25 +128,25 @@ $$12 - G = 4$$
 $$G^* = 8 \text{ saat}$$
 
 ::: {.onerme}
-**Önerme 2.1 (Samuelson koşulu).** Kamusal malın etkin miktarı $G^*$ pozitifse, bu noktada kişilerin marjinal faydalarının **toplamı** marjinal maliyete eşittir:
+**Önerme 2.1 (Samuelson koşulu).** Kamusal malın etkin miktarı $G^*$ sıfırdan büyükse, bu miktarda bütün kişilerin marjinal faydalarının **toplamı** marjinal maliyete eşittir:
 $$\sum_{i=1}^{n} v_i(G^*) = c \tag{2.6}$$
 :::
 
 ::: {.ispat}
-*İspat.* $f_i(G)$, $i$ numaralı hanenin $G$ saat ışıktan elde ettiği toplam fayda olsun. Marjinal fayda onun türevidir: $f_i'(G) = v_i(G)$. Refah, herkesin faydası eksi maliyettir:
+*İspat.* $f_i(G)$, $i$ numaralı hanenin $G$ saatlik ışıktan elde ettiği toplam fayda olsun. Marjinal fayda, toplam faydanın türevidir: $f_i'(G) = v_i(G)$. Sokağın refahı, bütün hanelerin toplam faydasından maliyetin çıkarılmasıyla bulunur:
 $$W(G) = f_1(G) + f_2(G) + \dots + f_n(G) - cG$$
-Aynı $G$ her terimde görünüyor, çünkü (2.4)'e göre miktar herkes için aynıdır. Türevini alıp sıfıra eşitleyelim:
+(2.4)'e göre ışık süresi herkes için aynıdır. Bu yüzden her terimde aynı $G$ yer alıyor. Refahın en yüksek olduğu miktarı bulmak için türevi sıfıra eşitleyelim:
 $$W'(G) = v_1(G) + v_2(G) + \dots + v_n(G) - c = 0$$
-Marjinal faydalar azaldığı için $W''(G) < 0$. Yani bu nokta bir tepedir.
+Marjinal faydalar $G$ arttıkça azaldığı için $W''(G) < 0$ olur. Demek ki bulduğumuz nokta en düşük değil, en yüksek refahı verir.
 :::
 
 ::: {.sezgi}
-**Türevsiz söyleyelim.** Bir saat daha yakmadan önce kapı kapı dolaşın ve "bu saat sizin için kaç lira eder?" diye sorun. Cevapları toplayın. Toplam 60 TL'yi geçiyorsa yakın. Tek bir hanenin cevabının 60'ı geçmesi gerekmez. Önemli olan toplamdır.
+**Türev kullanmadan düşünelim.** Lambayı bir saat daha yakmadan önce her hanenin kapısını çaldığınızı ve "Bu ek saat sizin için kaç lira eder?" diye sorduğunuzu düşünün. Beş cevabı toplarsınız. Toplam 60 TL'den büyükse lambayı bir saat daha yakmak doğru karardır. Hiçbir hanenin tek başına 60 TL demesi gerekmez, çünkü önemli olan toplamdır.
 :::
 
 ### Özel malla karşılaştıralım
 
-Birinci bölümde de "marjinal fayda = marjinal maliyet" demiştik. Fark nerede?
+Birinci bölümde de marjinal fayda ile marjinal maliyetin eşit olması gerektiğini söylemiştik. O hâlde özel mal ile kamusal mal arasındaki fark nedir?
 
 | | Özel mal (elektrik) | Kamusal mal (ışık) |
 |:--|:--|:--|
@@ -156,76 +156,76 @@ Birinci bölümde de "marjinal fayda = marjinal maliyet" demiştik. Fark nerede?
 
 : Tablo 2.2. Özel ve kamusal malda etkinlik.
 
-Özel malda herkes aynı fiyatı görür ve miktarını ona göre ayarlar. Sonunda son kWh herkes için 4 TL eder. Kamusal malda kimse miktarını ayarlayamaz. Sekizinci saat öğrenciye 4, büyük eve 20 TL eder ve bu fark hiçbir zaman kapanmaz.
+Özel malda herkes aynı fiyatla karşılaşır ve ne kadar alacağına kendisi karar verir. Bu yüzden dengede son kWh'in değeri bütün haneler için aynıdır: 4 TL. Kamusal malda ise kimse kendi miktarını seçemez, çünkü miktar herkes için aynıdır. Bu yüzden sekizinci saatin değeri haneden haneye değişir: öğrenci evi için 4 TL, büyük ev için 20 TL'dir.
 
-### Refah kaç lira?
+### Sokağın refahını hesaplamak
 
-Hanelerin toplam faydası marjinal faydanın altındaki alandır. $i$ numaralı hane için:
+Bir hanenin toplam faydası, marjinal fayda doğrusunun altında kalan alandır. $i$ numaralı hane için bu alan şöyledir:
 
 $$f_i(G) = i\left(12G - \frac{G^2}{2}\right) \tag{2.7}$$
 
-Beşini toplayalım ve maliyeti çıkaralım:
+Beş hanenin toplam faydasını toplayalım ve maliyeti çıkaralım:
 
 $$W(G) = 15\left(12G - \frac{G^2}{2}\right) - 60G$$
 
 $$W(G) = 120G - 7{,}5\,G^2$$
 
-Tam kareye tamamlarsak tepeyi türevsiz de görürüz:
+Bu ifadeyi tam kareye tamamlarsak en yüksek refahı türev almadan da görebiliriz:
 
 $$W(G) = 480 - 7{,}5\,(G - 8)^2 \tag{2.8}$$
 
-En yüksek refah $G = 8$'de, ayda **480 TL**. Bu sayıyı aklınızda tutun. Birazdan kaybedeceğiz.
+Kareli terim negatif olamayacağı için refah en fazla 480 TL olabilir ve bu değere $G = 8$ iken ulaşır. Sokağın elde edebileceği en yüksek refah ayda **480 TL**'dir. Bu sayıyı ilerideki kısımlarda karşılaştırma için kullanacağız.
 
 ::: {.sekil}
 ```{=html}
 <div id="g-toplam"></div>
 ```
-**Şekil 2.2.** Işığı sürükleyin. Sonra haneleri sokaktan tek tek çıkarın: toplam değer çizgisi alçalır, en iyi süre kısalır. Yeşil alan refah, kırmızı alan kayıptır.
+**Şekil 2.2.** Işık süresini değiştirmek için tutamağı sürükleyin. Sonra bazı haneleri sokaktan çıkarın: toplam değer doğrusu aşağı iner ve en iyi süre kısalır. Yeşil alan refahı, kırmızı alan refah kaybını gösterir.
 :::
 
 ::: {.sezgi}
-**Kalabalık, kamusal malı ucuzlatır.** Birinci bölümde kasabaya yeni gelenler elektriğin fiyatını yükseltmişti. Burada tersi oluyor: yeni bir komşu aynı ışığın değerini artırır, kimsenin ışığını azaltmaz.
+**Yeni bir komşu sokağa zarar vermez, yarar sağlar.** Birinci bölümde kasabaya yeni haneler taşınınca elektriğin fiyatı yükselmiş ve eski haneler bundan zarar görmüştü. Kamusal malda durum farklıdır. Sokağa yeni bir hane taşındığında kimsenin ışığı azalmaz. Üstelik aynı ışıktan bir hane daha yararlandığı için ışığın toplam değeri artar.
 :::
 
-## Kendi haline bırakırsak {#sec-gonullu}
+## Herkes gönüllü öderse ne olur? {#sec-gonullu}
 
-En iyisinin 8 saat olduğunu biliyoruz. Şimdi kimse kimseyi zorlamasın. Her hane isterse lambaya para atsın. Kaç saat ışık olur?
+En iyi sürenin 8 saat olduğunu bulduk. Şimdi hiçbir zorunluluk olmadığını düşünelim. Her hane, lambanın masrafına isterse ve istediği kadar katılıyor. Bu durumda lamba kaç saat yanar?
 
 ### Tek bir hanenin kararı
 
-$g_i$, $i$ numaralı hanenin parasını ödediği saat olsun. $G_{-i}$ ise ötekilerin hepsinin ödediği saatlerin toplamı. Okunuşu "$i$ dışındakiler". Sokağın ışığı ikisinin toplamıdır:
+$g_i$, $i$ numaralı hanenin parasını ödediği saat sayısı olsun. $G_{-i}$ ise diğer dört hanenin parasını ödediği saatlerin toplamı olsun. Buradaki $-i$ işareti "$i$ dışındaki herkes" anlamına gelir. Lambanın toplam yanma süresi, bu ikisinin toplamıdır:
 
 $$G = g_i + G_{-i}$$
 
-Hane yalnızca kendi kazancına bakar. Faydası toplam ışıktan gelir, ödediği ise yalnızca kendi payıdır:
+Hane kendi net kazancını en yüksek yapmaya çalışır. Faydası *toplam* ışık süresinden gelir, ama yalnızca *kendi* katkısının parasını öder:
 
 $$u_i = f_i(g_i + G_{-i}) - c\,g_i \tag{2.9}$$
 
-Bir saat daha öderse kazancı $v_i(G)$, maliyeti $c$ olur. Demek ki $v_i(G) > c$ iken öder, değilse ödemez.
+Hane bir saat daha öderse $v_i(G)$ kadar fayda elde eder ve $c$ kadar para harcar. Bu yüzden $v_i(G) > c$ ise öder, $v_i(G) < c$ ise ödemez.
 
 ::: {.hata}
-**Tam burada bir şey kayboldu.** Hane bir saat ödediğinde beş hane birden aydınlanır, ama hesabında yalnızca kendi $v_i$'si vardır. Öteki dördünün kazancı hesaba girmez. Sokak $\sum v_i$'ye bakmalıydı, hane $v_i$'ye bakıyor. Bütün sorun budur.
+**Sorunun kaynağı buradadır.** Bir hane bir saatlik ışığın parasını ödediğinde beş hane birden yararlanır. Ama bu hane karar verirken yalnızca kendi faydası olan $v_i$'ye bakar, diğer dört hanenin faydasını hesaba katmaz. Sokak için doğru karar ise bütün faydaların toplamına, yani $\sum v_i$'ye bakılarak verilir.
 :::
 
 ### 60 TL'lik lamba
 
-En hevesli hane büyük evdir. Karanlık sokakta ilk saat onun için kaç lira eder?
+Işığa en çok değer veren hane klimalı büyük evdir. Sokak tamamen karanlıkken ilk saatin bu ev için değerini hesaplayalım:
 
 $$v_5(0) = 5 \times (12 - 0) = 60 \text{ TL}$$
 
-Maliyeti de 60 TL. Ödemekle ödememek arasında fark yok, ikinci saat ise ona 60 TL'den az eder. Öteki haneler ilk saate bile 60 TL vermez. Kimse ödemez:
+İlk saatin değeri 60 TL, maliyeti de 60 TL'dir. Yani büyük ev için ilk saatin parasını ödemek ile ödememek arasında fark yoktur. Sonraki saatlerin değeri ise 60 TL'den düşüktür. Diğer haneler ilk saate bile 60 TL'den az değer verir. Bu yüzden hiçbir hane lambanın parasını ödemez:
 
 $$G^N = 0$$
 
-Üstteki $N$, birazdan tanışacağımız Nash'in baş harfidir. Sokak karanlık kaldı ve (2.8)'e göre ayda 480 TL'lik refah yok oldu. Oysa herkes ışık istiyordu.
+Buradaki $N$ harfi, bir sonraki kısımda göreceğimiz Nash dengesini gösteriyor. Sokak karanlık kaldı. (2.8)'e göre sokak ayda 480 TL'lik refahı kaybetti, oysa beş hane de ışık istiyordu.
 
 ### 30 TL'lik lamba
 
-Şimdi dört lambayı 50 vatlık LED ile değiştirelim. Harcanan elektrik yarıya iner, bir saatin maliyeti $c = 30$ TL olur. En iyi süre uzar:
+Şimdi 100 vatlık dört lambayı 50 vatlık LED lambalarla değiştirelim. Harcanan elektrik yarıya ineceği için bir saatin maliyeti $c = 30$ TL olur. Lamba ucuzladığı için en iyi süre uzar:
 
 $$15(12 - G) = 30 \quad\Rightarrow\quad G^* = 10 \text{ saat}$$
 
-Peki gönüllü olarak ne olur? Her hane için "tek başıma kalsam kaç saat öderdim?" sorusunu soralım. Bu süreye $G_i^o$ diyelim:
+Peki haneler gönüllü olarak kaç saatin parasını öder? Bunu bulmak için her haneye şu soruyu soralım: "Sokakta senden başka kimse para vermeseydi kaç saatin parasını öderdin?" Bu süreyi $G_i^o$ ile gösterelim. Hane, ışığın değeri maliyetine eşit olana kadar öder:
 
 $$i\,(12 - G_i^o) = 30$$
 
@@ -233,31 +233,31 @@ $$G_i^o = 12 - \frac{30}{i} \tag{2.10}$$
 
 | Hane | $G_i^o$ |
 |:--|--:|
-| Öğrenci evi | $12 - 30 < 0$, ödemez |
-| Emekli çift | $12 - 15 < 0$, ödemez |
+| Öğrenci evi | $12 - 30 < 0$, hiç ödemez |
+| Emekli çift | $12 - 15 < 0$, hiç ödemez |
 | Üç kişilik aile | 2 saat |
 | Dört kişilik aile | 4,5 saat |
 | Klimalı büyük ev | **6 saat** |
 
-: Tablo 2.3. Herkes tek başına olsaydı kaç saat öderdi?
+: Tablo 2.3. Başka kimse ödemeseydi her hane kaç saatin parasını öderdi?
 
-Dört kişilik aile 4,5 saat ödemeye hazır. Ama büyük ev zaten 6 saat ödüyorsa sokakta 6 saat ışık vardır. Bu, ailenin tek başına isteyeceğinden fazladır. Cebini kapatır. Ötekiler de öyle.
+Dört kişilik aile, başka kimse ödemeseydi 4,5 saatin parasını öderdi. Ama büyük ev 6 saatin parasını ödediğinde sokak zaten 6 saat aydınlık olur. Bu süre, ailenin kendi başına ödeyeceği süreden uzundur. Bu yüzden aile hiç para vermez ve büyük evin ödediği ışıktan yararlanır. Üç kişilik aile de aynı nedenle ödemez.
 
 ::: {.onerme}
-**Önerme 2.2.** Marjinal maliyet sabitse, gönüllü katkıların dengesinde toplam miktar, tek başına en çok isteyen kişinin istediği kadardır:
+**Önerme 2.2.** Marjinal maliyet sabitse, gönüllü katkıyla sağlanan toplam miktar, başka kimse ödemeseydi en çok ödeyecek olan kişinin seçeceği miktara eşittir:
 $$G^N = \max_i\, G_i^o \tag{2.11}$$
-Daha azını isteyen kimse hiçbir şey ödemez.
+Tek başına daha az ödeyecek olan kişiler ise hiç katkı yapmaz.
 :::
 
 ::: {.ispat}
-*İspat.* $k$, tek başına en çok isteyen kişi olsun. Toplam $G_k^o$'dan az olsaydı $v_k(G) > c$ olurdu ve $k$ katkısını artırırdı. Toplam $G_k^o$'dan fazla olsaydı herkes için $v_i(G) < c$ olurdu ve katkı yapan herkes payını azaltırdı. Demek ki toplam tam $G_k^o$'dur. Bu noktada $G_i^o$'su daha küçük olan herkes için $v_i(G) < c$'dir, öyleyse onlar sıfır öder.
+*İspat.* $k$, tek başına kalsaydı en çok ödeyecek olan kişi olsun. Toplam miktar $G_k^o$ değerinden küçük olsaydı $v_k(G) > c$ olurdu ve $k$ katkısını artırırdı. Toplam miktar $G_k^o$ değerinden büyük olsaydı herkes için $v_i(G) < c$ olurdu ve katkı yapanlar katkılarını azaltırdı. Demek ki toplam miktar $G_k^o$ değerine eşit olmalıdır. Bu miktarda, $G_i^o$ değeri daha küçük olan herkes için $v_i(G) < c$ olur. Bu yüzden onlar hiç ödemez.
 :::
 
-$G^N = 6$ saat, $G^* = 10$ saat. Eksik dört saat aydınlanmaya değerdi ama kimse ödemedi. Kaybı hesaplayalım:
+Gönüllü katkıyla lamba $G^N = 6$ saat yanıyor, en iyi süre ise $G^* = 10$ saat. Aradaki dört saatin sokağa değeri maliyetinden yüksekti, ama kimse bu saatlerin parasını ödemedi. Sokağın bu yüzden kaybettiği refah şudur:
 
 $$W(10) - W(6) = 750 - 630 = 120 \text{ TL}$$
 
-### Kim kazandı?
+### Hangi hane ne kadar kazandı?
 
 | Hane | 6 saat ışığın faydası | Ödediği | Net |
 |:--|--:|--:|--:|
@@ -267,111 +267,111 @@ $$W(10) - W(6) = 750 - 630 = 120 \text{ TL}$$
 | Dört kişilik aile | 216 | 0 | **216** |
 | Klimalı büyük ev | 270 | 180 | **90** |
 
-: Tablo 2.4. Işığı en çok seven, en çok kazanan değil (TL/ay).
+: Tablo 2.4. Gönüllü katkıda hanelerin kazancı (TL/ay).
 
-Işığa en çok değer veren büyük ev, üç komşusundan daha az kazandı. Mancur Olson buna 1965'te **küçüklerin büyüğü sömürmesi** adını verdi. Büyük olan malı o kadar çok istiyor ki ötekiler onun ödeyeceğini biliyor. Askerî ittifaklarda en büyük üyenin neden payından fazlasını harcadığı da çoğu zaman bununla açıklanır.
+Tabloda ilginç bir sonuç var. Işığa en çok değer veren ve bütün parayı ödeyen büyük ev 90 TL kazanıyor. Hiç para ödemeyen dört kişilik aile ise 216 TL kazanıyor. Mancur Olson 1965'te bu duruma **küçüklerin büyüğü sömürmesi** adını verdi. Diğer haneler, büyük evin ışığa çok ihtiyaç duyduğunu ve nasıl olsa ödeyeceğini bilir. Aynı düşünce, askerî ittifaklarda en büyük ülkenin neden payına düşenden fazlasını harcadığını açıklamak için de kullanılır.
 
 ::: {.sekil}
 ```{=html}
 <div id="g-katki"></div>
 ```
-**Şekil 2.3.** Hanelere elle katkı verin ya da "Herkes kendi hesabını yapsın" düğmesine basın. Sırayla karar verirler. Kim ödemeyi bırakıyor, sonunda kim ödüyor?
+**Şekil 2.3.** Her hanenin katkısını kendiniz belirleyin ya da "Herkes kendi hesabını yapsın" düğmesine basın. Düğmeye bastığınızda haneler sırayla karar verir. Hangi hane ödemeyi bırakıyor, sonunda kim ödüyor?
 :::
 
 ::: {.tanim}
-**Tanım 2.3 (Bedavacılık).** Bir maldan yararlanıp maliyetine katılmamaktır. İngilizcesi *free riding*, yani biletsiz yolculuktur.
+**Tanım 2.3 (Bedavacılık).** Bir kişinin bir maldan yararlanması, ama maliyetine katılmamasıdır. İngilizcede buna *free riding* denir.
 :::
 
 ::: {.sezgi}
-**Bedavacı kötü biri mi?** Şart değil. Dört kişilik aile ışığın parasını çalmadı. Kendisi için doğru soruyu sordu: "Ben ödesem ne değişir?" Cevap "neredeyse hiçbir şey"di. Bedavacılığı ahlak dersiyle açıklamak kolaydır, ama kuralları değiştirmeden çözmek zordur.
+**Bedavacı kötü bir insan mıdır?** Böyle olması gerekmez. Dört kişilik aile kimseyi aldatmadı. Yalnızca "Ben de ödersem benim için ne değişir?" diye sordu ve ödemenin kendisine kazanç getirmeyeceğini gördü. Sorun insanların ahlakında değil, içinde bulundukları durumun kurallarındadır. Bu yüzden çözüm için kuralları değiştirmek gerekir.
 :::
 
-## Bedavacılık bir oyun olarak {#sec-oyun}
+## Bedavacılığı oyun kuramıyla incelemek {#sec-oyun}
 
 ### İki komşu
 
-Hanelerin kararları birbirine bağlı. Böyle durumları incelemenin aracı **oyun kuramıdır**. En basitinden başlayalım: iki komşu, her birinin iki seçeneği var, **öde** ya da **ödeme**. Bir payın maliyeti 60 TL. Ödenen her pay, *iki komşunun da* sokağını aydınlatıyor ve her birine 40 TL'lik fayda sağlıyor.
+Bir hanenin vereceği karar, diğer hanelerin ne yapacağına bağlıdır. Böyle durumları **oyun kuramı** ile inceleriz. En basit örnekle başlayalım. İki komşu var ve her biri ya **öder** ya da **ödemez**. Ödeyen kişi 60 TL harcar. Ödenen her 60 TL'lik pay sokağı daha çok aydınlatır ve *iki komşunun her birine* 40 TL'lik fayda sağlar.
 
-- İkisi de öderse iki pay vardır: her biri $40 + 40 - 60 = 20$ TL kazanır.
-- Yalnızca siz öderseniz siz $40 - 60 = -20$, komşunuz $40$ TL kazanır.
-- Kimse ödemezse herkes $0$ kazanır.
+- İkisi de öderse iki pay ödenmiş olur. Her biri $40 + 40 = 80$ TL fayda elde eder ve 60 TL harcar. Net kazançları 20'şer TL'dir.
+- Yalnızca siz öderseniz siz 40 TL fayda elde eder ve 60 TL harcarsınız, yani 20 TL kaybedersiniz. Komşunuz ise hiç harcamadan 40 TL kazanır.
+- İkiniz de ödemezseniz ikinizin de kazancı sıfırdır.
 
 | | Komşunuz **öder** | Komşunuz **ödemez** |
 |:--|:-:|:-:|
 | Siz **öderseniz** | 20, 20 | −20, 40 |
 | Siz **ödemezseniz** | 40, −20 | **0, 0** |
 
-: Tablo 2.5. Sokak oyunu. İlk sayı sizin, ikincisi komşunuzun kazancı (TL).
+: Tablo 2.5. Ödeme oyunu. Her kutudaki ilk sayı sizin, ikinci sayı komşunuzun net kazancıdır (TL).
 
-Tabloyu sütun sütun okuyun. Komşunuz ödüyorsa: ödemezseniz 40, öderseniz 20. Ödememek daha iyi. Komşunuz ödemiyorsa: ödemezseniz 0, öderseniz −20. Yine ödememek daha iyi. *Komşunuz ne yaparsa yapsın* ödememek size daha çok kazandırıyor.
+Şimdi sizin için en iyi kararı bulalım. Önce komşunuzun ödediğini varsayın. Siz de öderseniz 20 TL, ödemezseniz 40 TL kazanırsınız. Bu durumda ödememek daha kârlıdır. Şimdi de komşunuzun ödemediğini varsayın. Siz öderseniz 20 TL kaybedersiniz, ödemezseniz kaybınız olmaz. Bu durumda da ödememek daha kârlıdır. Demek ki komşunuz ne yaparsa yapsın, sizin için en kârlı karar ödememektir.
 
 ::: {.tanim}
-**Tanım 2.4 (Baskın strateji).** Ötekiler ne yaparsa yapsın, oyuncuya öteki seçeneklerinden daha çok kazandıran seçenektir.
+**Tanım 2.4 (Baskın strateji).** Diğer oyuncular ne yaparsa yapsın, bir oyuncuya her zaman en yüksek kazancı veren seçenektir.
 :::
 
 ::: {.tanim}
-**Tanım 2.5 (Nash dengesi).** Hiçbir oyuncunun, ötekiler kararını değiştirmezken, kendi kararını değiştirerek daha kârlı çıkamadığı durumdur.
+**Tanım 2.5 (Nash dengesi).** Hiçbir oyuncunun yalnızca kendi kararını değiştirerek kazancını artıramadığı durumdur.
 :::
 
-İki komşu da baskın stratejisini oynar ve (0, 0)'da buluşur. Orada kimse tek başına yerinden kıpırdamak istemez. Ama ikisi de (20, 20)'yi tercih ederdi. Bireysel olarak akıllı kararlar, birlikte akılsız bir sonuç verdi.
+Komşunuz da aynı hesabı yapar. Sonuçta ikiniz de ödemezsiniz ve ikinizin kazancı da sıfır olur. Bu bir Nash dengesidir, çünkü tek başına ödemeye karar veren 20 TL kaybeder. Oysa ikiniz de ödeseydiniz 20'şer TL kazanacaktınız. Herkes kendisi için en iyi kararı verdi, ama ortaya ikisi için de daha kötü bir sonuç çıktı.
 
 ::: {.sezgi}
-**Neden konuşup anlaşmıyorlar?** Anlaşabilirler. "Sen öde, ben de öderim" derler, el sıkışırlar. Sonra herkes evine gider ve aynı tabloya bakar: *komşum sözünü tutacaksa ödememek bana 40 TL kazandırır.* Söz, tablodaki sayıları değiştirmez. Sözü tutturacak bir güç gerekir. Bu cümleyi iklim zirvesinde tekrar hatırlayacağız.
+**Komşular konuşup anlaşamaz mı?** Konuşabilir ve birbirlerine söz verebilirler. Ama söz vermek tablodaki kazançları değiştirmez. Her biri sonradan şöyle düşünebilir: *komşum sözünü tutup öderse, ben ödemeyerek 40 TL kazanırım.* Bu yüzden sözlerin tutulmasını sağlayacak bir kural ya da kurum gerekir. İklim zirvelerinde de aynı sorunla karşılaşacağız.
 :::
 
-### Ne zaman bedavacılık olur?
+### Bedavacılık hangi durumda ortaya çıkar?
 
-Payın kişiye değeri $v$, maliyeti $c$ olsun. İki komşu var. Üç bölge çıkar:
+Bir payın her kişiye sağladığı fayda $v$, maliyeti $c$ olsun. İki komşu olduğunda üç durum ortaya çıkar:
 
-$$\begin{aligned} v > c &: \quad \text{herkes öder} \\ \tfrac{c}{2} < v < c &: \quad \text{kimse ödemez, ama ödenmeliydi} \\ v < \tfrac{c}{2} &: \quad \text{zaten ödenmemeli} \end{aligned} \tag{2.12}$$
+$$\begin{aligned} v > c &: \quad \text{herkes öder} \\ \tfrac{c}{2} < v < c &: \quad \text{kimse ödemez, oysa ödenmesi iyi olurdu} \\ v < \tfrac{c}{2} &: \quad \text{ödenmemesi doğrudur} \end{aligned} \tag{2.12}$$
 
-Sorun yalnızca ortadaki bölgededir: mal *birlikte* maliyetine değer ama *tek başına* değmez. Komşu sayısı $n$ olursa orta bölge $c/n < v < c$ olur. $n$ büyüdükçe bölge genişler.
+Bedavacılık sorunu ikinci durumda görülür. Bu durumda payın iki kişiye toplam faydası maliyetinden büyüktür, ama tek bir kişiye faydası maliyetinden küçüktür. Komşu sayısı $n$ olduğunda bu durumun koşulu $c/n < v < c$ olur. $n$ büyüdükçe $c/n$ küçülür ve bedavacılık sorununun görüldüğü aralık genişler.
 
 ::: {.sekil}
 ```{=html}
 <div id="g-oyun"></div>
 ```
-**Şekil 2.4.** Bir hücreye tıklayın ve oradan ayrılmak isteyip istemeyeceğinize bakın. Sonra payın değerini değiştirin: Nash dengesi ne zaman yer değiştiriyor? Mavi sayı sizin, kırmızı sayı komşunuzun.
+**Şekil 2.4.** Bir kutuya tıklayın. Grafiğin altında, o durumdayken kararınızı değiştirmek isteyip istemeyeceğiniz yazar. Sonra payın değerini değiştirin ve Nash dengesinin yerini izleyin. Mavi sayılar sizin, kırmızı sayılar komşunuzun kazancıdır.
 :::
 
-## İnsanlar gerçekten bu kadar bencil mi? {#sec-deney}
+## İnsanlar gerçekte nasıl davranıyor? {#sec-deney}
 
-Kuram, akıllı ve bencil insanların hiç ödemeyeceğini söylüyor. Bunu laboratuvarda sınayabiliriz.
+Buraya kadarki hesaba göre yalnızca kendi kazancını düşünen insanlar hiç katkı yapmaz. Gerçek insanların nasıl davrandığını görmek için deneylere bakabiliriz.
 
-Urs Fischbacher, Simon Gächter ve Ernst Fehr'in ünlü deneyinde dört kişilik gruplar var. Herkesin 20 birim parası var. Ortaya konan her 1 birim, dört kişinin her birine 0,4 olarak dönüyor. $g_i$ sizin katkınız ise kazancınız:
+Urs Fischbacher, Simon Gächter ve Ernst Fehr'in bu konuda çok bilinen bir deneyi var. Deneyde katılımcılar dört kişilik gruplara ayrılıyor ve her birine 20 birim para veriliyor. Herkes bu paranın istediği kadarını ortak bir hesaba koyuyor. Ortak hesaba konan her 1 birim, gruptaki dört kişinin her birine 0,4 birim kazandırıyor. $g_i$ sizin katkınız olsun. Kazancınız şöyle hesaplanır:
 
 $$\pi_i = 20 - g_i + 0{,}4\,(g_1 + g_2 + g_3 + g_4) \tag{2.13}$$
 
-Ortaya 1 lira koyarsanız size 0,40 lira döner. 60 kuruş kaybedersiniz. Ama gruba toplam $4 \times 0{,}4 = 1{,}60$ lira döner. Yani bu, (2.12)'deki orta bölgedir. Bencil oyuncu sıfır koyar.
+Ortak hesaba 1 lira koyarsanız size 0,40 lira geri döner, yani 60 kuruş kaybedersiniz. Ama grubun toplam kazancı $4 \times 0{,}4 = 1{,}60$ lira artar. Bu, (2.12)'deki ikinci durumdur: katkı yapmak grup için kârlı, kişi için zararlıdır. Yalnızca kendi kazancını düşünen biri hiç katkı yapmaz.
 
-Sonuç: insanların yaklaşık **üçte biri** gerçekten hep sıfır koydu. Ama **yarısı** başka bir şey yaptı: ötekiler ne kadar koyarsa o da o kadar, genellikle biraz daha azını koydu [2]. Bu gruba **koşullu iş birlikçi** denir.
+Deneyde katılımcıların yaklaşık **üçte biri** gerçekten hiç katkı yapmadı. Ama yaklaşık **yarısı** farklı davrandı: grubun diğer üyeleri ne kadar çok katkı yaparsa onlar da o kadar çok katkı yaptı [2]. Bu kişilere **koşullu iş birlikçi** denir.
 
 ::: {.sekil}
 ```{=html}
 <div id="g-deney"></div>
 ```
-**Şekil 2.5.** Siz, bir bedavacı ve iki koşullu iş birlikçi. On tur oynayın. Bir kez cömert, bir kez cimri oynamayı deneyin. Rakiplerin davranışı deneydeki tiplerden esinlenen bir benzetimdir, deneyin verisi değildir.
+**Şekil 2.5.** Grupta siz, bir bedavacı ve iki koşullu iş birlikçi var. On tur oynayın. Önce yüksek katkılarla, sonra düşük katkılarla deneyin ve diğerlerinin nasıl tepki verdiğine bakın. Diğer oyuncuları bilgisayar oynuyor. Davranışları deneydeki kişi türlerinden esinlendi, ama gerçek deney verisi değildir.
 :::
 
 ::: {.sezgi}
-**İş birliği neden erir?** Koşullu iş birlikçi iyi niyetle başlar, ama enayi yerine konmak istemez. Bedavacıyı gördükçe payını azaltır. O azaltınca öteki koşullu iş birlikçi de azaltır. Kimse bencil *doğmadı*, ama herkes bencil gibi *davranır* oldu. Bir tek bedavacı bütün grubu aşağı çekebilir.
+**İş birliği neden zamanla azalır?** Koşullu iş birlikçi başlangıçta katkı yapar, ama kendisi öderken başkasının ödemediğini görünce katkısını azaltır. O katkısını azaltınca diğer koşullu iş birlikçi de aynı şeyi yapar. Böylece gruptaki tek bir bedavacı bile herkesin katkısını düşürebilir.
 :::
 
-Buradan umutlu bir sonuç da çıkar. Çoğu insan "ötekiler de ödüyorsa ben de öderim" diyor. Öyleyse iyi bir kuralın görevi herkesi zorlamak değildir. *Ötekilerin de ödediğine herkesi inandırmaktır.* Elinor Ostrom'un incelediği meralarda, balıkçılıkta ve sulama kanallarında uzun ömürlü toplulukların ortak yanı buydu: herkes birbirini görüyor, kuralı çiğneyen küçük ama kesin bir ceza alıyordu.
+Bu deneyden umut verici bir sonuç da çıkar. Birçok insan, diğerlerinin de ödediğini bilirse ödemeye hazırdır. O hâlde iyi bir kuralın önemli görevlerinden biri, *herkese diğerlerinin de ödediğini göstermektir*. Elinor Ostrom'un incelediği meralarda, balıkçılıkta ve sulama kanallarında başarılı topluluklar buna benzer kurallar kullanıyordu: üyeler birbirinin davranışını görebiliyor ve kuralı çiğneyenlere önce hafif cezalar veriliyordu.
 
-## Kalabalık büyüdükçe {#sec-kalabalik}
+## Yararlanan kişi sayısı artarsa {#sec-kalabalik}
 
-Beş hane birbirini tanır. Beş yüz hane tanımaz. Kalabalık arttıkça ne olur?
+Beş haneli bir sokakta komşular birbirini tanır. Beş yüz haneli bir mahallede tanımaz. Yararlanan kişi sayısı arttıkça sorun nasıl değişir?
 
-Hesap kolay olsun diye bütün haneler üç kişilik aileye benzesin: $v(G) = 3(12 - G)$. LED lamba, $c = 30$ TL. Sokakta $n$ hane var.
+Hesabı kolaylaştırmak için bütün hanelerin üç kişilik aileyle aynı olduğunu varsayalım: $v(G) = 3(12 - G)$. LED lamba kullanıyoruz, yani $c = 30$ TL. Sokaktaki hane sayısı $n$ olsun.
 
-**Kendi haline bırakılırsa** en çok isteyen hane belirler. Hepsi aynı olduğu için:
+**Gönüllü katkıyla sağlanan süre.** Önerme 2.2'ye göre bu süreyi, tek başına en çok ödeyecek olan hane belirler. Bütün haneler aynı olduğu için bir tanesine bakmak yeterlidir:
 
 $$3(12 - G) = 30 \quad\Rightarrow\quad G^N = 2$$
 
-Formülde $n$ yok. Sokakta üç hane de olsa üç bin hane de olsa 2 saat ışık yanar.
+Bu sonuçta $n$ yer almıyor. Yani sokakta üç hane de olsa üç bin hane de olsa lamba 2 saat yanar.
 
-**Olması gereken** ise Samuelson koşulundan:
+**En iyi süre.** Bu süreyi Samuelson koşulundan buluruz. $n$ hanenin değerlerinin toplamı maliyete eşit olmalıdır:
 
 $$n \times 3(12 - G) = 30$$
 
@@ -380,35 +380,35 @@ $$12 - G = \frac{10}{n}$$
 $$G^* = 12 - \frac{10}{n}$$
 
 ::: {.onerme}
-**Önerme 2.3.** Her birinin marjinal faydası $v(G) = \beta(\bar G - G)$ olan $n$ özdeş kişi varsa ve en az biri tek başına bir şey ödüyorsa, gönüllü miktar ile etkin miktar arasındaki açık
+**Önerme 2.3.** $n$ kişinin hepsi aynı olsun ve her birinin marjinal faydası $v(G) = \beta(\bar G - G)$ olsun. Gönüllü miktar sıfırdan büyükse, etkin miktar ile gönüllü miktar arasındaki fark şudur:
 $$G^* - G^N = \frac{c}{\beta}\left(1 - \frac{1}{n}\right) \tag{2.14}$$
-kadardır ve $n$ ile birlikte büyür.
+Bu fark, kişi sayısı $n$ arttıkça büyür.
 :::
 
 ::: {.ispat}
-*İspat.* Gönüllü miktarda $\beta(\bar G - G^N) = c$, yani $G^N = \bar G - c/\beta$. Etkin miktarda $n\beta(\bar G - G^*) = c$, yani $G^* = \bar G - c/(n\beta)$. Çıkaralım:
+*İspat.* Gönüllü miktarda tek bir kişinin marjinal faydası maliyete eşittir: $\beta(\bar G - G^N) = c$. Buradan $G^N = \bar G - c/\beta$ çıkar. Etkin miktarda ise $n$ kişinin marjinal faydalarının toplamı maliyete eşittir: $n\beta(\bar G - G^*) = c$. Buradan $G^* = \bar G - c/(n\beta)$ çıkar. İkisinin farkını alalım:
 $$G^* - G^N = \frac{c}{\beta} - \frac{c}{n\beta} = \frac{c}{\beta}\left(1 - \frac{1}{n}\right)$$
-$n = 1$ iken açık sıfırdır: tek kişinin yaşadığı sokakta bedavacılık olmaz. $n$ büyüdükçe parantez 1'e yaklaşır.
+$n = 1$ olduğunda fark sıfırdır, çünkü tek kişinin yaşadığı bir sokakta bedavacılık olmaz. $n$ büyüdükçe parantezin değeri 1'e yaklaşır ve fark büyür.
 :::
 
-$\beta$, ışığa verilen değerin ne kadar hızlı azaldığını, $\bar G$ ise ışığın artık bir işe yaramadığı süreyi gösteriyor. Örneğimizde $\beta = 3$ ve $\bar G = 12$.
+Burada $\bar G$, ek ışığın artık hiçbir fayda sağlamadığı süredir. $\beta$ ise süre uzadıkça ışığın değerinin ne kadar hızlı düştüğünü gösterir. Örneğimizde $\beta = 3$ ve $\bar G = 12$'dir.
 
 ::: {.sekil}
 ```{=html}
 <div id="g-kalabalik"></div>
 ```
-**Şekil 2.6.** Hane sayısını artırın. Yeşil eğri yükselir, kırmızı çizgi kımıldamaz. Sokağın toplam kaybı neredeyse hane sayısıyla birlikte büyür.
+**Şekil 2.6.** Hane sayısını değiştirin. Hane sayısı arttıkça en iyi süre (yeşil eğri) uzar, gönüllü katkıyla sağlanan süre (kırmızı çizgi) ise değişmez. Aradaki fark büyüdükçe sokağın toplam kaybı da büyür.
 :::
 
 ::: {.sezgi}
-**Kalabalık iki kez vurur.** Birincisi, herkesin yararlandığı bir şey daha değerli olur, yani *daha çoğu* üretilmeliydi. İkincisi, tek bir kişinin katkısı kalabalıkta kaybolur, yani kimse daha fazlasını ödemez. Dört kişilik apartmanda merdiven lambası yanar. Dört milyonluk şehirde temiz hava için kimse kendiliğinden para vermez.
+**Yararlanan sayısı arttıkça sorun neden büyür?** Bir maldan ne kadar çok kişi yararlanırsa o malın toplam değeri o kadar yüksek olur. Bu yüzden daha çok üretilmesi gerekir. Ama kişi sayısının artması, tek bir kişinin ödeme isteğini artırmaz. Dört daireli bir apartmanda komşular merdiven lambasının parasını kendi aralarında toplayabilir. Milyonlarca kişinin yaşadığı bir şehirde ise temiz hava için gönüllü para toplamak çok daha zordur.
 :::
 
-## Birinci çözüm: herkes ödemek zorunda {#sec-vergi}
+## Birinci çözüm: vergi {#sec-vergi}
 
-En eski çözüm şudur: lambayı gönüllülüğe bırakma. Süreyi belirle, parayı zorunlu topla. Adı **vergidir**.
+İlk çözüm, ödemeyi kişilerin isteğine bırakmamaktır. Belediye ya da devlet lambanın kaç saat yanacağına karar verir ve masrafı herkesten zorunlu olarak toplar. Bu zorunlu ödemeye **vergi** diyoruz.
 
-60 TL'lik lambaya dönelim. 8 saat yakmanın aylık maliyeti $8 \times 60 = 480$ TL. Beş haneye eşit bölersek herkes 96 TL öder.
+Saati 60 TL'ye mal olan eski lambaya dönelim. Lambayı 8 saat yakmanın aylık maliyeti $8 \times 60 = 480$ TL'dir. Bu tutarı beş haneye eşit bölersek her hane 96 TL öder.
 
 | Hane | 8 saatin faydası | Vergi | Net |
 |:--|--:|--:|--:|
@@ -419,62 +419,62 @@ En eski çözüm şudur: lambayı gönüllülüğe bırakma. Süreyi belirle, pa
 | Klimalı büyük ev | 320 | 96 | 224 |
 | **Toplam** | **960** | **480** | **480** |
 
-: Tablo 2.6. Eşit vergiyle 8 saat ışık (TL/ay).
+: Tablo 2.6. Eşit vergiyle sağlanan 8 saatlik ışığın hanelere faydası ve maliyeti (TL/ay).
 
-Kayıp 480 TL geri geldi. Miktar tam doğru. Ama öğrenciler karanlık sokakta sıfır kazanıyordu, şimdi eksi 32'deler. Sokak zenginleşti, onlar yoksullaştı.
+Lamba artık en iyi süre olan 8 saat boyunca yanıyor ve sokak, daha önce kaybettiği 480 TL'lik refahı elde ediyor. Ama öğrenci evi bu durumdan zarar görüyor. Sokak karanlıkken net kazancı sıfırdı, şimdi ayda 32 TL kaybediyor. Yani sokağın toplam refahı arttı, ama bir hanenin durumu kötüleşti.
 
 ::: {.hata}
-**Sık yapılan hata: "etkin olan herkesin yararınadır."** Hayır. Etkinlik, toplam kazancın en yüksek olmasıdır. Kazananlar kaybedenlere 32 TL *verebilir* ve yine kazançlı kalabilir. Ama gerçekten verip vermeyecekleri ayrı bir karardır.
+**Sık yapılan hata: "Etkin bir sonuç herkesin yararınadır."** Bu doğru değildir. Etkin sonuç, *toplam* refahın en yüksek olduğu sonuçtur. Kazananlar, öğrenci evinin 32 TL'lik zararını karşılayıp yine de kârda kalabilirler. Ama bunu gerçekten yapıp yapmayacakları ayrı bir konudur.
 :::
 
 ::: {.not}
-**Zorunluluk neden işe yarıyor?** Vergi, oyunun tablosunu değiştirir. "Ödemezsem ne olur?" sorusunun cevabı artık "ötekilerin ışığından yararlanırım" değil, "ceza gelir" olur. Koşullu iş birlikçiler için bir faydası daha vardır: komşularının da ödediğini bilirler.
+**Zorunlu ödeme neden işe yarar?** Gönüllü katkıda ödemeyen kişi hiçbir şey kaybetmiyordu. Vergide ise ödemeyen kişi ceza alır. Bu yüzden ödememek artık kârlı değildir. Zorunlu ödemenin ikinci bir yararı daha vardır: koşullu iş birlikçiler, komşularının da ödediğinden emin olur.
 :::
 
 ### Türkiye'de sokak lambasını kim ödüyor?
 
-Kendi evinizin elektrik faturasında "sokak lambası" diye bir satır görmezsiniz. Fatura gelir, ama size değil. Kanuna göre genel aydınlatmanın gideri iki yerden karşılanır: Enerji ve Tabii Kaynaklar Bakanlığı'nın bütçesinden ve belediyelerle il özel idarelerinin genel bütçe vergi gelirlerinden aldığı paydan [3]. Yani hepimizin vergisinden.
+Evinize gelen elektrik faturasında sokak lambası için ayrı bir satır yoktur. Kanuna göre sokak aydınlatmasının masrafı iki kaynaktan karşılanır. Birinci kaynak Enerji ve Tabii Kaynaklar Bakanlığı'nın bütçesidir. İkinci kaynak, belediyelerin ve il özel idarelerinin genel bütçe vergi gelirlerinden aldığı paydır [3]. Yani sokak lambasının parasını vergilerimizle ödüyoruz.
 
-2023'te bu fatura 28,8 milyar TL idi: 23,6 milyarı Bakanlık, 5,2 milyarı yerel yönetimler ödedi [1]. Kişi başına yılda yaklaşık 340 TL eder. Kimse size "sokak lambasına kaç lira verirdiniz?" diye sormadı. Sorulsaydı ne cevap verirdiniz? Bir sonraki kısmın konusu bu.
+2023'te sokak aydınlatması için 28,8 milyar TL ödendi. Bunun 23,6 milyar TL'sini Bakanlık, 5,2 milyar TL'sini yerel yönetimler karşıladı [1]. Kişi başına düşen tutar yılda yaklaşık 340 TL'dir. Bu tutar belirlenirken kimse size sokak lambasına ne kadar değer verdiğinizi sormadı. Sorulsaydı doğru cevap verir miydiniz? Bir sonraki kısımda bu soruyu inceleyeceğiz.
 
-2026'da bölüşüm değişti. Ağustos'ta yayımlanan Cumhurbaşkanı kararıyla büyükşehir belediyelerinin payı %20'den %60'a, öteki belediyelerinki %10'dan %30'a çıktı ve karar yılın başından itibaren geçerli sayıldı [1]. Muhalefet bunu belediyelere yüklenen ek bir maliyet olarak eleştirdi [4]. Lambanın yanıp yanmayacağı tartışılmadı. Tartışılan, faturayı hangi bütçenin ödeyeceğiydi. İktisatçının ekleyeceği bir soru daha var: faturayı kimin ödediği, *kaç saat yanacağını* da değiştirir mi? Soru 9'da hesaplayacaksınız.
+2026'da masrafın nasıl paylaşılacağı değişti. Ağustos ayında yayımlanan Cumhurbaşkanı kararıyla büyükşehir belediyelerinin payı %20'den %60'a, diğer belediyelerin payı %10'dan %30'a çıktı. Karar, yılın başından itibaren geçerli sayıldı [1]. Muhalefet, kararın belediyelere ek yük getirdiğini söyleyerek karara karşı çıktı [4]. Buradaki tartışma lambaların yanıp yanmayacağıyla değil, masrafı kimin karşılayacağıyla ilgiliydi. İktisat açısından bir soru daha sorabiliriz: masrafı kimin ödediği, lambaların *kaç saat yanacağını* da etkiler mi? Bunu Soru 9'da hesaplayacaksınız.
 
 ::: {.sezgi}
-**Finanse etmek ile üretmek aynı şey değildir.** Sokak lambalarını Türkiye'de elektrik dağıtım şirketleri işletiyor, parasını kamu ödüyor. Kamusal malın sorunu *kimin üreteceği* değil, *paranın nasıl toplanacağıdır*. Devlet parayı toplayıp işi bir şirkete yaptırabilir.
+**Bir malın parasını ödemek ile onu üretmek farklı işlerdir.** Türkiye'de sokak lambalarını elektrik dağıtım şirketleri işletir, masrafı ise kamu karşılar. Kamusal malda asıl sorun, malı kimin üreteceği değil, parasının nasıl toplanacağıdır. Devlet parayı toplayıp üretimi bir şirkete yaptırabilir.
 :::
 
-## İkinci çözüm: kişiye özel fiyat {#sec-lindahl}
+## İkinci çözüm: herkese farklı fiyat {#sec-lindahl}
 
-Öğrencilerin zararı bizi rahatsız etti. Eşit vergi yerine herkesten *kendi değeri kadar* alsak?
+Eşit vergide öğrenci evi zarar etmişti, çünkü ışığa verdiği değerden fazlasını ödüyordu. Herkesten eşit tutar almak yerine, ışığa az değer verenden az, çok değer verenden çok para alsak ne olur?
 
 ::: {.tanim}
-**Tanım 2.6 (Lindahl fiyatları).** Her kişiye ayrı bir $t_i$ fiyatı yazılır. Fiyatların toplamı marjinal maliyeti karşılar:
+**Tanım 2.6 (Lindahl fiyatları).** Her kişi için ayrı bir $t_i$ fiyatı belirlenir. Bu fiyatların toplamı marjinal maliyete eşittir:
 $$t_1 + t_2 + \dots + t_n = c \tag{2.15}$$
-ve bu fiyatlarda herkes **aynı** miktarı ister. Bu fiyatları 1919'da İsveçli iktisatçı Erik Lindahl önerdi.
+Ayrıca herkes, kendi fiyatıyla karşılaştığında **aynı** miktarı ister. Bu yöntemi 1919'da İsveçli iktisatçı Erik Lindahl önerdi.
 :::
 
-$G^* = 8$ saatte hanelerin marjinal değerleri $v_i(8) = 4i$, yani 4, 8, 12, 16 ve 20 TL. Toplamları:
+En iyi süre olan 8 saatte hanelerin marjinal faydaları $v_i(8) = 4i$ formülünden 4, 8, 12, 16 ve 20 TL çıkar. Bunların toplamı marjinal maliyete eşittir:
 
 $$4 + 8 + 12 + 16 + 20 = 60 = c$$
 
-Her haneye saat başına kendi değerini yazalım. Öğrenci evine "saati 4 TL, kaç saat istersin?" diye soralım:
+Her hanenin saat başına ödeyeceği fiyatı kendi marjinal faydasına eşitleyelim. Öğrenci evi için saatin fiyatı 4 TL olsun. Bu fiyatla öğrenci evi kaç saat ışık ister?
 
 $$1 \times (12 - G) = 4 \quad\Rightarrow\quad G = 8$$
 
-Büyük eve "saati 20 TL" diyelim:
+Klimalı büyük ev için saatin fiyatı 20 TL olsun:
 
 $$5 \times (12 - G) = 20 \quad\Rightarrow\quad G = 8$$
 
-Farklı fiyatlar, aynı cevap. Beş hane de 8 saat istiyor.
+Fiyatlar farklı olduğu hâlde iki hane de aynı süreyi istiyor. Diğer üç hane için de hesap yaparsanız aynı sonucu, 8 saati bulursunuz.
 
 ::: {.onerme}
-**Önerme 2.4.** Lindahl fiyatlarında herkesin istediği miktar etkin miktardır.
+**Önerme 2.4.** Lindahl fiyatlarıyla herkesin istediği ortak miktar, etkin miktardır.
 :::
 
 ::: {.ispat}
-*İspat.* Fiyatı $t_i$ olan kişi $v_i(G) = t_i$ olana kadar ister. Herkes aynı $G$'yi istiyorsa bu eşitlikleri toplayabiliriz:
+*İspat.* $t_i$ fiyatıyla karşılaşan kişi, marjinal faydası bu fiyata eşit olan miktarı ister: $v_i(G) = t_i$. Herkes aynı $G$ miktarını istediği için bu eşitlikleri toplayabiliriz:
 $$\sum_i v_i(G) = \sum_i t_i = c$$
-Bu, Samuelson koşulunun ta kendisidir.
+Bu eşitlik Samuelson koşulunun aynısıdır.
 :::
 
 | Hane | Fiyat (TL/saat) | Aylık fatura | Fayda | Net |
@@ -485,54 +485,54 @@ Bu, Samuelson koşulunun ta kendisidir.
 | Dört kişilik aile | 16 | 128 | 256 | 128 |
 | Klimalı büyük ev | 20 | 160 | 320 | 160 |
 
-: Tablo 2.7. Lindahl fiyatlarıyla 8 saat ışık (TL/ay).
+: Tablo 2.7. Lindahl fiyatlarıyla sağlanan 8 saatlik ışık (TL/ay).
 
-Miktar doğru, maliyet karşılanıyor, *herkes* kazançlı. Kusursuz bir çözüm. Öyleyse neden hiçbir belediye bunu kullanmıyor?
+Bu çözümde lamba en iyi süre kadar yanıyor, toplanan para maliyeti karşılıyor ve bütün haneler kazançlı çıkıyor. Kâğıt üzerinde bundan iyisi olamaz. O hâlde bu yöntem gerçek hayatta neden kullanılmıyor?
 
 ::: {.sezgi}
-**Aynadaki görüntü.** Özel malda fiyat herkes için aynıdır, miktar kişiye göre değişir. Lindahl'da miktar herkes için aynıdır, fiyat kişiye göre değişir. Birinci bölümdeki "ortak olanı sabit tut" kuralının fiyat hâli budur.
+**Özel mal ile karşılaştıralım.** Özel malda herkes aynı fiyatı öder, ama farklı miktarlar tüketir. Lindahl yönteminde ise herkes aynı miktardan yararlanır, ama farklı fiyatlar öder.
 :::
 
-### Kusur: herkesin yalan söylemesi gerekir
+### Sorun: insanlar gerçek değerlerini söylemeyebilir
 
-Fiyatları yazmak için $v_i$'leri bilmemiz gerek. Kimsenin içini okuyamayız, sormak zorundayız. Büyük ev bu soruya doğru cevap verir mi?
+Lindahl fiyatlarını belirlemek için her hanenin ışığa verdiği gerçek değeri bilmemiz gerekir. Bunu dışarıdan göremeyiz, hanelere sormak zorundayız. Büyük ev bu soruya doğru cevap verir mi?
 
-Verirse net kazancı 160 TL. Şimdi değerini $5(12 - G)$ yerine $2(12 - G)$ diye bildirsin. Toplam bildirilen değer $15$ yerine $12$ katsayılı olur:
+Doğru cevap verirse net kazancı 160 TL olur. Şimdi büyük evin yalan söylediğini düşünelim. Gerçek değeri $5(12 - G)$ iken $2(12 - G)$ olduğunu söylesin. Bu durumda beş hanenin bildirdiği değerlerin toplamı $15(12 - G)$ yerine $12(12 - G)$ olur. Belediye süreyi bu toplama göre belirler:
 
 $$12(12 - G) = 60 \quad\Rightarrow\quad G = 7 \text{ saat}$$
 
-Büyük eve yazılan fiyat $2 \times (12 - 7) = 10$ TL'ye iner. Faturası $10 \times 7 = 70$ TL. Gerçek faydası ise (2.7)'den:
+Büyük evin saat başına fiyatı $2 \times (12 - 7) = 10$ TL'ye, aylık ödemesi $10 \times 7 = 70$ TL'ye düşer. 7 saatlik ışığın ona gerçek faydasını (2.7)'den buluruz:
 
 $$f_5(7) = 5\left(84 - 24{,}5\right) = 297{,}5 \text{ TL}$$
 
-Net kazancı $297{,}5 - 70 = 227{,}5$ TL. Yalan ona **67,5 TL** kazandırdı. Sokak bir saat ışık kaybetti, komşularının faturası kabardı.
+Net kazancı $297{,}5 - 70 = 227{,}5$ TL olur. Yani büyük ev yalan söyleyerek **67,5 TL** daha fazla kazanır. Bunun bedelini sokak öder: lamba bir saat daha az yanar ve komşuların saat başına ödediği fiyat yükselir.
 
 ::: {.sekil}
 ```{=html}
 <div id="g-lindahl"></div>
 ```
-**Şekil 2.7.** Büyük evin bildirdiği değeri düşürün. Sonra "Herkes aynı oranda" seçeneğine geçin ve aynı kurnazlığı bütün sokağa yaptırın.
+**Şekil 2.7.** Büyük evin bildirdiği değeri düşürün ve net kazancının nasıl değiştiğine bakın. Sonra "Herkes aynı oranda" seçeneğine geçin. Bu kez bütün haneler değerini düşük bildirir.
 :::
 
 ::: {.sonuc}
-**Bilgi sorunu.** Kamusal malda insanlardan değerlerine göre para alırsanız değerlerini **küçük** gösterirler. Para almadan sorarsanız **büyük** gösterirler, çünkü abartmak bedavadır. Özel malda bu sorun yoktur: ekmeğe değer vermediğini söyleyen ekmeksiz kalır.
+**Bilgi sorunu.** İnsanlardan bildirdikleri değere göre para alınacaksa, değerlerini gerçekte olduğundan **düşük** söylemek işlerine gelir. Ödeme bildirdikleri değere bağlı değilse, bu kez değerlerini **yüksek** söylemek işlerine gelir. Özel malda böyle bir sorun yoktur, çünkü ekmek almak istemediğini söyleyen kişi ekmek alamaz.
 :::
 
 ::: {.not}
-**Doğruyu söyleten bir kural olamaz mı?** Olabilir. Edward Clarke ve Theodore Groves, doğruyu söylemeyi en iyi seçenek yapan vergi kuralları buldu. Fikir şudur: kişi kendi değerine göre değil, cevabının *ötekilere verdiği zarara* göre öder. Bu kuralların da bir bedeli vardır: toplanan para çoğu zaman maliyete denk gelmez ve kurallar oyuncuların kendi aralarında anlaşmasına karşı dayanıksızdır. Bu yüzden uygulamada seyrektir.
+**İnsanları doğruyu söylemeye yönelten bir kural bulunabilir mi?** Evet. Edward Clarke ve Theodore Groves, doğruyu söylemenin herkes için en kârlı seçenek olduğu vergi kuralları geliştirdi. Bu kurallarda kişinin ödemesi, söylediği değere değil, cevabının diğer kişilere verdiği zarara bağlıdır. Ama bu kuralların da sorunları vardır. Toplanan para çoğu zaman maliyete eşit olmaz ve kişiler kendi aralarında anlaşarak kuralı bozabilir. Bu yüzden uygulamada seyrek kullanılırlar.
 :::
 
 ## Üçüncü çözüm: oylama {#sec-oy}
 
-Gerçek hayatta süreyi ne Samuelson koşulu ne Lindahl belirler. Sandık belirler. Maliyet yine eşit bölünsün: her hane saat başına $60/5 = 12$ TL ödesin. Kaç saat yanacağına çoğunluk karar versin.
+Gerçek hayatta bu tür kararlar çoğu zaman oylamayla alınır. Masrafı yine eşit paylaştıralım. Her hane, yanan her saat için $60/5 = 12$ TL ödesin. Lambanın kaç saat yanacağına ise hanelerin çoğunluğu karar versin.
 
-Her hanenin en sevdiği süre, kendi değerinin kendi payına eşit olduğu yerdir:
+Her hanenin en çok istediği süre, kendi marjinal faydasının kendi ödediği paya eşit olduğu süredir:
 
 $$i\,(12 - G) = 12$$
 
 $$G_i = 12 - \frac{12}{i} \tag{2.16}$$
 
-| Hane | En sevdiği süre |
+| Hane | En çok istediği süre |
 |:--|--:|
 | Öğrenci evi | 0 saat |
 | Emekli çift | 6 saat |
@@ -540,83 +540,83 @@ $$G_i = 12 - \frac{12}{i} \tag{2.16}$$
 | Dört kişilik aile | 9 saat |
 | Klimalı büyük ev | 9,6 saat |
 
-: Tablo 2.8. Eşit pay öderken kim kaç saat ister?
+: Tablo 2.8. Masraf eşit paylaşıldığında her hanenin en çok istediği süre.
 
-6 saat ile 8 saat yarışsın. Üç, dört ve beş numara 8'e oy verir: 3'e 2. 8 ile 9 yarışsın. Bir, iki ve üç numara 8'e oy verir: yine 3'e 2. **8 saat her rakibini yener.**
+Önce 6 saat ile 8 saat arasında oylama yapalım. 3, 4 ve 5 numaralı haneler 8 saate oy verir ve 8 saat üçe iki kazanır. Şimdi 8 saat ile 9 saat arasında oylama yapalım. Bu kez 1, 2 ve 3 numaralı haneler 8 saate oy verir ve 8 saat yine üçe iki kazanır. Başka hangi süreyle karşılaştırırsanız karşılaştırın, **8 saat oylamayı kazanır.**
 
 ::: {.tanim}
-**Tanım 2.7 (Ortanca seçmen).** Seçmenler en sevdikleri miktara göre sıralandığında tam ortada kalan seçmendir. Yarısı ondan azını, yarısı ondan fazlasını ister.
+**Tanım 2.7 (Ortanca seçmen).** Seçmenleri en çok istedikleri miktara göre küçükten büyüğe sıraladığımızda tam ortada kalan seçmendir. Örneğimizde bu, 3 numaralı hanedir.
 :::
 
 ::: {.onerme}
-**Önerme 2.5 (Ortanca seçmen teoremi).** Seçmen sayısı tekse ve her seçmenin kazancı, en sevdiği miktardan uzaklaştıkça iki yönde de azalıyorsa, ikili oylamalarda ortanca seçmenin istediği miktar hiçbir rakibe yenilmez.
+**Önerme 2.5 (Ortanca seçmen teoremi).** Seçmen sayısı tek olsun. Her seçmenin kazancı da en çok istediği miktardan uzaklaştıkça azalsın. Bu durumda ortanca seçmenin istediği miktar, ikili oylamalarda başka hiçbir miktara yenilmez.
 :::
 
 ::: {.ispat}
-*İspat.* Ortancanın istediği $G_m$ olsun, rakip öneri $G' > G_m$. Ortanca ve ondan azını isteyen herkes $G_m$'yi tercih eder, çünkü $G'$ onlar için daha da uzaktır. Bu grup seçmenlerin yarısından fazladır. $G' < G_m$ için aynı düşünceyi öteki yöne uygulayın.
+*İspat.* Ortanca seçmenin istediği miktar $G_m$ olsun. Karşısına daha büyük bir $G'$ önerisi çıksın. Ortanca seçmen ve ondan daha az isteyen bütün seçmenler $G_m$ için oy verir, çünkü $G'$ onların istediği miktara daha uzaktır. Bu seçmenler toplam seçmenlerin yarısından fazladır, yani $G_m$ kazanır. $G'$ önerisi $G_m$'den küçükse, aynı düşünce ortanca seçmen ve ondan daha çok isteyenler için geçerlidir.
 :::
 
-### Doğru cevap bir rastlantıydı
+### Oylama her zaman en iyi süreyi bulur mu?
 
-Oylama 8 saati buldu ve bu etkin miktardı. Sandık işe yarıyor mu? Hanelerin değer katsayılarını 1, 2, 3, 4, 5 yerine **1, 1, 1, 6, 6** yapalım. Toplam yine 15, yani etkin miktar yine 8 saat. Ama ortanca seçmenin katsayısı artık 1:
+Örneğimizde oylama en iyi süreyi, yani 8 saati buldu. Ama bu bir rastlantıydı. Bunu görmek için hanelerin ışığa verdiği değerleri değiştirelim. (2.1)'deki katsayılar 1, 2, 3, 4, 5 yerine **1, 1, 1, 6, 6** olsun. Katsayıların toplamı yine 15'tir, yani en iyi süre yine 8 saattir. Ama ortanca hanenin katsayısı artık 1'dir:
 
 $$1 \times (12 - G) = 12 \quad\Rightarrow\quad G = 0$$
 
-Üç küçük hane "lamba sönsün" der. İki büyük hanenin ışığa verdiği büyük değer sayılmaz. Sokak karanlık kalır, 480 TL yine kaybolur.
+Işığa az değer veren üç hane çoğunluktadır ve lambanın hiç yanmaması için oy verir. Diğer iki hanenin ışığa çok yüksek değer vermesi sonucu değiştirmez. Sokak karanlık kalır ve 480 TL'lik refah kaybolur.
 
-Şimdi **1, 1, 4, 4, 5** olsun. Toplam yine 15. Ortanca 4:
+Şimdi de katsayılar **1, 1, 4, 4, 5** olsun. Toplam yine 15, ortanca hanenin katsayısı ise 4'tür:
 
 $$4(12 - G) = 12 \quad\Rightarrow\quad G = 9$$
 
-Bu kez de *fazla* ışık.
+Bu kez de lamba en iyi süreden daha uzun yanar.
 
 ::: {.sekil}
 ```{=html}
 <div id="g-oylama"></div>
 ```
-**Şekil 2.8.** Her eğri bir hanenin net kazancı, nokta en sevdiği süre. Öneriyi sürükleyin ve kaç hanenin artırmak, kaç hanenin azaltmak istediğine bakın. Üç sokakta da en iyi süre 8 saattir.
+**Şekil 2.8.** Her eğri bir hanenin net kazancını, eğrinin üzerindeki nokta o hanenin en çok istediği süreyi gösterir. Öneriyi sürükleyin ve kaç hanenin süreyi artırmak, kaç hanenin azaltmak istediğine bakın. Üç sokakta da en iyi süre 8 saattir.
 :::
 
 ::: {.sonuc}
-**Sandık ile Samuelson farklı şeyleri sayar.** Eşit vergide etkinlik **ortalama** değere, oylama **ortanca** değere bakar. İkisi eşitse sandık doğru miktarı bulur. Değillerse bulamaz.
+**Oylama ile etkinlik farklı ölçütler kullanır.** Masraf eşit paylaşıldığında etkin miktarı hanelerin **ortalama** değeri belirler. Oylamanın sonucunu ise **ortanca** hanenin değeri belirler. Ortalama ile ortanca birbirine eşitse oylama etkin miktarı bulur. Eşit değilse bulamaz.
 :::
 
 ::: {.sezgi}
-**Sandık şiddeti ölçmez.** "Biraz istemiyorum" diyen ile "hayatım buna bağlı" diyen birer oy kullanır. Bunun kötü bir şey olduğunu söylemiyoruz. Para ile ölçersek de zenginin sesi daha gür çıkar. Bir oy bir ses ile bir lira bir ses arasındaki fark, iktisadın değil siyasetin sorusudur.
+**Bir oy, isteğin ne kadar güçlü olduğunu göstermez.** Işığı biraz isteyen kişi de çok isteyen kişi de tek bir oy kullanır. Bu, oylamanın kötü bir yöntem olduğu anlamına gelmez. İnsanların isteğini ödeyebilecekleri parayla ölçersek bu kez de zenginlerin isteği daha ağır basar. Hangi yöntemin daha adil olduğu, yalnızca iktisatla cevaplanabilecek bir soru değildir.
 :::
 
-## İklim: iki yüz haneli sokak {#sec-iklim}
+## İklim: ülkelerin kamusal malı {#sec-iklim}
 
-Şimdi sokağı büyütelim. Haneler ülkeler olsun. Lamba, kararlı bir iklim olsun.
+Şimdi aynı yöntemi iklime uygulayalım. Hanelerin yerine ülkeleri, sokağın aydınlığının yerine de kararlı bir iklimi koyalım.
 
-İki soruyu soralım. Türkiye'nin yararlandığı kararlı iklim Yunanistan'a daha az mı bırakır? Hayır, **rekabet yok**. Emisyonunu azaltmayan ülke kararlı bir iklimin dışında bırakılabilir mi? Hayır, **dışlanamaz**. Dünyanın neresinde azaltılırsa azaltılsın, bir ton karbondioksit aynı atmosferden eksilir. Kararlı iklim, bildiğimiz en büyük kamusal maldır.
+Önce iklimin nasıl bir mal olduğunu bulalım ve iki sorumuzu soralım. Türkiye kararlı bir iklimden yararlandığında Yunanistan'a daha az mı kalır? Hayır, yani tüketimde **rekabet yoktur**. Emisyonlarını azaltmayan bir ülkenin kararlı iklimden yararlanması engellenebilir mi? Hayır, yani iklim **dışlanamaz**. Bir ton karbondioksit hangi ülkede azaltılırsa azaltılsın, bütün dünya bundan yararlanır. Bu yüzden kararlı bir iklim, bütün ülkeler için kamusal maldır.
 
-### Dikey toplam
+### Bir ton karbondioksitin zararı
 
-Bir ton karbondioksit azaltmanın dünyaya değeri nedir? Samuelson koşulu ne yapacağımızı söylüyor: her ülkenin o bir tondan kaçınmaya verdiği değeri bul, hepsini topla. İktisatçılar bu toplama **karbonun sosyal maliyeti** der.
+Bir ton karbondioksiti azaltmanın dünyaya faydası ne kadardır? Samuelson koşuluna göre bunun için her ülkenin elde edeceği faydayı bulup hepsini toplamamız gerekir. Bir ton daha karbondioksitin bütün dünyaya verdiği toplam zarara **karbonun sosyal maliyeti** denir. Emisyon azaltıldığında kaçınılan zarar da bu kadardır.
 
-Ricke ve arkadaşları 2018'de bunu ülke ülke hesapladı. Dünya toplamı ton başına yaklaşık **417 dolar**. Bunun 86 doları Hindistan'ın, 48'i ABD'nin, 47'si Suudi Arabistan'ın, 24'er doları Çin, Brezilya ve Birleşik Arap Emirlikleri'nin payı [5, 6].
+Ricke ve arkadaşları 2018'de bu zararı ülke ülke hesapladı. Buldukları dünya toplamı, ton başına yaklaşık **417 dolardır**. Bu zararın 86 doları Hindistan'a, 48 doları ABD'ye, 47 doları Suudi Arabistan'a düşüyor. Çin, Brezilya ve Birleşik Arap Emirlikleri'nin her birine düşen zarar yaklaşık 24 dolar [5, 6]. **Türkiye'ye düşen zarar ise ton başına yaklaşık 0,9 dolardır** [14]. Bu, dünya toplamının binde ikisi kadardır.
 
 ::: {.sekil}
 ```{=html}
 <div id="g-iklim"></div>
 ```
-**Şekil 2.9.** Bir ton karbondioksitin zararı, ülkelere göre üst üste. Bir ülke seçin: azaltmanın kazancının ne kadarı kendisine kalıyor?
+**Şekil 2.9.** Bir ton karbondioksitin verdiği zararın ülkelere dağılımı. Bir ülke seçin ve o ülke emisyonunu bir ton azaltırsa faydanın ne kadarının kendisine kaldığına bakın. Türkiye'nin payı çok küçük olduğu için sütunda ince bir çizgi olarak görünür.
 :::
 
-Bu sütun, Şekil 2.2'deki renkli sütunun aynısıdır. Beş hane yerine ülkeler var.
+Bu sütun, Şekil 2.2'deki renkli sütunla aynı mantıkla çizildi. Orada beş hanenin faydasını, burada ülkelerin faydasını üst üste koyduk.
 
 ::: {.not}
-**417'ye ne kadar güvenelim?** Az. Aynı çalışma üçte iki olasılıkla 177 ile 805 dolar arasında bir aralık veriyor [6]. Başka çalışmalar çok daha düşük ya da daha yüksek sayılar buluyor. Sonuç, gelecek kuşaklara ne kadar değer verdiğinize ve ısınmanın büyümeyi ne kadar yavaşlatacağını düşündüğünüze bağlı. Bizim için önemli olan sayının kendisi değil, *paylaşılma biçimi*: hiçbir ülkenin payı toplamın dörtte birine bile ulaşmıyor.
+**Bu sayılara ne kadar güvenebiliriz?** Dikkatli olmalıyız. Aynı çalışma, dünya toplamı için 177 ile 805 dolar arasında geniş bir aralık veriyor [6]. Türkiye için verilen aralık ise −1,1 ile 3,4 dolar arasında [14]. Yani Türkiye'nin payının sıfır olması bile bu hesaba göre mümkün. Çalışma yalnızca sıcaklığın ekonomik büyümeye etkisine bakıyor. Kuraklık, orman yangını ve sel gibi zararları ayrıca hesaplamıyor. Bu yüzden 0,9 doları, iklim değişikliğinin Türkiye'ye verdiği zararın tamamı olarak okumamak gerekir. Bizim için önemli olan sonuç şudur: hiçbir ülke, toplam faydanın dörtte birini bile tek başına elde etmiyor.
 :::
 
-### Herkes kendi hesabını yaparsa
+### Her ülke yalnızca kendini düşünürse
 
-ABD bir ton azaltmanın maliyetini 100 dolar bulsun. Dünya için kazançlı bir iştir: 417 > 100. ABD için zarardır: 48 < 100. Kendi hesabını yapan bir ABD azaltmaz. Hindistan'ın payı en büyüğü, o da azaltmaz: 86 < 100.
+ABD'nin emisyonunu bir ton azaltmasının maliyeti 100 dolar olsun. Bu azaltımın dünyaya faydası 417 dolardır, yani dünya açısından yapılmaya değer. Ama ABD'nin kendi faydası yalnızca 48 dolardır. Yalnızca kendi çıkarını düşünen bir ABD bu azaltımı yapmaz. Hindistan'ın payı en yüksektir, ama 86 dolar da 100 dolardan küçüktür. Türkiye aynı hesabı yaptığında 100 dolarlık maliyetin karşısında 1 dolardan az fayda görür.
 
-Aynı çalışmanın yazarları, her ülke yalnızca kendi zararına baksa küresel zararın ancak **%5** kadarının hesaba katılacağını buluyor [5]. Öteki %95 sokaktaki dört komşunun payıdır: herkes bilir, kimse ödemez.
+Çalışmanın yazarlarına göre her ülke yalnızca kendi göreceği zararı dikkate alırsa, dünyadaki toplam zararın ancak **%5** kadarı hesaba katılmış olur [5]. Kalan %95'lik kısmı kimse kendi kararında dikkate almaz. Bu, sokaktaki hanenin komşularının faydasını hesaba katmamasıyla aynı durumdur.
 
-| | Küresel sera gazı emisyonundaki payı |
+| | Dünya sera gazı emisyonundaki payı |
 |:--|--:|
 | Çin | %29 |
 | ABD | %11 |
@@ -624,35 +624,35 @@ Aynı çalışmanın yazarları, her ülke yalnızca kendi zararına baksa küre
 | Avrupa Birliği (27) | %6 |
 | Türkiye | %1 |
 
-: Tablo 2.9. Kim ne kadar salıyor? Yaklaşık paylar, 2024–2025 [7, 8].
+: Tablo 2.9. Bazı ülkelerin dünya emisyonundaki yaklaşık payı, 2024–2025 [7, 8].
 
 ::: {.hata}
-**"Bizim payımız %1, biz azaltsak ne değişir?"** Bu cümle doğrudur ve sorunun ta kendisidir. En büyük altı salıcı dışındaki ülkeler, hepsi birlikte emisyonun %38'ini salıyor [8]. Çoğunun payı tek başına %2'nin altında ve hepsi aynı cümleyi kurabilir. Tek tek önemsiz, birlikte belirleyici. Dört kişilik ailenin söylediği de buydu. Türkiye'nin ne yapması *gerektiği* ise ayrı bir sorudur: gelir düzeyi, geçmişteki salım ve maliyetin nasıl bölüşüleceği işin içine girer. Soru 11'de tartışacaksınız.
+**"Dünya emisyonunun yalnızca %1'i bizim. Biz azaltsak ne değişir?"** Tek bir ülke için bu düşünce büyük ölçüde doğrudur. Ama sorun tam da buradan doğar, çünkü birçok ülke aynı şeyi söyleyebilir. En çok emisyon yapan altı büyük ekonominin dışında kalan ülkeler, dünya emisyonunun toplam %38'ini üretiyor [8]. Bu ülkelerin çoğunun payı tek başına %2'nin altındadır. Hepsi "bizim payımız küçük" deyip azaltmazsa, emisyonun üçte birinden fazlası olduğu gibi kalır. Türkiye'nin ne yapması *gerektiği* ise ayrı bir sorudur. Bu soruyu cevaplarken gelir düzeyini, geçmişteki emisyonları ve maliyetin nasıl paylaşılacağını da düşünmek gerekir. Bunu Soru 11'de tartışacaksınız.
 :::
 
-### Neden bir vergi koymuyoruz?
+### Neden dünya çapında bir vergi koyamıyoruz?
 
-Sokakta çözümümüz vergiydi. Belediye süreyi belirledi, parayı zorunlu topladı. Dünyanın belediyesi yok. Hiçbir devleti kabul etmediği bir anlaşmaya uymaya zorlayacak bir üst güç bulunmuyor. Elimizde yalnızca ikinci en iyi yol var: bir masa etrafında **anlaşmak**.
+Sokaktaki sorunu vergiyle çözebilmiştik, çünkü süreyi belirleyen ve parayı zorunlu olarak toplayan bir belediye vardı. Dünya için böyle bir kurum yok. Hiçbir kurum, bir devleti kabul etmediği bir anlaşmaya uymaya zorlayamaz. Bu yüzden ülkelerin gönüllü olarak **anlaşması** gerekir.
 
-Bu masa 9–22 Kasım 2026'da Antalya'da kuruldu. Birleşmiş Milletler İklim Değişikliği Konferansı'nın (COP31) ana metni "Antalya Paktı" iki gün uzayan görüşmelere rağmen kabul edilmedi. Uyum, adil geçiş ve bazı finansman konularında ayrı kararlar çıktı [9, 10].
+Ülkeler bunun için her yıl bir araya geliyor. 2026'daki toplantı 9–22 Kasım tarihlerinde Antalya'da yapıldı. COP31 adı verilen bu zirvenin ana metni "Antalya Paktı" idi. Görüşmeler iki gün uzatıldı, ama ana metin kabul edilmedi. Uyum, adil geçiş ve bazı finansman konularında ise ayrı kararlar alındı [9, 10].
 
-Kural şu: kararlar oy çokluğuyla değil, **oy birliğine yakın bir uzlaşıyla** alınır, takılınca başvurulacak bir oylama kuralı yoktur [9]. Önerme 2.5'teki ortanca seçmen burada yok. Yaklaşık iki yüz hanenin her biri lambayı durdurabilir.
+Bu zirvelerde kararlar çoğunluk oyuyla değil, **uzlaşmayla** alınır. Birkaç ülke açıkça itiraz ederse karar çıkmaz ve oylama yapılmasını sağlayan bir kural da yoktur [9]. Yani Önerme 2.5'teki gibi ortanca ülkenin istediği sonuç kabul edilmez. Yaklaşık iki yüz ülkenin neredeyse her biri kararı engelleyebilir.
 
 ::: {.sezgi}
-**Bu yalnızca bedavacılık mıydı?** Hayır, dikkatli olalım. Metne itiraz edenler arasında Avrupa Birliği, Norveç, Panama ve küçük ada devletleri vardı. Gerekçeleri metnin *fazla* değil, *az* şey istemesiydi: bilimsel hedeflere yeterince karşılık vermiyor, fosil yakıtlardan söz etmiyordu. Afrika Grubu, Arap Grubu ve Çin ise eksik bulsa da metni kabul etmeye hazırdı [9]. Bedavacılık masanın neden zor kurulduğunu açıklar. Kimin neye neden hayır dediğini açıklamak için çıkarlara, adalet anlayışlarına ve paraya da bakmak gerekir.
+**Antalya'daki anlaşmazlığın tek nedeni bedavacılık mıydı?** Hayır. Metne itiraz edenler arasında Avrupa Birliği, Norveç, Panama ve küçük ada devletleri vardı. Bu ülkeler metni *yetersiz* buldukları için itiraz etti: onlara göre metin bilimsel bulgulara yeterince karşılık vermiyor ve fosil yakıtlardan söz etmiyordu. Afrika Grubu, Arap Grubu ve Çin ise metinden tam olarak memnun olmasa da kabul etmeye hazırdı [9]. Bedavacılık, ülkelerin anlaşmasının neden zor olduğunu açıklar. Belirli bir ülkenin neden itiraz ettiğini anlamak için o ülkenin çıkarlarına, adalet anlayışına ve finansman beklentisine de bakmak gerekir.
 :::
 
-## Ozon: aynı sokak, daha ucuz lamba {#sec-ozon}
+## Ozon tabakası: dünyanın çözebildiği bir sorun {#sec-ozon}
 
-İklim için umutsuz bir tablo çizdik. Ama dünya bir kez başardı.
+İklim konusunda anlaşmanın neden zor olduğunu gördük. Ama ülkeler daha önce benzer bir sorunu çözmeyi başardı.
 
-1980'lerde buzdolaplarında ve spreylerde kullanılan gazların ozon tabakasını deldiği anlaşıldı. Ozon tabakası da kamusal maldır: herkesi güneşin zararlı ışınından korur, kimseyi dışarıda bırakmaz. 1987'de Montreal Protokolü imzalandı. Bugün 198 taraf ülke var, yani bütün dünya. Ozon tabakasını incelten maddelerin %99'u terk edildi [11]. Ozon tabakasının dünyanın büyük bölümünde 2040 dolaylarında 1980'deki hâline dönmesi bekleniyor [12].
+1980'lerde buzdolaplarında ve spreylerde kullanılan bazı gazların ozon tabakasını incelttiği anlaşıldı. Ozon tabakası herkesi güneşin zararlı ışınlarından korur ve hiçbir ülke bu korumanın dışında bırakılamaz. Yani o da bir kamusal maldır. 1987'de ülkeler Montreal Protokolü'nü imzaladı. Bugün protokole 198 taraf katılmış durumda ve ozon tabakasını incelten maddelerin %99'u artık kullanılmıyor [11]. Ozon tabakasının dünyanın büyük bölümünde 2040 dolaylarında 1980'deki durumuna dönmesi bekleniyor [12].
 
-Aynı tür mal, aynı ülkeler. Neden biri çözüldü, öteki çözülmedi?
+Ozon tabakası da iklim de kamusal maldır ve ikisinde de aynı ülkeler karar veriyor. O hâlde ozon sorunu neden çözüldü de iklim sorunu çözülemedi? Üç önemli fark var.
 
-### Fark 1: büyük ev tek başına bile öderdi
+### Birinci fark: maliyet düşük, fayda çok yüksekti
 
-ABD'nin çevre kurumu EPA'nın 1988 hesabı:
+ABD'nin çevre kurumu EPA, 1988'de protokolün ABD'ye faydasını ve maliyetini hesapladı:
 
 | milyar dolar (1985 fiyatlarıyla) | Bütün dünya katılırsa | ABD tek başına yaparsa |
 |:--|--:|--:|
@@ -660,219 +660,219 @@ ABD'nin çevre kurumu EPA'nın 1988 hesabı:
 | ABD'nin maliyeti | 21 | 21 |
 | **Net** | **3554** | **1352** |
 
-: Tablo 2.10. Montreal Protokolü'nün ABD'ye fayda ve maliyeti [13].
+: Tablo 2.10. Montreal Protokolü'nün ABD'ye faydası ve maliyeti [13].
 
-Sağdaki sütuna bakın. Dünyada kimse katılmasa bile ABD kazançlıydı. (2.12)'nin diliyle $v > c$: bu bir bedavacılık oyunu bile değildi. Ozon, bizim sokağın **LED lambasıdır**. Büyük ev tek başına bile bir şeyler yapar.
+Tablonun son sütununa bakalım. Başka hiçbir ülke katılmasaydı bile bu gazları bırakmak ABD için çok kârlıydı. Bu, (2.12)'deki birinci durumdur: $v > c$. Yani ABD'nin bu konuda bedavacılık yapmak için bir nedeni yoktu. Sokak örneğimizde de saati 30 TL'ye mal olan LED lambada büyük ev, komşuları ödemese bile bir miktar ışığın parasını ödüyordu.
 
-Aynı makale, iklim için imzalanan Kyoto Protokolü'nde ABD'nin faydasını 12, maliyetini 325 milyar dolar olarak veriyor [13]. Bu sayılar eskidir ve tartışmalıdır: fayda, kullanılan zarar tahminine göre çok değişir, temiz enerji de o günden bugüne ucuzladı. Ama ülkelerin masaya neden bu kadar farklı oturduğunu gösteriyorlar. İklim, **60 TL'lik lambadır**.
+Aynı makale, iklim için hazırlanan Kyoto Protokolü'nün ABD'ye faydasını 12 milyar dolar, maliyetini 325 milyar dolar olarak veriyor [13]. Bu sayılar eski ve tartışmalıdır. Fayda hesabı kullanılan yönteme göre çok değişir, ayrıca temiz enerji o zamandan bu yana ucuzladı. Yine de bu karşılaştırma, ABD'nin iki anlaşmaya neden farklı yaklaştığını anlamamıza yardım ediyor. İklim, sokak örneğimizde saati 60 TL'ye mal olan ve hiçbir hanenin tek başına ödemediği lambaya benziyor.
 
-### Fark 2: kapıya kilit takıldı
+### İkinci fark: katılmayan ülke bir şey kaybediyordu
 
-Protokol, taraf olmayan ülkelerle bu gazların ticaretini kısıtladı. Dışarıda kalan ülke ozon tabakasından yararlanmaya devam ediyordu, ama gazı ötekilerden kolayca alamıyordu. Kamusal malın yanına **dışlanabilir** bir mal eklenmiş oldu. Tablo 2.1'de sağ alt kutudan sol alta doğru bir adım atıldı: kulüp kuruldu.
+Protokol, anlaşmaya katılmayan ülkelerle bu gazların ticaretini kısıtladı. Katılmayan bir ülke ozon tabakasından yararlanmaya devam ediyordu, ama bu gazları diğer ülkelerden kolayca satın alamıyordu. Yani ülkeleri ozon tabakasının korumasından *dışlamak* mümkün değildi, ama ticaretten dışlamak mümkündü. Bu da katılmamayı pahalı hâle getirdi.
 
-### Fark 3: küçüklerin faturası bölüşüldü
+### Üçüncü fark: yoksul ülkelerin masrafı paylaşıldı
 
-Zengin ülkeler, gelişmekte olan ülkelerin ek maliyetini karşılamak için ortak bir fon kurdu. Lindahl'ın fikri budur: herkesten aynı tutarı isteme, kimse zararda kalmasın.
+Zengin ülkeler, gelişmekte olan ülkelerin ek masraflarını karşılamak için ortak bir fon kurdu. Bu, Lindahl'ın düşüncesine benzer: herkes aynı tutarı ödemez ve kimse anlaşma yüzünden zarar etmez.
 
 ::: {.sonuc}
-**Üç kaldıraç.** Bir kamusal mal sorununu çözmek için ya **maliyeti düşür** ($c$ azalsın, büyük ev tek başına bile ödesin), ya **kapı ekle** (katılmayan bir şey kaybetsin), ya **faturayı böl** (kimse zararda kalmasın).
+**Bir kamusal mal sorununu çözmenin üç yolu.** Birinci yol **maliyeti düşürmektir**. Maliyet yeterince düşerse bazı ülkeler tek başlarına bile harekete geçer. İkinci yol, **katılmayanın bir şey kaybetmesini sağlamaktır**. Üçüncü yol, **masrafı adil paylaştırmaktır**. Böylece kimse katıldığı için zarar etmez.
 :::
 
 ::: {.sezgi}
-**İklim için umut nerede?** Üç kaldıracı tek tek deneyin. *Maliyet:* güneş ve rüzgâr ucuzladıkça ülkeler emisyonu dünyayı kurtarmak için değil, kendi faturalarını düşürmek için azaltır. *Kapı:* Avrupa Birliği, karbon fiyatı ödemeyen ülkelerden gelen bazı mallara sınırda karbon bedeli getiriyor. *Fatura:* iklim finansmanı kavgası tam olarak bununla ilgilidir. Altıncı ve sekizinci bölümlerde bu araçların içine gireceğiz.
+**Bu üç yol iklim için de kullanılabilir mi?** Üçünün de örnekleri var. Güneş ve rüzgâr enerjisi ucuzladıkça ülkeler kendi enerji masraflarını azaltmak için de emisyonlarını düşürüyor. Avrupa Birliği, karbon fiyatı uygulamayan ülkelerden aldığı bazı ürünler için sınırda ek ödeme istiyor. İklim finansmanı görüşmeleri de masrafın zengin ve yoksul ülkeler arasında nasıl paylaşılacağıyla ilgilidir. Altıncı ve sekizinci bölümlerde karbon vergisini ve emisyon ticaretini ayrıntılı olarak inceleyeceğiz.
 :::
 
 ## Özet {#sec-ozet}
 
 | Kavram | Ne söyler? | Bizim sokakta |
 |:--|:--|:--|
-| Rekabet yok, dışlanamaz | Kamusal malın tanımı | Işık herkese yeter, kimseye kapatılmaz |
-| Samuelson koşulu | $\sum v_i = c$ | $G^* = 8$ saat |
-| Gönüllü denge | En çok isteyen öder, öteki bakar | $G^N = 0$ (LED ile 6, en iyisi 10) |
-| Nash dengesi | Kimse tek başına yerinden kıpırdamaz | Herkes ödemez |
-| Lindahl fiyatı | Herkese kendi değeri kadar fiyat | 4, 8, 12, 16, 20 TL |
-| Ortanca seçmen | Sandık ortadakinin istediğini seçer | 8 saat, ama rastlantıyla |
+| Kamusal mal | Tüketiminde rekabet yoktur ve kimse dışlanamaz | Sokağın aydınlığı |
+| Samuelson koşulu | Marjinal faydaların toplamı marjinal maliyete eşittir: $\sum v_i = c$ | $G^* = 8$ saat |
+| Gönüllü katkı | En çok isteyen öder, diğerleri ödemez | $G^N = 0$ saat (LED lambada 6 saat, en iyisi 10 saat) |
+| Nash dengesi | Hiç kimse yalnızca kendi kararını değiştirerek daha çok kazanamaz | İki komşu da ödemez |
+| Lindahl fiyatları | Herkes kendi marjinal faydası kadar öder | 4, 8, 12, 16 ve 20 TL |
+| Ortanca seçmen | Oylamayı ortadaki seçmenin istediği miktar kazanır | 8 saat |
 
-- Kamusal malı üreten kişi, faydasının çoğunu başkalarına verir. Bu yüzden kendi haline bırakılınca **az üretilir**.
-- Kalabalık büyüdükçe olması gereken artar, olan yerinde sayar.
-- Çoğu insan bütünüyle bencil değildir, ama ötekilerin ödediğini görmek ister.
-- Vergi miktarı düzeltir, Lindahl adaleti düzeltir ama yalana açıktır, oylama ortancaya bakar.
-- İklimde vergi koyacak bir üst güç yoktur. Çözüm maliyeti düşürmekten, kapı eklemekten ve faturayı bölüşmekten geçer.
+- Kamusal mala para ödeyen kişinin sağladığı faydanın büyük kısmı başkalarına gider. Bu yüzden kamusal mallar, gönüllü katkıya bırakıldığında olması gerekenden az üretilir.
+- Yararlanan kişi sayısı arttıkça etkin miktar artar, ama gönüllü katkıyla sağlanan miktar artmaz.
+- Birçok insan, diğerlerinin de ödediğini görürse ödemeye hazırdır.
+- Vergi etkin miktarı sağlayabilir, ama bazı kişiler bundan zarar görebilir. Lindahl fiyatlarında kimse zarar görmez, ama insanlar gerçek değerlerini söylemeyebilir. Oylama, etkin miktarı ancak ortalama ile ortanca değer eşitse bulur.
+- Ülkeleri emisyon azaltmaya zorlayabilecek bir dünya yönetimi yoktur. Bu yüzden maliyeti düşürmek, katılmayanların bir şey kaybetmesini sağlamak ve masrafı adil paylaştırmak önemlidir.
 
 ## Sorular {#sec-sorular}
 
 ### Isınma
 
-**1. Dört kutu.** Her birini Tablo 2.1'de bir kutuya yerleştirin ve gerekçesini yazın. (a) Bir sitenin girişindeki güvenlik kamerası. (b) Telegram'da dolaşan ders notu PDF'i. (c) Bayramın ilk günü otoyol. (d) Grip aşısı.
+**1. Hangi tür mal?** Aşağıdaki malların her birinin Tablo 2.1'de hangi türe girdiğini bulun ve nedenini açıklayın. (a) Bir sitenin girişindeki güvenlik kamerası. (b) Öğrenciler arasında telefondan paylaşılan bir ders notu dosyası. (c) Bayramın ilk günündeki otoyol. (d) Grip aşısı.
 
 ::: {.callout-note collapse="true" icon="false" appearance="simple"}
 ## Çözüm
 
-**(a)** Site içinde rekabet yoktur ve oturan kimse dışlanamaz: site için kamusal mal. Sitenin dışındakiler için kulüp malı. Aynı mal, kime sorduğunuza göre kutu değiştirir.
+**(a)** Kamera sitede oturan herkesi korur. Bir kişinin korunması diğerinin korunmasını azaltmaz ve sitede oturan hiç kimse bu korumanın dışında bırakılamaz. Bu yüzden sitede oturanlar için kamusal maldır. Sitede oturmayanlar ise bu korumadan yararlanamaz. Onlar açısından bakıldığında kulüp malına benzer.
 
-**(b)** Rekabet yok: siz indirince dosya eksilmez. Dışlanamaz: bir kez dolaşıma girdi. Kamusal mala benzer. Yazarın neden bir sonraki notu yazmak istemeyebileceğini de açıklar.
+**(b)** Dosyayı siz indirdiğinizde başkasının indirebileceği dosya azalmaz, yani rekabet yoktur. Dosya bir kez paylaşıldıktan sonra kimin okuyacağını denetlemek de çok zordur, yani dışlanamaz. Bu yüzden kamusal mala benzer. Notu hazırlayan kişi emeğinin karşılığını alamayacağı için yeni not hazırlamak istemeyebilir.
 
-**(c)** Rekabet var, her araç ötekini yavaşlatır. Gişe varsa dışlanabilir: özel mala yaklaşır. Gişe yoksa ortak kaynaktır.
+**(c)** Trafik yoğun olduğu için her araç diğerlerini yavaşlatır, yani rekabet vardır. Otoyol ücretliyse ödemeyenler giremez ve yol özel mala benzer. Ücretsizse kimse dışlanamaz ve yol ortak kaynak olur.
 
-**(d)** İkisi birden. İğnenin kendisi özel maldır, size yapılan başkasına yapılamaz. Ama hastalığı yaymamanız çevrenizdekileri de korur ve kimseyi bu korumanın dışında tutamazsınız. Bir ürünün içinde özel ve kamusal parçalar yan yana durabilir.
+**(d)** Aşının iki farklı yararı vardır. Size yapılan bir doz başkasına yapılamaz, bu yönüyle özel maldır. Ama aşı olduğunuzda hastalığı başkalarına bulaştırma olasılığınız azalır ve çevrenizdekiler de korunur. Kimseyi bu korumanın dışında bırakamazsınız, bu yönüyle kamusal maldır. Bir ürün aynı anda iki türün özelliklerini taşıyabilir.
 :::
 
-**2. LED yarı yarıya tasarruf sağlar mı?** Sokak 100 vatlık dört lambadan 50 vatlık dört LED'e geçiyor. Belediye "elektrik yarıya inecek" diyor. Sokak her iki durumda da en iyi süreyi seçerse aylık tüketim kaç kWh olur? Belediye haklı mı?
+**2. LED lamba tasarruf sağlar mı?** Sokaktaki 100 vatlık dört lamba, 50 vatlık dört LED lambayla değiştiriliyor. Belediye bu sayede elektrik tüketiminin yarıya ineceğini söylüyor. Sokağın her iki lambada da en iyi süreyi seçtiğini varsayın. Aylık elektrik tüketimi kaç kWh azalır? Belediyenin tahmini doğru mu?
 
 ::: {.callout-note collapse="true" icon="false" appearance="simple"}
 ## Çözüm
 
-Eski lamba: $G^* = 8$ saat. $4 \times 0{,}1 \times 8 \times 30 = 96$ kWh.
+Eski lambada en iyi süre 8 saatti. Aylık tüketim $4 \times 0{,}1 \times 8 \times 30 = 96$ kWh'tir.
 
-LED: saat başına maliyet 30 TL'ye iner, $G^* = 10$ saat. $4 \times 0{,}05 \times 10 \times 30 = 60$ kWh.
+LED lambada bir saatin maliyeti 30 TL'ye düşer ve en iyi süre 10 saate çıkar. Aylık tüketim $4 \times 0{,}05 \times 10 \times 30 = 60$ kWh'tir.
 
-Tasarruf $36/96 = \%37{,}5$, yarısı değil. Işık ucuzlayınca sokak daha çok ışık istedi. Buna **geri tepme etkisi** denir. Bu bir israf değildir: fazladan iki saat, sokağa maliyetinden fazla değer katıyor. Ama enerji tasarrufu hesabını "insanlar davranışını değiştirmez" diye yapan yanılır.
+Tüketim 36 kWh, yani %37,5 azaldı. Belediyenin tahmini olan %50'ye ulaşılmadı, çünkü ışık ucuzlayınca sokak lambayı daha uzun yaktı. Buna **geri tepme etkisi** denir. Bu bir israf değildir: eklenen iki saatin sokağa değeri maliyetinden yüksektir. Ama enerji tasarrufunu hesaplarken insanların davranışının değişebileceğini de dikkate almak gerekir.
 :::
 
-**3. İki büyük ev.** LED lambalı sokakta ($c = 30$) klimalı büyük evden iki tane var, ikisi de $v_5 = 5(12 - G)$. (a) Gönüllü dengede toplam ışık kaç saat? (b) İki ev bunu nasıl bölüşür? (c) Bu durum tek büyük evli sokaktan neden daha gergindir?
+**3. İki büyük ev.** LED lambalı sokakta ($c = 30$) klimalı büyük evden iki tane olsun. İkisinin de marjinal faydası $5(12 - G)$ olsun. (a) Gönüllü katkıyla lamba kaç saat yanar? (b) İki ev bu masrafı nasıl paylaşır? (c) Bu durumda ödeme konusunda neden anlaşmazlık çıkabilir?
 
 ::: {.callout-note collapse="true" icon="false" appearance="simple"}
 ## Çözüm
 
-**(a)** Önerme 2.2: $G^N = 12 - 30/5 = 6$ saat. İkinci büyük ev toplamı artırmadı.
+**(a)** Önerme 2.2'ye göre $G^N = 12 - 30/5 = 6$ saattir. İkinci büyük evin gelmesi süreyi uzatmaz.
 
-**(b)** Belirsiz. Toplamı 6 olan her bölüşüm dengedir: 6 ve 0, 3 ve 3, 1 ve 5. Hepsinde kimse tek başına değiştirmek istemez.
+**(b)** Tek bir cevap yoktur. İki evin ödediği saatlerin toplamı 6 olduğu sürece her paylaşım Nash dengesidir. Biri 6 saat, diğeri 0 saat ödeyebilir ya da ikisi de 3'er saat ödeyebilir. Bu durumların hiçbirinde evler tek başına karar değiştirerek kazancını artıramaz.
 
-**(c)** Tek büyük ev varken kimin ödeyeceği bellidir. İki ev varken her biri ötekinin ödeyeceği dengeyi tercih eder ve ilk ödeyen olmak istemez. İkisi de beklerse sokak bir süre karanlık kalır. "Kim önce adım atacak?" sorusu iklim görüşmelerinde de duyulur.
+**(c)** Sokakta tek büyük ev varken kimin ödeyeceği bellidir. İki büyük ev varken her biri, masrafın tamamını diğerinin ödemesini ister. İkisi de diğerinin ödemesini beklerse lamba bir süre hiç yanmayabilir. İklim görüşmelerinde de ülkeler çoğu zaman ilk adımı diğerlerinin atmasını bekler.
 :::
 
 ### Uygulama
 
-**4. Kapıcının zarfı.** 60 TL'lik lamba 8 saat yansın isteniyor, aylık 480 TL. Kapıcı şu kuralı koyuyor: "Herkes zarfa istediği kadar koysun. Toplam 480'e ulaşırsa lamba 8 saat yanar. Ulaşmazsa herkesin parasını geri veririm." (a) Herkesin Lindahl faturasını (32, 64, 96, 128, 160) koyması bir Nash dengesi mi? (b) Herkesin sıfır koyması da denge mi? (c) Bu kural gönüllü katkıdan neden daha iyi olabilir? Kitlesel fonlama siteleriyle karşılaştırın.
+**4. Paranın geri verildiği bir kural.** Lambanın 8 saat yanması için ayda 480 TL gerekiyor. Apartman görevlisi şu kuralı koyuyor: "Herkes istediği kadar para versin. Toplam 480 TL'ye ulaşırsa lamba 8 saat yanacak. Ulaşmazsa herkesin parasını geri vereceğim." (a) Her hane Tablo 2.7'deki tutarı (32, 64, 96, 128 ve 160 TL) verirse bu bir Nash dengesi midir? (b) Hiç kimsenin para vermemesi de bir Nash dengesi midir? (c) Bu kural, gönüllü katkıdan neden daha iyi sonuç verebilir?
 
 ::: {.callout-note collapse="true" icon="false" appearance="simple"}
 ## Çözüm
 
-**(a)** Evet. Toplam tam 480. Biri 1 TL eksik koyarsa lamba yanmaz ve net kazancı sıfıra düşer. Tablo 2.7'ye göre herkesin net kazancı pozitif, yani kimse eksiltmek istemez. Fazla koymak da boşunadır.
+**(a)** Evet. Bu tutarların toplamı tam 480 TL'dir. Bir hane daha az verirse toplam 480 TL'ye ulaşmaz, lamba yanmaz ve hanenin net kazancı sıfıra düşer. Tablo 2.7'ye göre bütün hanelerin net kazancı sıfırdan büyüktü. Bu yüzden kimse daha az vermek istemez. Daha çok vermenin de bir yararı yoktur.
 
-**(b)** Evet. Ötekiler sıfır koyarken lambayı yakmak için 480 TL'yi tek başınıza vermeniz gerekir. En yüksek fayda büyük evin 320 TL'sidir. Kimse vermez.
+**(b)** Evet. Başka kimse para vermiyorsa lambayı yakmak isteyen hanenin 480 TL'nin tamamını tek başına ödemesi gerekir. En çok yararlanan büyük evin bile faydası 320 TL'dir. Bu yüzden kimse ödemez.
 
-**(c)** Gönüllü katkıda herkes için "benim bir liram bir şey değiştirmez" doğruydu. Burada eşiğe yaklaşılınca her lira belirleyici olur: sizin liranız eksikse lamba *hiç* yanmaz. Para iadesi de enayi yerine konma korkusunu kaldırır. Kitlesel fonlamadaki "hedefe ulaşmazsa para iade" kuralı budur. Zayıf yanı (b)'dir: kötü denge ortadan kalkmaz. Bu yüzden kampanyalar ilk günlerde birkaç büyük bağışla başlatılmaya çalışılır.
+**(c)** Gönüllü katkıda bir hane ödemekten vazgeçtiğinde lamba yine de bir süre yanıyordu. Bu kuralda ise tek bir hanenin eksik ödemesi lambanın hiç yanmamasına neden olabilir. Bu yüzden her hanenin katkısı önem kazanır. Ayrıca para geri verildiği için kimse boşuna ödemekten korkmaz. İnternetteki kitlesel fonlama sitelerinin bazıları da aynı kuralı kullanır. Kuralın zayıf yanı (b) şıkkında görülüyor: hiç kimsenin ödemediği sonuç hâlâ mümkündür.
 :::
 
-**5. Altıncı komşu sandıkta.** Birinci bölümde sokağa $v_6 = 5(12 - G)$ olan altıncı bir hane taşınmıştı. Etkin süre 9 saat, saat başına eşit pay 10 TL idi ve ilk üç hane son saate itiraz ediyordu. Şimdi oylayalım. (a) Her hanenin en sevdiği süreyi bulun. (b) 9 saat, 8,5 saate ve 9,5 saate karşı oylansın. Ne olur?
+**5. Altı haneli sokakta oylama.** Birinci bölümde sokağa, marjinal faydası $5(12 - G)$ olan altıncı bir hane taşınmıştı. En iyi süre 9 saat, hane başına düşen pay saat başına 10 TL idi. İlk üç hane dokuzuncu saate karşı çıkıyordu. Şimdi oylama yapalım. (a) Her hanenin en çok istediği süreyi bulun. (b) Önce 9 saat ile 8,5 saat, sonra 9 saat ile 9,5 saat arasında oylama yapılırsa sonuç ne olur?
 
 ::: {.callout-note collapse="true" icon="false" appearance="simple"}
 ## Çözüm
 
-**(a)** $i(12 - G) = 10$, yani $G_i = 12 - 10/i$. Sırayla 2; 7; 8,67; 9,5; 10 ve altıncı hane için yine 10 saat.
+**(a)** İlk beş hane için $i(12 - G) = 10$, yani $G_i = 12 - 10/i$ olur. Sonuçlar sırayla 2, 7, 8,67, 9,5 ve 10 saattir. Altıncı hanenin marjinal faydası beşinciyle aynı olduğu için o da 10 saat ister.
 
-**(b)** 9'a karşı 8,5. Dört, beş ve altı numara 9'u ister. Üç numaranın en sevdiği süre 8,67'dir ve kazancı bu noktanın iki yanında aynı hızla azalır. 8,5 ona 0,17 saat, 9 ise 0,33 saat uzaktır, yani 8,5'i seçer. Bir ve iki de 8,5 der. Sonuç 3–3 berabere.
+**(b)** 9 saat ile 8,5 saat arasındaki oylamada 4, 5 ve 6 numaralı haneler 9 saate oy verir. 1 ve 2 numaralı haneler 8,5 saate oy verir. 3 numaralı hane 8,67 saat istiyordu ve 8,5 saat buna daha yakındır, bu yüzden o da 8,5 saate oy verir. Sonuç üçe üç berabere olur.
 
-9'a karşı 9,5: bir, iki, üç 9'u; dört, beş, altı 9,5'i seçer. Yine 3–3.
+9 saat ile 9,5 saat arasındaki oylamada 1, 2 ve 3 numaralı haneler 9 saate, diğer üç hane 9,5 saate oy verir. Sonuç yine üçe üç berabere olur.
 
-İtiraz eden üç hane çoğunluk değildir, ama engel olabilecek kadar kalabalıktır. Seçmen sayısı çift olunca tek bir ortanca yoktur, ortada bir **aralık** vardır: 8,67 ile 9,5 arasındaki hiçbir süre yenilmez. Etkin süre bu aralığın içinde kaldı.
+Seçmen sayısı çift olduğunda tek bir ortanca seçmen yoktur. Örneğimizde 8,67 ile 9,5 saat arasındaki sürelerin hiçbiri oylamada yenilmez. En iyi süre olan 9 saat de bu aralığın içindedir. Karşı çıkan üç hane çoğunluğu oluşturamadığı için süreyi 9 saatin altına indiremez.
 :::
 
-**6. Yalanın faturası.** Kısım 2.9'da büyük ev katsayısını 5 yerine 2 bildirdi, süre 7 saate indi ve net kazancı 227,5 TL oldu. (a) Sokağın toplam refahı ne oldu? (b) Öteki dört hane toplam ne kaybetti? (c) Kaybın ne kadarı büyük eve geçti, ne kadarı yok oldu?
+**6. Yalanın maliyeti.** Kısım 2.9'da büyük ev, katsayısını 5 yerine 2 olarak bildirmişti. Lamba 7 saat yanmış ve büyük evin net kazancı 227,5 TL olmuştu. (a) Sokağın toplam refahı ne kadar oldu? (b) Diğer dört hane toplam ne kadar kaybetti? (c) Bu kaybın ne kadarı büyük eve geçti, ne kadarı tamamen yok oldu?
 
 ::: {.callout-note collapse="true" icon="false" appearance="simple"}
 ## Çözüm
 
 **(a)** $W(7) = 480 - 7{,}5 \times 1 = 472{,}5$ TL.
 
-**(b)** Dört hane doğru söylenen durumda toplam $32 + 64 + 96 + 128 = 320$ TL kazanıyordu. Şimdi $472{,}5 - 227{,}5 = 245$ TL kazanıyor. Kayıp 75 TL.
+**(b)** Büyük ev doğruyu söylediğinde diğer dört hanenin toplam net kazancı $32 + 64 + 96 + 128 = 320$ TL idi. Şimdi $472{,}5 - 227{,}5 = 245$ TL. Yani toplam 75 TL kaybettiler.
 
-**(c)** 67,5 TL büyük eve geçti, 7,5 TL yok oldu.
+**(c)** Kaybın 67,5 TL'si büyük eve geçti. Kalan 7,5 TL ise hiç kimseye gitmedi, çünkü lamba bir saat daha az yandı.
 
-Yalan söyleyen açısından bu iyi bir anlaşma, çünkü yok olan kısım küçük. Zarar, tek bir yalanda değil, herkesin aynı şeyi düşünmesindedir. Şekil 2.7'de "Herkes aynı oranda" seçeneğiyle bunu görebilirsiniz.
+Tek bir hane yalan söylediğinde sokağın kaybı küçük kalıyor. Asıl zarar, bütün haneler aynı şeyi yaptığında ortaya çıkar. Bunu Şekil 2.7'de "Herkes aynı oranda" seçeneğiyle görebilirsiniz.
 :::
 
-**7. Üç küçük, iki büyük.** Katsayılar 1, 1, 1, 6, 6. Oylama sokağı karanlık bıraktı. (a) 8 saat ışık ve eşit vergiyle her hanenin neti nedir? (b) İki büyük hane, oylamadan önce küçüklere ne önerebilir? Herkesin kabul edeceği bir aralık bulun. (c) Bu öneriye "rüşvet" mi dersiniz, "tazminat" mı?
+**7. Zarar görenlere ödeme yapmak.** Hanelerin katsayıları 1, 1, 1, 6 ve 6 olsun. Oylama sonunda lamba hiç yanmamıştı. (a) Lamba 8 saat yansa ve masraf eşit paylaşılsa her hanenin net kazancı ne olurdu? (b) Işığa çok değer veren iki hane, diğer üç haneye evet oyu vermeleri için ne kadar ödeme önerebilir? (c) Sizce bu ödeme bir tazminat mıdır, yoksa rüşvet midir?
 
 ::: {.callout-note collapse="true" icon="false" appearance="simple"}
 ## Çözüm
 
-**(a)** 8 saatin faydası katsayı çarpı 64. Küçükler: $64 - 96 = -32$ TL. Büyükler: $384 - 96 = 288$ TL.
+**(a)** Katsayısı 1 olan hanelerin faydası 64 TL, ödemesi 96 TL'dir. Her biri 32 TL kaybeder. Katsayısı 6 olan hanelerin faydası 384 TL'dir. Her biri $384 - 96 = 288$ TL kazanır.
 
-**(b)** Her küçük hane 32 TL'den fazlasını alırsa ışığa evet der. İki büyük hanenin toplam kazancı 576 TL. Üç haneye toplam 96 TL ile 576 TL arasında bir tutar öderlerse herkes karanlıktan daha iyi durumda olur. Örneğin hane başına 50 TL: küçükler $+18$, büyükler $288 - 75 = 213$ TL.
+**(b)** Kaybeden her haneye 32 TL'den fazla ödeme yapılırsa bu haneler de ışığı ister. Kazanan iki hanenin toplam kazancı 576 TL'dir. Bu yüzden üç haneye toplam 96 TL ile 576 TL arasında bir ödeme yapıldığında herkes karanlık sokaktan daha iyi durumda olur. Örneğin hane başına 50 TL ödenirse kaybeden haneler 18'er TL, diğer iki hane $288 - 75 = 213$'er TL kazanır.
 
-Aynı sonuca vergiyi değiştirerek de ulaşılır: büyükler daha çok, küçükler daha az ödesin. Gerçek hayatta bunun adı artan oranlı vergidir.
+Aynı sonuca vergiyi değiştirerek de ulaşılabilir. Işığa çok değer verenler daha çok, az değer verenler daha az vergi ödeyebilir.
 
-**(c)** Hesap ikisinde de aynıdır, sözcük farklıdır. Açıkça önerilir ve herkese aynı kuralla uygulanırsa tazminat deriz. Gizlice ve kişiye özel yapılırsa rüşvet. İktisat paranın yönünü gösterir, kuralın meşru olup olmadığına ayrıca karar vermek gerekir.
+**(c)** İki durumda da para aynı yöne gider. Ödeme herkesin bildiği ve herkese aynı biçimde uygulanan bir kurala dayanıyorsa buna tazminat diyebiliriz. Gizlice ve belirli kişilerin oyunu değiştirmek için yapılıyorsa rüşvettir. İktisat ödemenin sonucunu hesaplar, ama ödemenin kabul edilebilir olup olmadığı ayrıca tartışılmalıdır.
 :::
 
 ### Düşünme
 
-**8. İki ülkelik anlaşma.** Şekil 2.9'daki sayıları kullanın. Her ülke, bir ton azaltmanın maliyeti kendi hesabındaki kazançtan küçükse azaltıyor. (a) ABD tek başına en çok kaç dolarlık azaltımı yapar? Hindistan? (b) İkisi birbirini bağlayan bir anlaşma yaparsa? (c) Üçüncü bir ülke neden bu anlaşmaya katılmak yerine alkışlamayı seçer?
+**8. İki ülke arasında anlaşma.** Şekil 2.9'daki sayıları kullanın. Her ülke, bir ton azaltmanın maliyeti kendi faydasından küçükse azaltım yapıyor. (a) ABD, Hindistan ve Türkiye tek başlarına en çok kaç dolarlık azaltımları yapar? (b) ABD ile Hindistan birbirinin faydasını da dikkate alan bir anlaşma yaparsa bu sınır kaç dolar olur? (c) Başka bir ülke bu anlaşmaya katılmak yerine neden dışarıda kalmayı seçebilir?
 
 ::: {.callout-note collapse="true" icon="false" appearance="simple"}
 ## Çözüm
 
-**(a)** ABD 48 dolara, Hindistan 86 dolara kadar olan azaltımları yapar.
+**(a)** ABD, maliyeti 48 dolara kadar olan azaltımları yapar. Hindistan için bu sınır 86 dolar, Türkiye için 1 dolardan azdır.
 
-**(b)** Artık her biri ötekinin kazancını da hesaba katar: $48 + 86 = 134$ dolar. İkisi de tek başına yapacağından fazlasını yapar ve ikisi de karşılığında ötekinin azaltımından yararlanır.
+**(b)** Artık iki ülke de toplam faydaya bakar: $48 + 86 = 134$ dolar. İkisi de tek başına yapacağından daha çok azaltım yapar ve karşılığında diğer ülkenin azaltımından yararlanır.
 
-**(c)** Anlaşma genişledikçe dışarıda kalan ülke bedavaya daha çok azaltımdan yararlanır. Katılmanın maliyeti ona aittir, kazancının çoğu üyelere gider. Bu yüzden gönüllü iklim anlaşmaları ya küçük ve iddialı, ya kalabalık ve gevşek olmaya eğilimlidir. İkisini birden başarmak için Kısım 2.12'deki kaldıraçlardan biri gerekir.
+**(c)** Dışarıda kalan ülke, anlaşmaya katılan ülkelerin azaltımından masraf yapmadan yararlanır. Katılırsa kendi azaltımının maliyetini öder, ama faydasının çoğu diğer ülkelere gider. Bu yüzden gönüllü anlaşmalarda ya az sayıda ülke büyük hedefler kabul eder ya da çok sayıda ülke küçük hedefler kabul eder. Çok sayıda ülkenin büyük hedefler kabul etmesi için Kısım 2.12'deki üç yoldan en az biri gerekir.
 :::
 
-**9. Faturayı kim öderse.** Sokağın lambasının süresini belediye belirlesin ve hemşerilerinin toplam değerini, $V(G) = 15(12 - G)$, doğru bilsin. Bir saatin gerçek maliyeti 60 TL. Belediye faturanın yalnızca bir kısmını ödüyor, kalanını merkezi bütçe karşılıyor. (a) Belediyenin payı %20 iken kaç saat seçer? (b) %60 iken? (c) %100 iken? (d) Bu sonuç, 2026'da belediye payının artırılmasının doğru olduğunu kanıtlar mı?
+**9. Masrafı kimin ödediği süreyi değiştirir mi?** Lambanın kaç saat yanacağına belediye karar veriyor. Belediye, sokağın ışığa verdiği toplam değeri, yani $V(G) = 15(12 - G)$ fonksiyonunu biliyor. Bir saatin maliyeti 60 TL'dir. Belediye bu maliyetin yalnızca bir kısmını ödüyor, kalanını merkezi bütçe karşılıyor. Belediye, (a) %20'sini, (b) %60'ını, (c) tamamını ödediğinde kaç saat seçer? (d) Bu sonuç, 2026'da belediyelerin payının artırılmasının doğru olduğunu kanıtlar mı?
 
 ::: {.callout-note collapse="true" icon="false" appearance="simple"}
 ## Çözüm
 
-Belediye toplam değeri *kendi* ödediği maliyete eşitler.
+Belediye, sokağın ışığa verdiği toplam değeri kendi ödediği maliyete eşitler.
 
-**(a)** $15(12 - G) = 12$, yani $G = 11{,}2$ saat.
+**(a)** Belediye saat başına $0{,}20 \times 60 = 12$ TL öder. $15(12 - G) = 12$ eşitliğinden $G = 11{,}2$ saat çıkar.
 
-**(b)** $15(12 - G) = 36$, yani $G = 9{,}6$ saat.
+**(b)** Belediye saat başına 36 TL öder. $15(12 - G) = 36$ eşitliğinden $G = 9{,}6$ saat çıkar.
 
-**(c)** $15(12 - G) = 60$, yani $G = 8$ saat. Etkin süre.
+**(c)** Belediye 60 TL'nin tamamını öder. $15(12 - G) = 60$ eşitliğinden $G = 8$ saat çıkar. Bu, en iyi süredir.
 
-Faturanın büyük kısmını başkası ödeyince fazla ışık yakılır. Bu, bedavacılığın tersten okunuşudur: bu kez kazanç yerel, maliyet bütün ülkeye yayılmış.
+Masrafın büyük kısmını başkası ödediğinde belediye lambayı en iyi süreden daha uzun yakar. Çünkü ışığın faydası o sokakta kalır, maliyetinin çoğunu ise bütün ülke öder.
 
-**(d)** Kanıtlamaz. Modelin söylediği yalnızca şudur: *kararı veren ile faturayı ödeyen aynıysa* karar daha iyi olur. Gerçekte lambaları dağıtım şirketleri işletiyor ve yanma saatleri büyük ölçüde teknik kurallarla belirleniyor. Süreyi seçemeyen belediyenin payını artırmak kararı düzeltmez, yalnızca yükü kaydırır. Ek yüke karşılık gelir verilip verilmediği, kararın geçmişe dönük uygulanması ve yoksul belediyelerin durumu da ayrı sorulardır. Kararı savunan "yerel hizmetin bedelini yerel ödesin", eleştiren "yetki vermeden fatura verilmez" diyebilir. Model ikisine de bir parça malzeme sunar.
+**(d)** Hayır. Model yalnızca şunu söyler: süreye karar veren kurum masrafın tamamını kendisi öderse daha doğru karar verir. Ama Türkiye'de lambaları dağıtım şirketleri işletiyor ve yanma saatleri büyük ölçüde teknik kurallarla belirleniyor. Belediye süreyi değiştiremiyorsa payını artırmak daha iyi bir karara yol açmaz, yalnızca masrafı bir bütçeden diğerine geçirir. Kararı savunanlar, yerel bir hizmetin parasını yerel yönetimin ödemesi gerektiğini söyleyebilir. Karşı çıkanlar ise belediyelere yetki ve ek gelir verilmeden masraf yüklendiğini söyleyebilir. Kararın geçmişe dönük uygulanması ve yoksul belediyelerin durumu da ayrıca tartışılmalıdır.
 :::
 
-**10. Kişi başına kayıp.** Önerme 2.3'teki özdeş kişiler için (a) kişi başına refah kaybının
+**10. Kişi başına düşen kayıp.** Önerme 2.3'teki kişileri düşünün. (a) Kişi başına düşen refah kaybının aşağıdaki formüle eşit olduğunu gösterin:
 $$k(n) = \frac{c^2}{2\beta}\left(1 - \frac{1}{n}\right)^2$$
-olduğunu gösterin. (b) $c = 30$, $\beta = 3$ için $n = 2$, $5$ ve $100$ değerlerini hesaplayın. (c) Kişi başına kayıp neden sonsuza gitmiyor?
+(b) $c = 30$ ve $\beta = 3$ için bu kaybı $n = 2$, $n = 5$ ve $n = 100$ iken hesaplayın. (c) Kişi sayısı çok arttığında kişi başına kayıp neden sonsuza gitmez?
 
 ::: {.callout-note collapse="true" icon="false" appearance="simple"}
 ## Çözüm
 
-**(a)** Toplam marjinal faydanın eğimi $-n\beta$, maliyet sabit. Kayıp, tabanı $\Delta = G^* - G^N$, yüksekliği $n\beta\Delta$ olan üçgendir: $\frac{1}{2}n\beta\Delta^2$. (2.14)'ü koyalım:
+**(a)** Etkin miktar ile gönüllü miktar arasındaki fark $\Delta = G^* - G^N$ olsun. Refah kaybı bir üçgenin alanıdır. Üçgenin tabanı $\Delta$'dır. Toplam marjinal faydanın eğimi $-n\beta$ olduğu için yüksekliği $n\beta\Delta$'dır. Alanı $\frac{1}{2}n\beta\Delta^2$ olur. (2.14)'teki farkı yerine koyalım:
 $$\frac{n\beta}{2} \cdot \frac{c^2}{\beta^2}\left(1 - \frac{1}{n}\right)^2 = n \cdot \frac{c^2}{2\beta}\left(1 - \frac{1}{n}\right)^2$$
-$n$'ye bölünce $k(n)$ çıkar.
+Bu toplam kaybı $n$'ye bölersek kişi başına kayıp olan $k(n)$'yi buluruz.
 
-**(b)** $c^2/2\beta = 150$. $n = 2$: $150 \times 0{,}25 = 37{,}5$ TL. $n = 5$: $150 \times 0{,}64 = 96$ TL. $n = 100$: $150 \times 0{,}98 \approx 147$ TL.
+**(b)** $c^2/2\beta = 150$ TL'dir. $n = 2$ için kayıp $150 \times 0{,}25 = 37{,}5$ TL, $n = 5$ için $150 \times 0{,}64 = 96$ TL, $n = 100$ için $150 \times 0{,}98 \approx 147$ TL olur.
 
-**(c)** Kişi en fazla, etkin miktardaki ışığın tamamından yoksun kalabilir ve bunun ona değeri sınırlıdır. Kalabalık arttıkça büyüyen kişinin kaybı değil, *kaybedenlerin sayısıdır*. Bu, siyaseten önemli bir ayrıntıdır: herkes biraz kaybettiği için kimse sokağa çıkmaz.
+**(c)** Bir kişinin ışıktan elde edebileceği fayda sınırlıdır, bu yüzden kaybı da sınırlıdır. Kişi sayısı arttıkça asıl büyüyen, kayba uğrayan kişilerin *sayısıdır*. Bu durumun siyasi bir sonucu da vardır: kayıp çok sayıda kişiye küçük parçalar hâlinde dağıldığı için hiç kimse tek başına bu konuda harekete geçmek istemeyebilir.
 :::
 
-**11. Yüzde bir.** "Türkiye küresel emisyonun yüzde birini salıyor. Biz azaltsak iklim değişmez, yalnızca sanayimiz zarar görür." (a) Bu cümledeki hangi kısım doğrudur? (b) Aynı cümleyi her ülke kursa ne olur? (c) Türkiye'nin yine de azaltması için, *kendi çıkarına dayanan* iki gerekçe ve karşı yönde iki gerekçe yazın.
+**11. Türkiye'nin payı.** Bir yorumcu şöyle diyor: "Dünya emisyonunun yalnızca yüzde biri Türkiye'ye ait. Biz azaltsak iklim değişmez, yalnızca sanayimiz zarar görür." (a) Bu görüşün hangi kısmı doğrudur? (b) Her ülke aynı şekilde düşünürse ne olur? (c) Türkiye'nin *kendi çıkarı* açısından emisyonlarını azaltmasını destekleyen iki neden ve azaltmasına karşı iki neden yazın.
 
 ::: {.callout-note collapse="true" icon="false" appearance="simple"}
 ## Çözüm
 
-**(a)** Birinci kısım doğrudur: tek başına Türkiye'nin azaltımı küresel sıcaklığı ölçülebilir biçimde değiştirmez. Bölümün diliyle $v_i < c$.
+**(a)** Türkiye'nin tek başına yapacağı azaltım dünya sıcaklığını ölçülebilir ölçüde değiştirmez. Şekil 2.9'a göre Türkiye'nin azalttığı bir tondan kendisinin göreceği fayda da çok küçüktür. Bölümdeki gösterimle $v_i < c$ olur. Görüşün bu kısmı doğrudur.
 
-**(b)** Cümle her ülke için az çok geçerlidir, çünkü hiçbir ülke toplam kazancın çoğunu kendisi almaz. Herkes kurarsa kimse azaltmaz. Tek tek doğru, birlikte yıkıcı bir cümle: Tablo 2.5'in sağ alt köşesi.
+**(b)** Hiçbir ülke toplam faydanın çoğunu tek başına elde etmediği için her ülke benzer bir şey söyleyebilir. Hepsi böyle davranırsa hiçbir ülke azaltım yapmaz ve bütün ülkeler zarar görür. Bu, Tablo 2.5'te iki komşunun da ödemediği duruma benzer.
 
-**(c)** Azaltma yönünde: kömürün dumanı yerel havayı da kirletir ve bu zararın tamamı bizimdir. Avrupa Birliği'nin sınırda karbon bedeli, azaltmayan ihracatçıya fatura çıkarır, yani kapıya kilit takar. Yakıt ithalatının azalması da eklenebilir.
+**(c)** Azaltımı destekleyen nedenlere örnekler: Kömür santralleri karbondioksitin yanında yerel hava kirliliğine de yol açar ve bu zararın tamamını Türkiye'de yaşayanlar görür. Avrupa Birliği'nin sınırda karbon uygulaması, emisyonunu azaltmayan ihracatçıların masrafını artırabilir. Yenilenebilir enerji, yakıt ithalatını da azaltabilir.
 
-Karşı yönde: geçişin maliyeti kısa vadede yoksul haneleri ve kömür bölgelerini daha çok vurabilir. Bugünkü zengin ülkeler geçmişte çok daha fazla saldı, faturanın büyüğünü onların ödemesi gerektiği savunulabilir. Büyüme ihtiyacı da eklenebilir.
+Azaltıma karşı nedenlere örnekler: Enerji dönüşümünün maliyeti kısa dönemde yoksul haneleri ve geçimi kömüre bağlı bölgeleri daha çok etkileyebilir. Bugünün zengin ülkeleri geçmişte çok daha fazla emisyon yaptığı için masrafın daha büyük kısmını onların üstlenmesi gerektiği savunulabilir.
 
-İyi bir cevap iki listeyi de ciddiye alır ve "ne olur?" sorusunu "ne olmalı?" sorusundan ayırır.
+İyi bir cevap iki tarafın gerekçelerini de değerlendirir. Ayrıca "ne olur?" sorusu ile "ne yapılmalı?" sorusunu birbirinden ayırır.
 :::
 
-**12. Bir kural tasarlayın.** Apartmanınızın çatısına yalıtım yapılacak. En üst kat çok, ara katlar biraz, zemin kat hiç yararlanmıyor. Karar için kat maliklerinin çoğunluğu gerekiyor ve masraf eşit bölünüyor. (a) Bu kural ne zaman yalıtımı, değdiği halde engeller? (b) Ne zaman, değmediği halde yaptırır? (c) Kendi kuralınızı yazın ve üç sınavdan geçirin: miktar doğru mu, kimse zararda mı, yalana açık mı?
+**12. Kendi kuralınızı tasarlayın.** Bir apartmanın çatısına yalıtım yapılacak. Bundan en üst kat çok, ara katlar biraz yararlanıyor, zemin kat ise hiç yararlanmıyor. Yalıtım için kat sahiplerinin çoğunluğunun onayı gerekiyor ve masraf eşit paylaşılıyor. (a) Yalıtımın toplam faydası maliyetinden büyük olduğu hâlde oylamada ne zaman reddedilir? (b) Toplam faydası maliyetinden küçük olduğu hâlde ne zaman kabul edilir? (c) Siz nasıl bir kural koyardınız? Kuralınızı üç soruyla değerlendirin: Doğru karar veriliyor mu? Zarar gören var mı? İnsanlar yalan söyleyerek kazanç sağlayabilir mi?
 
 ::: {.callout-note collapse="true" icon="false" appearance="simple"}
 ## Çözüm
 
-**(a)** Yarar en üst katta toplanmışsa. Toplam değer maliyeti geçse bile çoğunluk kendi payından az yararlanır ve hayır der. 1, 1, 1, 6, 6 örneği.
+**(a)** Faydanın büyük kısmı en üst kata gidiyorsa diğer kat sahiplerinin faydası ödeyecekleri paydan küçük olabilir. Onlar çoğunlukta olduğu için yalıtım reddedilir. Bu, katsayıların 1, 1, 1, 6, 6 olduğu sokağa benzer.
 
-**(b)** Çoğunluk payından biraz fazla, azınlık çok az yararlanıyorsa. Çoğunluk evet der, toplam değer maliyetin altında kalabilir.
+**(b)** Çoğunluğun faydası ödediği paydan biraz büyük, azınlığın faydası ise çok küçükse yalıtım kabul edilir. Bu durumda toplam fayda maliyetten küçük olabilir.
 
-**(c)** Tek bir doğru cevap yok. Bir örnek: masraf yakıt tasarrufuna göre bölünsün. Tasarrufu mühendis ölçsün, insanlar bildirmesin. Miktar: herkes yararı oranında ödediği için toplam değer maliyeti geçiyorsa kimse zararda kalmaz ve hepsi evet diyebilir. Yalan: beyana değil ölçüme dayandığı için zordur. Zayıf yanı: ölçülemeyen yararlar, örneğin rahatlık ya da evin değer kazanması, hesaba girmez.
+**(c)** Tek bir doğru cevap yoktur. Örneğin masraf, her dairenin sağlayacağı yakıt tasarrufuna göre paylaşılabilir. Bu tasarrufu bir mühendis ölçerse kat sahiplerinin yalan söylemesinin bir yararı kalmaz. Herkes elde ettiği faydayla orantılı ödediği için, toplam fayda maliyetten büyükse kimse zarar görmez. Bu kuralın zayıf yanı, dairelerin değerlenmesi ya da daha rahat bir ev gibi ölçülmesi zor faydaları hesaba katmamasıdır.
 
-Dikkat ederseniz her kural üç sınavdan birinde zorlanır. Kamu maliyesi, hangi kusura razı olacağımızı seçme sanatıdır.
+Hangi kuralı seçerseniz seçin, bu üç sorudan en az birinde sorun yaşama ihtimaliniz yüksektir. Bu yüzden kamu maliyesinde çoğu zaman kusursuz kuralı değil, sorunları en az olan kuralı ararız.
 :::
 
 ## Kaynaklar {.unnumbered}
@@ -884,12 +884,13 @@ Dikkat ederseniz her kural üç sınavdan birinde zorlanır. Kamu maliyesi, hang
 5. [Ülkelere göre karbonun sosyal maliyeti](https://insideclimatenews.org/news/24092018/climate-change-economic-damage-america-social-cost-carbon-china-india-russia/), Inside Climate News, 2018.
 6. Ricke, K., Drouet, L., Caldeira, K. ve Tavoni, M. (2018). [Country-level social cost of carbon](https://ideas.repec.org/a/nat/natcli/v8y2018i10d10.1038_s41558-018-0282-y.html). *Nature Climate Change*, 8, 895–900.
 7. Avrupa Komisyonu, EDGAR (2025). [GHG emissions of all world countries](https://edgar.jrc.ec.europa.eu/report_2025?vis=ghgtot). Çin, Avrupa Birliği ve Türkiye için 2024 payları.
-8. Avrupa Komisyonu, EDGAR (2026). [GHG emissions of all world countries](https://edgar.jrc.ec.europa.eu/report_2026?vis=ghgpop). ABD ve Hindistan için 2025 payları, en büyük altı salıcının toplamı (%62).
+8. Avrupa Komisyonu, EDGAR (2026). [GHG emissions of all world countries](https://edgar.jrc.ec.europa.eu/report_2026?vis=ghgpop). ABD ve Hindistan için 2025 payları, en çok emisyon yapan altı ekonominin toplamı (%62).
 9. Earth Negotiations Bulletin (2026). [Antalya Climate Change Conference: summary report](https://enb.iisd.org/antalya-un-climate-change-conference-cop31-summary).
 10. UNFCCC (23 Kasım 2026). [COP31 delivers important progress, but fails to agree Presidency-led decision](https://unfccc.int/news/cop31-delivers-important-progress-across-negotiations-and-action-agenda-advancing-implementation-but).
 11. UNEP Ozon Sekretaryası. [Montreal Protokolü'nün uygulanması](https://ozone.unep.org/node/4056).
 12. Birleşmiş Milletler (2023). [Ozone layer recovery is on track](https://news.un.org/en/story/2023/01/1132277).
 13. Sunstein, C. R. (2008). [Of Montreal and Kyoto: A tale of two protocols](https://www.elr.info/sites/default/files/article/2011/10/38.10566.pdf). *Environmental Law Reporter*, 38.
+14. Ricke ve arkadaşlarının [ülke veri tabanı](https://github.com/country-level-scc/cscc-database-2018) (2019 sürümü). Türkiye için ortanca değer 0,89 dolar, aralık −1,08 ile 3,42 dolar. Makaledeki temel senaryo: SSP2, RCP6.0, kısa dönem etki.
 
 **Kuramın kaynakları.** Samuelson, P. A. (1954), The pure theory of public expenditure. Olson, M. (1965), *The Logic of Collective Action*. Ostrom, E. (1990), *Governing the Commons*. Bergstrom, T., Blume, L. ve Varian, H. (1986), On the private provision of public goods.
 
