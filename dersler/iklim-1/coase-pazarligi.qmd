@@ -270,7 +270,7 @@ $$\Delta_S + \Delta_M = \left[K(Q) - Z(Q)\right] - \left[K(Q^0) - Z(Q^0)\right] 
 $$\frac{d(\Delta_S + \Delta_M)}{dQ} = K'(Q) - Z'(Q) = MK(Q) - MZ(Q) = 0$$
 $MK = MF - MM$ ve $MZ = MSM - MM$ yazınca $MF = MSM$ çıkar. Bu, $Q^*$'ın koşuludur. $MK$ azaldığı ve $MZ$ azalmadığı için $MK - MZ$ farkı azalır. Bu yüzden $Q^*$ bir maksimumdur ve başka maksimum yoktur. Bu koşulda $Q^0$ yoktur.
 
-**İkinci adım.** Tarafların başka bir $Q' \neq Q^*$ üretiminde anlaştığını düşünelim. Üretimi $Q^*$'a götürmek toplam kazancı bir $G > 0$ kadar artırır. Ödemeyi, bu artışın yarısı santrallere, yarısı mahallelere kalacak biçimde değiştirelim. İki taraf da öncekinden $G/2$ kadar daha iyi olur. Demek ki $Q'$ son anlaşma olamaz, çünkü ikisinin de tercih ettiği bir anlaşma daha vardır. $Q^*$ için böyle bir anlaşma yoktur, çünkü toplam kazanç orada zaten en yüksektir. $\blacksquare$
+**İkinci adım.** Tarafların başka bir $Q' \neq Q^*$ üretiminde anlaştığını düşünelim. Üretimi $Q^*$'a götürmek toplam kazancı bir $G > 0$ kadar artırır. Ödemeyi, bu artışın yarısı santrallere, yarısı mahallelere kalacak biçimde değiştirelim. İki taraf da öncekinden $G/2$ kadar daha iyi olur. Demek ki $Q'$ son anlaşma olamaz, çünkü ikisinin de tercih ettiği bir anlaşma daha vardır. $Q^*$ için böyle bir anlaşma yoktur, çünkü toplam kazanç orada zaten en yüksektir.
 :::
 
 ::: {.onerme}
@@ -280,7 +280,7 @@ Böyle bir ödemenin var olması için gerek ve yeter koşul, toplam kazancın n
 :::
 
 ::: {.ispat}
-*İspat.* Santraller ancak $\Delta_S \ge 0$ ise kabul eder. (4.7)'den $T \ge K(Q^0) - K(Q)$ çıkar. Mahalleler ancak $\Delta_M \ge 0$ ise kabul eder. (4.8)'den $T \le Z(Q^0) - Z(Q)$ çıkar. Sol sınır sağ sınırdan büyük değilse aralıkta en az bir sayı vardır. Sağ sınırdan sol sınırı çıkarınca (4.9)'daki toplam kazanç elde edilir. $\blacksquare$
+*İspat.* Santraller ancak $\Delta_S \ge 0$ ise kabul eder. (4.7)'den $T \ge K(Q^0) - K(Q)$ çıkar. Mahalleler ancak $\Delta_M \ge 0$ ise kabul eder. (4.8)'den $T \le Z(Q^0) - Z(Q)$ çıkar. Sol sınır sağ sınırdan büyük değilse aralıkta en az bir sayı vardır. Sağ sınırdan sol sınırı çıkarınca (4.9)'daki toplam kazanç elde edilir.
 :::
 
 Sayılarımızla kontrol edelim. Hak santrallerdeyse $Q^0 = 900$ olur ve (4.10) $253{,}1 \le T \le 590{,}6$ verir. Bunlar $a$ ve $a+b$'dir. Hak mahallelerdeyse $Q^0 = 0$ olur ve (4.10) $-3796{,}9 \le T \le -759{,}4$ verir. $T$'nin negatif olması parayı santrallerin ödediğini gösterir. Bunlar da $c + d$ ve $c$'dir.
@@ -399,7 +399,7 @@ Roger Myerson ve Mark Satterthwaite 1983'te bunun genel bir sonuç olduğunu gö
 :::
 
 ::: {.ispat}
-*İspat.* Anlaşma yapılırsa tarafların toplam kazancı (4.9)'daki kazançtan $M$ kadar az olur. Bu sayı negatifse, masraf nasıl paylaşılırsa paylaşılsın en az bir taraf zarar eder ve anlaşmaya yanaşmaz. Hak santrallerdeyken kazanç $b$, hak mahallelerdeyken $d$'dir. $M$ bu iki sayının arasındaysa anlaşma bir durumda yapılır, diğerinde yapılmaz. $\blacksquare$
+*İspat.* Anlaşma yapılırsa tarafların toplam kazancı (4.9)'daki kazançtan $M$ kadar az olur. Bu sayı negatifse, masraf nasıl paylaşılırsa paylaşılsın en az bir taraf zarar eder ve anlaşmaya yanaşmaz. Hak santrallerdeyken kazanç $b$, hak mahallelerdeyken $d$'dir. $M$ bu iki sayının arasındaysa anlaşma bir durumda yapılır, diğerinde yapılmaz.
 :::
 
 Kasabamızda $b = 337{,}5$ ve $d = 3037{,}5$ bin TL idi. İşlem maliyeti ayda 1000 bin TL olsun:
