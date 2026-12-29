@@ -595,7 +595,7 @@ Bu kez de lamba en iyi süreden daha uzun yanar.
 
 Bir ton karbondioksiti azaltmanın dünyaya faydası ne kadardır? Samuelson koşuluna göre bunun için her ülkenin elde edeceği faydayı bulup hepsini toplamamız gerekir. Bir ton daha karbondioksitin bütün dünyaya verdiği toplam zarara **karbonun sosyal maliyeti** denir. Emisyon azaltıldığında kaçınılan zarar da bu kadardır.
 
-Ricke ve arkadaşları 2018'de bu zararı ülke ülke hesapladı. Buldukları dünya toplamı, ton başına yaklaşık **417 dolardır**. Bu zararın 86 doları Hindistan'a, 48 doları ABD'ye, 47 doları Suudi Arabistan'a düşüyor. Çin, Brezilya ve Birleşik Arap Emirlikleri'nin her birine düşen zarar yaklaşık 24 dolar [5, 6]. **Türkiye'ye düşen zarar ise ton başına yaklaşık 0,9 dolardır** [14]. Bu, dünya toplamının binde ikisi kadardır.
+Ricke ve diğerleri 2018'de bu zararı ülke ülke hesapladı. Buldukları dünya toplamı, ton başına yaklaşık **417 dolardır**. Bu zararın 86 doları Hindistan'a, 48 doları ABD'ye, 47 doları Suudi Arabistan'a düşüyor. Çin, Brezilya ve Birleşik Arap Emirlikleri'nin her birine düşen zarar yaklaşık 24 dolar [5, 6]. **Türkiye'ye düşen zarar ise ton başına yaklaşık 0,9 dolardır** [14]. Bu, dünya toplamının binde ikisi kadardır.
 
 ::: {.sekil}
 ```{=html}
@@ -890,7 +890,7 @@ Hangi kuralı seçerseniz seçin, bu üç sorudan en az birinde sorun yaşama ih
 11. UNEP Ozon Sekretaryası. [Montreal Protokolü'nün uygulanması](https://ozone.unep.org/node/4056).
 12. Birleşmiş Milletler (2023). [Ozone layer recovery is on track](https://news.un.org/en/story/2023/01/1132277).
 13. Sunstein, C. R. (2008). [Of Montreal and Kyoto: A tale of two protocols](https://www.elr.info/sites/default/files/article/2011/10/38.10566.pdf). *Environmental Law Reporter*, 38.
-14. Ricke ve arkadaşlarının [ülke veri tabanı](https://github.com/country-level-scc/cscc-database-2018) (2019 sürümü). Türkiye için ortanca değer 0,89 dolar, aralık −1,08 ile 3,42 dolar. Makaledeki temel senaryo: SSP2, RCP6.0, kısa dönem etki.
+14. Ricke ve diğerlerinin [ülke veri tabanı](https://github.com/country-level-scc/cscc-database-2018) (2019 sürümü). Türkiye için ortanca değer 0,89 dolar, aralık −1,08 ile 3,42 dolar. Makaledeki temel senaryo: SSP2, RCP6.0, kısa dönem etki.
 
 **Kuramın kaynakları.** Samuelson, P. A. (1954), The pure theory of public expenditure. Olson, M. (1965), *The Logic of Collective Action*. Ostrom, E. (1990), *Governing the Commons*. Bergstrom, T., Blume, L. ve Varian, H. (1986), On the private provision of public goods.
 
