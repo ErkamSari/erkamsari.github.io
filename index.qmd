@@ -6,7 +6,7 @@ listing:
   id: feed
   contents:
     - papers
-    - path: dersler/index.html
+    - path: dersler/iklim-1/index.html
       title: "Çevre ve İklim Maliyesi I: sekiz bölümlük etkileşimli ders notu"
       description: "Piyasa dengesinden emisyon ticaretine. Oynatılabilir grafikler, sayısal örnekler ve çözümlü sorular."
       kind: "Dersler, in Turkish"

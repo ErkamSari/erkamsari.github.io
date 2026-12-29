@@ -34,15 +34,13 @@ website:
       - text: Opinions
         href: opinions/index.qmd
   sidebar:
-    - id: dersler
+    - id: iklim1
       style: docked
       background: "#f4f6fa"
       collapse-level: 2
       contents:
-        - text: "<span class='duzey'>Lisans</span>"
-        - text: "Mali Matematik I"
-        - text: "Mali Matematik II"
         - section: "Çevre ve İklim Maliyesi I"
+          href: dersler/iklim-1/index.qmd
           contents:
             - text: "1  Piyasa dengesi"
               href: dersler/iklim-1/piyasa-dengesi.qmd
@@ -60,11 +58,6 @@ website:
               href: dersler/iklim-1/pigou-subvansiyonu.qmd
             - text: "8  Emisyon ticareti"
               href: dersler/iklim-1/emisyon-ticareti.qmd
-        - text: "Çevre ve İklim Maliyesi II"
-        - text: "Kamu Tercihi Teorisi"
-        - text: "<span class='duzey'>Yüksek Lisans</span>"
-        - text: "Ekonometri"
-        - text: "Uygulamalı Ekonometri"
   page-footer:
     border: false
     left: "Erkam Sarı, Aydın Adnan Menderes University"

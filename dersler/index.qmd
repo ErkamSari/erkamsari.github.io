@@ -2,29 +2,31 @@
 title: "Dersler"
 description: "Okuyabileceğiniz, grafiklerini oynatabileceğiniz ve kendinizi sınayabileceğiniz ders notları."
 lang: tr
-sidebar: dersler
+sidebar: false
+page-layout: full
 rank: 5
 kind: "Dersler"
 cover: "covers/dersler.svg"
 image: ../covers/dersler.png
 ---
 
-::: {.dersler}
 ## Lisans
 
-### Mali Matematik&nbsp;I
-
-### Mali Matematik&nbsp;II
-
-### [Çevre ve İklim Maliyesi&nbsp;I](iklim-1/piyasa-dengesi.qmd)
-
-### Çevre ve İklim Maliyesi&nbsp;II
-
-### Kamu Tercihi Teorisi
+```{=html}
+<div class="raf">
+<a href="mali-matematik-1/index.html"><img src="../covers/ders/mali-matematik-1.svg" alt=""><span>Mali Matematik I</span></a>
+<a href="mali-matematik-2/index.html"><img src="../covers/ders/mali-matematik-2.svg" alt=""><span>Mali Matematik II</span></a>
+<a href="iklim-1/index.html"><img src="../covers/ders/iklim-1.svg" alt=""><span>Çevre ve İklim Maliyesi I</span></a>
+<a href="iklim-2/index.html"><img src="../covers/ders/iklim-2.svg" alt=""><span>Çevre ve İklim Maliyesi II</span></a>
+<a href="kamu-tercihi/index.html"><img src="../covers/ders/kamu-tercihi.svg" alt=""><span>Kamu Tercihi Teorisi</span></a>
+</div>
+```
 
 ## Yüksek Lisans
 
-### Ekonometri
-
-### Uygulamalı Ekonometri
-:::
+```{=html}
+<div class="raf">
+<a href="ekonometri/index.html"><img src="../covers/ders/ekonometri.svg" alt=""><span>Ekonometri</span></a>
+<a href="uygulamali-ekonometri/index.html"><img src="../covers/ders/uygulamali-ekonometri.svg" alt=""><span>Uygulamalı Ekonometri</span></a>
+</div>
+```

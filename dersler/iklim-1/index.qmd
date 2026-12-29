@@ -1,0 +1,22 @@
+---
+title: "Çevre ve İklim Maliyesi I"
+toc: false
+page-navigation: false
+---
+
+Kirlilik neden kendiliğinden azalmaz? Devlet ne yapabilir, hangi araç ne zaman işe yarar? Sekiz bölüm bu iki soruyu adım adım cevaplar. Aynı fabrika ve aynı sayılar bölümden bölüme bizimle gelir.
+
+::: {.chapters}
+1. [Piyasa dengesi](piyasa-dengesi.qmd) [Piyasa ne zaman işini iyi yapar?]{.d}
+2. [Kamusal mallar](kamusal-mallar.qmd) [Herkes yararlanıyorsa kim ödeyecek?]{.d}
+3. [Dışsallıklar](dissalliklar.qmd) [Fiyatın içinde olmayan zarar]{.d}
+4. [Coase pazarlığı](coase-pazarligi.qmd) [Taraflar kendi aralarında anlaşabilir mi?]{.d}
+5. [Komuta ve kontrol](komuta-ve-kontrol.qmd) [Herkese aynı kural neden pahalıdır?]{.d}
+6. [Pigou vergisi](pigou-vergisi.qmd) [Doğru vergi kaç lira?]{.d}
+7. [Pigou sübvansiyonu](pigou-subvansiyonu.qmd) [Kirletmeyene para vermek vergiyle aynı mı?]{.d}
+8. [Emisyon ticareti](emisyon-ticareti.qmd) [Miktarı devlet, fiyatı piyasa belirler]{.d}
+:::
+
+## Nasıl çalışmalı?
+
+Önce her bölümün başındaki soruya kendiniz cevap verin. Sonra grafiği oynatın, denklemleri kâğıda yazarak izleyin. En sonda soruları çözmeden çözümleri açmayın. Türev alabilmek ve üçgenin alanını hesaplayabilmek bütün bölümler için yeterli.

@@ -1,0 +1,7 @@
+---
+title: "Ekonometri"
+lang: tr
+sidebar: false
+---
+
+Bu dersin notları henüz eklenmedi. [Bütün dersler](../index.qmd)
